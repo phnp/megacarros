@@ -463,7 +463,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .premium-card p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 14px;font-weight:500}
 .premium-card ul{margin:0 0 16px;padding-left:19px;color:var(--muted);font-size:14.5px;line-height:1.75;font-weight:600}
 .premium-price{font-family:"Bricolage Grotesque";font-size:29px;font-weight:800;color:#b45309}
-.soon{position:absolute;top:16px;right:-34px;transform:rotate(38deg);background:var(--gold);color:#451a03;font-weight:900;font-size:11px;letter-spacing:.08em;padding:5px 40px;text-transform:uppercase}
+.premium-card .soon{position:absolute;top:16px;right:-34px;transform:rotate(38deg);background:var(--gold);color:#451a03;font-weight:900;font-size:11px;letter-spacing:.08em;padding:5px 40px;text-transform:uppercase}
 .pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:12px}
 .pack{padding:19px;text-align:center;transition:transform .2s}
 .pack:hover{transform:translateY(-4px) rotate(-.7deg)}
@@ -1999,7 +1999,7 @@ button,.gift-box{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 /* ============ EVENTOS RELÂMPAGO ============ */
 .rank-strip{flex:1 1 480px;min-width:min(480px,100%)}
 .rank-strip{flex:1.15 1 380px}
-.event-strip{--ev:#16a34a;--ev2:#0b3d27;flex:1 1 380px;min-width:min(330px,100%);position:relative;overflow:hidden;
+.event-strip{--ev:#16a34a;--ev2:#0b3d27;flex:1 1 100%;min-width:min(330px,100%);position:relative;overflow:hidden;
   display:flex;align-items:center;gap:11px;text-align:left;border:2px solid var(--ev);border-radius:16px;
   padding:7px 13px 10px;background:linear-gradient(115deg,var(--ev2),var(--ev) 130%);color:#fff;
   box-shadow:0 10px 26px rgba(11,61,39,.28);transition:transform .16s;min-height:54px}
@@ -2007,19 +2007,19 @@ button,.gift-box{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 .event-strip .es-ico{font-size:27px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));animation:floaty 2.2s ease-in-out infinite}
 .event-strip .es-main{flex:1;min-width:0;position:relative;z-index:1}
 .event-strip .es-main b.es-short{display:none}
-.event-strip .es-main b{display:block;font-family:"Bricolage Grotesque";font-size:16.5px;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.event-strip .es-main small{display:block;color:rgba(255,255,255,.86);font-weight:700;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.event-strip .es-time{flex:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:27px;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.event-strip .es-main b{display:block;font-family:"Bricolage Grotesque";font-size:15.5px;line-height:1.12;overflow-wrap:break-word}
+.event-strip .es-main small{display:block;color:rgba(255,255,255,.9);font-weight:700;font-size:11.5px;line-height:1.3;overflow-wrap:break-word;margin-top:2px}
+.event-strip .es-time{flex:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 .event-strip .es-cta{flex:none;background:#fff;color:var(--ev2);font-weight:900;font-size:12.5px;border-radius:999px;padding:7px 12px;white-space:nowrap}
 .event-strip .es-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.22)}
 .event-strip .es-bar i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
-.event-strip.soon{animation:eventSoon .8s ease-in-out infinite}
+.event-strip.ev-soon{animation:eventSoon .8s ease-in-out infinite}
 .event-strip.live{animation:eventLivePulse .9s ease-in-out infinite}
-.event-strip.live .es-time{font-size:34px}
+.event-strip.live .es-time{font-size:30px}
 .event-strip.urgent{animation:eventUrgent .42s ease-in-out infinite}
 @keyframes eventSoon{0%,100%{box-shadow:0 10px 26px rgba(11,61,39,.28)}50%{box-shadow:0 0 0 5px rgba(255,217,77,.55),0 12px 30px rgba(11,61,39,.4)}}
-@keyframes eventLivePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
-@keyframes eventUrgent{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.03);filter:brightness(1.22)}}
+@keyframes eventLivePulse{0%,100%{box-shadow:0 10px 26px rgba(11,61,39,.28)}50%{box-shadow:0 0 0 4px rgba(255,255,255,.45),0 12px 30px rgba(11,61,39,.42)}}
+@keyframes eventUrgent{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
 .bf-tag{position:absolute;bottom:10px;left:10px;z-index:2;background:#101410;color:#ffd94d;border:1.5px solid #ffd94d;font-weight:900;font-size:12px;border-radius:999px;padding:5px 11px;animation:pulseGlow 1.2s infinite}
 .bf-chip{display:inline-block;background:#101410;color:#ffd94d;font-weight:900;font-size:11px;border-radius:999px;padding:3px 9px;vertical-align:2px}
 #eventGlow{position:fixed;inset:0;z-index:72;pointer-events:none;opacity:0;transition:opacity .35s;
@@ -2106,9 +2106,11 @@ body.event-live #eventExtend{display:block}
   .event-strip .es-time{font-size:18px}
   .event-strip .es-cta{display:none}
   body.event-live .rank-strip{display:none}
-  body.event-live .event-strip{flex-basis:100%;min-height:38px}
+  body.event-live .event-strip{flex-basis:100%;min-height:38px;flex-wrap:wrap;padding:7px 11px 10px}
+  body.event-live .event-strip .es-main{flex:1 1 170px}
   body.event-live .event-strip .es-main b{font-size:15px}
-  body.event-live .event-strip .es-main small{display:block;font-size:11px}
+  body.event-live .event-strip .es-main small{display:block;font-size:11.5px}
+  body.event-live .event-strip .es-cta{display:block;margin-left:auto;font-size:12px;padding:6px 11px}
   .event-strip.live .es-time{font-size:26px}
   .bf-tag{bottom:6px;left:6px;font-size:10px;padding:3px 8px}
   #eventSummary{bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:13px 15px}
@@ -3478,6 +3480,7 @@ function normalizeState(s){
   if(!s.pendingOrder||typeof s.pendingOrder!=="object"
       ||typeof s.pendingOrder.order_id!=="string"||typeof s.pendingOrder.status_token!=="string")
     s.pendingOrder=null;
+  if(s.pendingOrder&&typeof s.pendingOrder.created_at!=="number") s.pendingOrder.created_at=Date.now();
   if(!s.lastReceipt||typeof s.lastReceipt!=="object") s.lastReceipt=null;
   /* cliente salvo antigo: carro dos sonhos precisa atender os próprios requisitos */
   var dc = carById(s.client.desiredCarId);
@@ -3908,7 +3911,7 @@ function renderEventStrip(force){
   el.innerHTML='<span class="es-ico">'+def.icon+'</span>'
     + '<span class="es-main"><b class="es-long">'+(phase==="live"?esc(def.name)+" rolando!":esc(def.name))+'</b>'
     + '<b class="es-short">'+(phase==="live"?esc(def.short)+" rolando!":"⚡ "+esc(def.short))+'</b>'
-    + '<small>'+esc(def.desc)+' · '+totalSec+'s'+(premium?" · 👑 Premium +15s":" · 👑 Premium dura +15s")+'</small></span>'
+    + '<small>'+esc(def.desc)+(phase==="live"?(premium?" · 👑 +15s Premium":""):' · '+totalSec+'s'+(premium?" · 👑 Premium +15s":" · 👑 Premium dura +15s"))+'</small></span>'
     + '<span class="es-time" data-event-time>--:--</span>'
     + '<span class="es-cta">'+esc(def.cta)+'</span>'
     + '<span class="es-bar"><i data-event-bar></i></span>';
@@ -3950,7 +3953,7 @@ function tickEventStrip(now){
   }
   var extBtn=document.getElementById("eventExtend");
   if(extBtn && activeId) extBtn.textContent="⏱️ +15s de evento · "+eventExtendPrice()+" 🪙";
-  el.classList.toggle("soon",!activeId && remain<=30000);
+  el.classList.toggle("ev-soon",!activeId && remain<=30000);
   el.classList.toggle("urgent",!!activeId && remain<=5000);
   document.body.classList.toggle("event-urgent",!!activeId && remain<=5000);
 }
@@ -6766,6 +6769,30 @@ var PAY_PRICES = {"pacote-apoio":500,"pacote-essencial":990,"pacote-completo":19
   "pistoes-10k":290,"pistoes-32k":490,"pistoes-55k":690,"pistoes-120k":990,"pistoes-375k":1990,
   "pistoes-650k":2790,"pistoes-1350k":3990,"ofertas-estoque":500};
 var checkoutState=null, payBusy=false, payPollTimer=null, payPollCount=0;
+var PENDING_ORDER_TTL_MS=2*60*60*1000; /* link de pagamento vale 2h: pedido nao pago expira sozinho */
+function pendingOrderExpired(p){
+  return !!(p&&typeof p.created_at==="number"&&Date.now()-p.created_at>PENDING_ORDER_TTL_MS);
+}
+function clearPendingOrderLocal(){
+  stopPayPoll(); state.pendingOrder=null; payToastShown=false; save();
+}
+function openCancelPendingSheet(){
+  var p=state.pendingOrder; if(!p) return;
+  openSheet('<div class="celebrate"><span class="big-ico">🧾</span><h2>Não pagou essa compra?</h2>'
+    + '<p>Pedido: <b>'+esc(p.label||"Loja Turbo")+'</b>'+(p.price_cents?' · '+brl(p.price_cents/100):"")
+    + '.<br>Cancelar só apaga o aviso <b>neste aparelho</b> — nada é cobrado e nada já pago ou resgatado é apagado. Se você <b>já pagou</b>, não cancela: toca em verificar que a gente libera.</p>'
+    + '<button class="btn btn-gold" style="width:100%;padding:15px;font-size:16px" data-action="pay-verify">✅ Já paguei — verificar e liberar</button>'
+    + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="pay-cancel-confirm">Não paguei — cancelar esta compra</button>'
+    + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Voltar</button></div>');
+  sfx("pop");
+}
+function cancelPendingOrder(){
+  if(!state.pendingOrder) return;
+  clearPendingOrderLocal();
+  closeSheet(); render();
+  toast("🧾 Compra cancelada","Pedido apagado deste aparelho. Nada foi cobrado — quando quiser, é só comprar de novo na Loja Turbo.","gold");
+  sfx("pop");
+}
 /* captura o retorno do checkout antes de qualquer limpeza de URL */
 var payReturn = (function(){
   try{
@@ -7038,7 +7065,8 @@ function redeemSectionHTML(){
     + '<section class="card premium-card" style="margin-bottom:20px">'
     + (p?'<p style="margin:0 0 12px">⏳ <b>Pedido aguardando pagamento:</b> '+esc(p.label||"Loja Turbo")
         +(p.price_cents?' · '+brl(p.price_cents/100):"")
-        +'<br><button class="btn btn-gold" style="width:100%;padding:16px;font-size:17px;margin-top:10px" data-action="pay-pending">✅ Já paguei — verificar e liberar</button></p>':"")
+        +'<br><button class="btn btn-gold" style="width:100%;padding:16px;font-size:17px;margin-top:10px" data-action="pay-pending">✅ Já paguei — verificar e liberar</button>'
+        +'<button class="btn btn-ghost" style="width:100%;margin-top:10px" data-action="pay-cancel">Não paguei / cancelar esta compra</button></p>':"")
     + '<div class="redeem-row"><input class="pay-code-input" placeholder="RT-XXXX-XXXX-XXXX" aria-label="Código de resgate da compra" autocomplete="off" autocapitalize="characters">'
     + '<button class="btn btn-gold" data-action="redeem-pay-code">Resgatar código 🎟️</button></div>'
     + (last&&last.code?'<p style="color:var(--muted);font-weight:600;font-size:13px;margin:12px 0 0">🧾 Última compra confirmada neste aparelho: <b>'+esc(last.code)+'</b>'
@@ -7050,9 +7078,10 @@ function payPendingBannerHTML(){
   if(!p) return "";
   return '<section class="pay-banner"><h3>⏳ Compra aguardando confirmação</h3>'
     + '<p>'+esc(p.label||"Loja Turbo")+(p.price_cents?' · '+brl(p.price_cents/100):"")
-    + ' — se você já pagou no Pix ou cartão, toca no botão que a gente confere com a InfinitePay e libera na hora.</p>'
+    + ' — se você já pagou no Pix ou cartão, toca no botão que a gente confere com a InfinitePay e libera na hora. Não pagou? Cancela aqui embaixo, sem cobrança. Pedido não pago expira sozinho em 2h.</p>'
     + '<button class="btn btn-gold" data-action="pay-pending">✅ Já paguei — verificar e liberar</button>'
-    + '<button class="btn btn-ghost" data-action="open-redeem">🎟️ Inserir código de resgate</button></section>';
+    + '<button class="btn btn-ghost" data-action="open-redeem">🎟️ Inserir código de resgate</button>'
+    + '<button class="btn btn-ghost" data-action="pay-cancel">Não paguei / cancelar esta compra</button></section>';
 }
 function openRedeemSheet(){
   openSheet('<div class="celebrate"><span class="big-ico">🎟️</span><h2>Inserir código</h2>'
@@ -7073,7 +7102,8 @@ function openPayWaitSheet(msg){
     + '<button class="btn btn-gold" style="width:100%;padding:16px;font-size:17px" data-action="pay-verify">✅ Já paguei — verificar e liberar</button>'
     + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="open-redeem">🎟️ Inserir código de resgate</button>'
     + (p.checkout_url?'<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="pay-goto">Voltar pra página de pagamento 💳</button>':"")
-    + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Continuar jogando</button></div>');
+    + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Continuar jogando</button>'
+    + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="pay-cancel">Não paguei / cancelar esta compra</button></div>');
 }
 function stopPayPoll(){
   if(payPollTimer){ clearInterval(payPollTimer); payPollTimer=null; }
@@ -7150,6 +7180,11 @@ function verifyPendingOrder(manual){
         + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="premium">Voltar pra Loja Turbo 🛍️</button>'
         + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Fechar</button></div>');
       sfx("error");
+    }else if(pendingOrderExpired(state.pendingOrder)){
+      /* passou do prazo do link (2h) e o servidor diz que nao pagou: some sozinho */
+      clearPendingOrderLocal(); render();
+      if(document.getElementById("payWaitSheet")) closeSheet();
+      toast("⏳ Pedido expirado","O pedido não pago passou do prazo de 2h e foi apagado deste aparelho. Nada foi cobrado.","gold");
     }else{
       if(!document.getElementById("payWaitSheet")) showPayWait("",manual);
       startPayPoll();
@@ -9643,6 +9678,8 @@ document.addEventListener("click",function(e){
   else if(action==="pay-verify"){ verifyPendingOrder(true); }
   else if(action==="pay-goto"){ if(state.pendingOrder&&state.pendingOrder.checkout_url) location.assign(state.pendingOrder.checkout_url); }
   else if(action==="pay-pending"){ openPayWaitSheet(""); verifyPendingOrder(true); }
+  else if(action==="pay-cancel"){ openCancelPendingSheet(); }
+  else if(action==="pay-cancel-confirm"){ cancelPendingOrder(); }
   else if(action==="redeem-pay-code"){ submitRedeemCode(btn); }
   else if(action==="open-redeem"){ openRedeemSheet(); }
   else if(action==="spend-coins"){ spendCoins(btn.getAttribute("data-kind")); }
@@ -10266,6 +10303,7 @@ setInterval(function(){
 setInterval(function(){
   processReceivables(false);
   maybeConsorcioDraw(false);
+  if(state.pendingOrder&&pendingOrderExpired(state.pendingOrder)) verifyPendingOrder(false);
   var changed=false;
   activeChats().forEach(function(c){
     if(chatUnlocked() && !c.contemplado && convInterest(c)<=0){
