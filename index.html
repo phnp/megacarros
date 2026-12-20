@@ -1051,8 +1051,6 @@ body.theme-neon .account-btn,body.theme-magnata .account-btn{color:var(--ink)}
 .theme-card small{color:var(--muted);font-weight:650;font-size:12px;line-height:1.4}
 .theme-card .t-state{font-weight:900;font-size:12px}
 @media(max-width:760px){.theme-grid{grid-template-columns:1fr 1fr;gap:8px}.theme-card{padding:10px}.theme-card .swatch{height:38px}}
-.test-event-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.test-event-grid .btn{padding:12px 10px;font-size:13.5px}
 body.theme-magnata .client-card{border-color:#c084fc}
 body.theme-magnata .pass-btn{background:linear-gradient(90deg,#581c87,#b45309);color:#fff7d6}
 .supporter-tag{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(180deg,#bae6fd,#38bdf8);color:#082f49;font-size:10.5px;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:2px 9px;text-transform:uppercase;white-space:nowrap}
@@ -2330,7 +2328,7 @@ var RAW_CARS = [
 ["Orbe Tempestade",2025,470,"Esportivo","raro",479900],["Ferra Predador",2026,620,"Esportivo","epico",719900],
 ["Lume Supernova",2026,780,"Esportivo","epico",1099900],["Nimbus Fênix",2026,950,"Esportivo","lendario",1899900],
 ["Zênite Quasar",2026,1100,"Esportivo","lendario",2799900],["Vetor Pulsar",2026,1300,"Esportivo","superluxo",8000000,135],
-["Nimbus Singularidade",2026,1600,"Esportivo","hiper",90000000,320],
+["Nimbus Singularidade",2026,1600,"Esportivo","hiper",90000000,400],
 ["Lume Brisa do Mar",2024,260,"Conversível","incomum",164900],["Veltra Horizonte Azul",2025,330,"Conversível","raro",259900],
 ["Koda Pôr do Sol",2025,420,"Conversível","raro",379900],["Orbe Riviera",2026,540,"Conversível","epico",559900],
 ["Ferra Sol Nascente",2026,680,"Conversível","epico",819900],["Nimbus Aurora Boreal",2026,840,"Conversível","lendario",1349900],
@@ -2449,14 +2447,16 @@ var RANKS = [
  {name:"Titã Turbo",xp:400000,reward:{cash:10000000,chest:"lendario"},perk:"+5 de chance e +5% de lucro (totais +18 / −15% / +18%)",colors:["#6ee7b7","#047857","#ecfdf5"],chevrons:3,stars:3,chance:5,profit:5,crown:true},
  {name:"Mito Eterno",xp:750000,reward:{cash:20000000,pistons:130000,coins:120},perk:"Bônus máximos de lenda viva: +5 de chance, −5% no Mercado e +5% de lucro",colors:["#fde68a","#111827","#fff7d6"],chevrons:3,stars:3,chance:5,discount:5,profit:5,crown:true}
 ];
+/* Calendario: +1 Moeda Turbo TODO dia (dia 7 sao 3), alem do resto.
+   Moeda nao multiplica por pacote (ver dailyRewardFor). */
 var DAILY_REWARDS = [
- {icon:"💵",short:"R$ 6 mil + 300 🔩",reward:{cash:6000,pistons:300}},
- {icon:"🧾",short:"3 IPVA + 400 🔩",reward:{ipva:3,pistons:400}},
- {icon:"🚀",short:"R$ 12 mil + 2 Super + 200 🔩",reward:{cash:12000,super:2,pistons:200}},
- {icon:"🔩",short:"900 🔩 + 3 IPVA",reward:{pistons:900,ipva:3}},
- {icon:"💰",short:"R$ 25 mil + 3 Super + 400 🔩",reward:{cash:25000,super:3,pistons:400}},
- {icon:"⭐",short:"1.600 🔩 + 4 IPVA",reward:{pistons:1600,ipva:4}},
- {icon:"🎁",short:"R$ 60 mil + 2.500 🔩 + 5 Super + 2 moedas + baú",reward:{cash:60000,pistons:2500,super:5,coins:2,chest:"raro"},box:true}
+ {icon:"💵",short:"R$ 6 mil + 300 🔩 + 1 🪙",reward:{cash:6000,pistons:300,coins:1}},
+ {icon:"🧾",short:"3 IPVA + 400 🔩 + 1 🪙",reward:{ipva:3,pistons:400,coins:1}},
+ {icon:"🚀",short:"R$ 12 mil + 2 Super + 200 🔩 + 1 🪙",reward:{cash:12000,super:2,pistons:200,coins:1}},
+ {icon:"🔩",short:"900 🔩 + 3 IPVA + 1 🪙",reward:{pistons:900,ipva:3,coins:1}},
+ {icon:"💰",short:"R$ 25 mil + 3 Super + 400 🔩 + 1 🪙",reward:{cash:25000,super:3,pistons:400,coins:1}},
+ {icon:"⭐",short:"1.600 🔩 + 4 IPVA + 1 🪙",reward:{pistons:1600,ipva:4,coins:1}},
+ {icon:"🎁",short:"R$ 60 mil + 2.500 🔩 + 5 Super + 3 moedas 🪙 + baú",reward:{cash:60000,pistons:2500,super:5,coins:3,chest:"raro"},box:true}
 ];
 function achVal(kind){
   var st=state.stats;
@@ -3512,7 +3512,7 @@ var COIN_PACKS = [
   {coins:20,price:"R$ 4,90",label:"10 ofertas reveladas ou consórcio liberado (20)"},
   {coins:55,price:"R$ 9,90",label:"Semana de liberações +15 e revelações"},
   {coins:130,price:"R$ 19,90",label:"Super Luxo de entrada (80) + consumíveis",flag:"Popular"},
-  {coins:320,price:"R$ 39,90",label:"Hiper de 210 moedas ou ~10 dias de consumíveis",flag:"Melhor valor"}
+  {coins:320,price:"R$ 39,90",label:"Hiper de 280 moedas + consumíveis (o máximo custa 400)",flag:"Melhor valor"}
 ];
 /* Comprar Pistões — escada estilo McDonald's: o preço sobe devagar
    (R$ 2,90 → 4,90 → 6,90 → 9,90 → 19,90 → 27,90 → 39,90) e a entrega
@@ -3564,18 +3564,14 @@ var THEMES = {
   padrao:{id:"padrao",name:"Tema Turbo (padrão)",swatch:"linear-gradient(135deg,#a8d92e,#0b3d27)",icon:"🏁",
     unlockLabel:"Liberado pra todo mundo"},
   apoiador:{id:"apoiador",name:"Tema Apoiador 💙",coinPrice:25,swatch:"linear-gradient(135deg,#7dd3fc,#075985)",icon:"💙",
-    unlockLabel:"Pacote Apoiador (R$ 5,00)"},
-  dourado:{id:"dourado",name:"Tema Dourado 👑",coinPrice:45,swatch:"linear-gradient(135deg,#ffe27a,#b45309)",icon:"👑",
-    unlockLabel:"Acesso Completo (R$ 19,90) ou 45 Moedas Turbo"},
-  neon:{id:"neon",name:"Tema Neon 🌌",coinPrice:35,swatch:"linear-gradient(135deg,#22d3ee,#a855f7 60%,#070714)",icon:"🌌",
-    unlockLabel:"35 Moedas Turbo"},
-  magnata:{id:"magnata",name:"Tema + Moldura Magnata 🌌👑",coinPrice:70,swatch:"linear-gradient(135deg,#ffd94d,#581c87 60%,#12081f)",icon:"🌌👑",
-    unlockLabel:"Completão Magnata (R$ 27,90) ou 70 Moedas Turbo"}
+    unlockLabel:"Pacote Apoiador (R$ 5,00) ou 25 Moedas Turbo"},
+  dourado:{id:"dourado",name:"Tema Dourado 👑",coinPrice:70,swatch:"linear-gradient(135deg,#ffe27a,#b45309)",icon:"👑",
+    unlockLabel:"Acesso Completo (R$ 19,90) ou 70 Moedas Turbo"},
+  neon:{id:"neon",name:"Tema Neon 🌌",coinPrice:50,swatch:"linear-gradient(135deg,#22d3ee,#a855f7 60%,#070714)",icon:"🌌",
+    unlockLabel:"50 Moedas Turbo"},
+  magnata:{id:"magnata",name:"Tema + Moldura Magnata 🌌👑",coinPrice:100,swatch:"linear-gradient(135deg,#ffd94d,#581c87 60%,#12081f)",icon:"🌌👑",
+    unlockLabel:"Completão Magnata (R$ 27,90) ou 100 Moedas Turbo"}
 };
-/* TEMPORARIO (teste do Pedro): temas liberados pra ele testar todos.
-   Religar o cadeado antes do lancamento publico, junto com a remocao do
-   botao Testar Acesso Completo e dos botoes de acionar evento. */
-var THEMES_TEST_UNLOCKED = true;
 function planTier(){ return state.plan && PLANS[state.plan] ? PLANS[state.plan].tier : 0; }
 function testActive(){ return !!(state.testUntil && state.testUntil>Date.now()); }
 function effTier(){ return Math.max(planTier(), testActive()?3:0); }
@@ -3638,10 +3634,7 @@ function themeReallyUnlocked(id){
   if(id==="magnata") return effTier()>=4;
   return false;
 }
-function themeUnlocked(id){
-  if(THEMES_TEST_UNLOCKED) return true; /* teste do Pedro: todos selecionaveis */
-  return themeReallyUnlocked(id);
-}
+function themeUnlocked(id){ return themeReallyUnlocked(id); }
 function activeTheme(){
   var t=state.theme||"padrao";
   return themeUnlocked(t) ? t : "padrao";
@@ -6586,8 +6579,8 @@ function spendOptions(){
      desc:"Venda cartas de consórcio sem precisar de pacote: comissão de "+benefits().consRate+"% na hora e cliente contemplado voltando pra comprar."},
     {kind:"chat",icon:"💬",name:"Liberar o Chat agora",cost:10,owned:chatUnlocked(),
      desc:"Recupere quem recusou no Pix, cartão e financiamento sem esperar o nível 4 ou as 25 vendas."},
-    {kind:"funcionario",icon:"👥",name:"Funcionário extra",cost:70+extra*35,owned:extra>=3,
-     desc:"+1 vendedor vendendo enquanto você está fora, pra sempre. Você tem "+extra+" extra(s) (máx. 3)."},
+    {kind:"funcionario",icon:"👥",name:"Funcionário extra",cost:100+extra*50,owned:extra>=3,
+     desc:"+1 vendedor vendendo enquanto você está fora, pra sempre (100, depois 150 e 200 moedas). Você tem "+extra+" extra(s) (máx. 3)."},
     {kind:"xp250",icon:"🎖️",name:"Acelerar patente +250 XP",cost:14,owned:false,
      desc:"Um empurrão na escada de patentes (o multiplicador do seu plano ainda aplica)."},
     {kind:"xp750",icon:"🚀",name:"Acelerar patente +750 XP",cost:35,owned:false,
@@ -6598,11 +6591,13 @@ function spendOptions(){
      desc:"−25% na próxima compra com caixa no Mercado. Consumível: usou, acabou — compra de novo quando quiser."},
     {kind:"contas",icon:"🧾",name:"Quitar contas da loja",cost:18,owned:!!(state.bill&&state.bill.paid),
      desc:"Paga as contas do dia com moedas e libera o lucro cheio das vendas."},
-    {kind:"tema-neon",icon:"🌌",name:"Tema Neon",cost:35,owned:themeReallyUnlocked("neon"),
+    {kind:"tema-apoiador",icon:"💙",name:"Tema Apoiador",cost:25,owned:themeReallyUnlocked("apoiador"),
+     desc:"O azul de quem fortalece o jogo — também vem no pacote Apoio de R$ 5,00."},
+    {kind:"tema-neon",icon:"🌌",name:"Tema Neon",cost:50,owned:themeReallyUnlocked("neon"),
      desc:"HUB com brilho neon roxo e ciano. Estilo de quem manda no pátio à noite."},
-    {kind:"tema-dourado",icon:"👑",name:"Tema Dourado",cost:45,owned:themeReallyUnlocked("dourado"),
+    {kind:"tema-dourado",icon:"👑",name:"Tema Dourado",cost:70,owned:themeReallyUnlocked("dourado"),
      desc:"O dourado do Acesso Completo, sem precisar do pacote."},
-    {kind:"tema-magnata",icon:"🌌",name:"Tema + Moldura Magnata",cost:70,owned:themeReallyUnlocked("magnata"),
+    {kind:"tema-magnata",icon:"🌌",name:"Tema + Moldura Magnata",cost:100,owned:themeReallyUnlocked("magnata"),
      desc:"A moldura mais absurda do jogo na sua patente e na HUB."}
   ];
 }
@@ -6719,7 +6714,7 @@ function viewPremium(){
       + '<button class="btn btn-gold" data-action="buy-coins" data-idx="'+i+'">Comprar moedas 🪙</button></div>';
   }).join("");
   var coins = '<div id="coinsSection"><h2 class="section-title">🪙 Moedas Turbo</h2>'
-    + '<p class="section-sub">A moeda premium do jogo, agora com <b>o dobro de moedas pelo mesmo preço</b>: <b>20 moedas = R$ 4,90</b> já liberam o consórcio; o <b>Super Luxo de entrada custa 80 moedas</b> (patente Gerente) e cabe no pacote de R$ 19,90 com folga; o <b>Hiper de 210 moedas</b> cabe no de R$ 39,90 e ainda sobram 110. Ganhando jogando: dia 7 da diária, conquistas altas, metas de convite e baús.</p>'
+    + '<p class="section-sub">A moeda premium do jogo, agora com <b>o dobro de moedas pelo mesmo preço</b>: <b>20 moedas = R$ 4,90</b> já liberam o consórcio; o <b>Super Luxo de entrada custa 80 moedas</b> (patente Gerente) e cabe no pacote de R$ 19,90 com folga; o <b>Hiper de entrada custa 180 moedas</b> e o máximo, o <b>Nimbus Singularidade, 400 moedas</b> — nem o maior pacote compra o topo sozinho. Ganhando jogando: <b>1 Moeda Turbo todo dia no calendário</b> (3 no dia 7), conquistas altas, metas de convite e baús.</p>'
     + '<div class="pack-grid" style="margin-bottom:20px">'+coinPacks+'</div>'
     + '<h2 class="section-title">Gastar Moedas Turbo</h2>'
     + '<p class="section-sub">Saldo: <b style="color:#b45309">'+num(state.coins||0)+' moedas</b>. Carros Super Luxo e Hipercarros ficam no Mercado, a partir de 80 moedas — patente continua sendo a segunda chave.</p>'
@@ -6861,7 +6856,7 @@ function dailyCardHTML(){
   var tomorrow=dailyRewardFor(dailyCalDay((claimedToday?streak:streak+1)+1));
   return '<section class="card mini-card" style="margin-bottom:18px;border:2px solid #fcd34d;background:linear-gradient(130deg,#fffbeb,#fff)">'
     + '<h3 style="font-size:20px">🔥 Recompensa diária — sequência de '+streak+' dia(s)</h3>'
-    + '<p style="color:var(--muted);font-weight:600;margin:0">Calendário de 7 dias com recompensas crescentes. Dia 7 tem caixa grande 🎁.'
+    + '<p style="color:var(--muted);font-weight:600;margin:0">Calendário de 7 dias com recompensas crescentes e <b>+1 Moeda Turbo todo dia 🪙</b> (3 no dia 7, que tem caixa grande 🎁). A moeda não multiplica por pacote.'
     + (benefits().dailyMult>1?' <b style="color:#b45309">Suas recompensas são ×'+String(benefits().dailyMult).replace('.',',')+' pelo seu plano 👑</b>':' Com Essencial/Completo/Magnata, a diária multiplica 👑')+'</p>'
     + dailyCalendarHTML(todayDay, streak)
     + (pending
@@ -8381,7 +8376,7 @@ function dailySheetHTML(){
   }
   return '<div class="celebrate"><span class="big-ico">🔥</span>'
     + '<span class="chip gold">🔥 Recompensa diária disponível!</span><h2>Resgate seu prêmio de hoje</h2>'
-    + '<p>Sequência de <b>'+d.streak+' dia(s)</b> · dia <b>'+d.day+' de 7</b> do calendário'
+    + '<p>Sequência de <b>'+d.streak+' dia(s)</b> · dia <b>'+d.day+' de 7</b> do calendário · <b>+1 Moeda Turbo todo dia 🪙</b>'
     + (benefits().dailyMult>1?' · <b style="color:#b45309">×'+String(benefits().dailyMult).replace(".",",")+' pelo seu plano 👑</b>':"")+'</p>'
     + dailyCalendarHTML(d.day, d.streak)
     + '<div class="reward-num" style="font-size:clamp(24px,5.6vw,38px)">'+esc(rewardLabel(d.rw.reward))+'</div>'
@@ -8713,14 +8708,6 @@ function openAccount(){
   animateNum(document.getElementById("accountNum"),0,100000,money,1000);
 }
 function openSettings(){
-  /* BOTAO DE TESTE DO PEDRO: ativa o Acesso Completo por 15 minutos pra ele
-     conferir como ficou. REMOVER este botao da versao publica. */
-  var testBtn = planTier()>=3
-    ? '<button class="btn btn-ghost" style="width:100%" disabled>👑 Você já tem '+(planTier()>=4?"o Completão Magnata":"o Acesso Completo")+'</button>'
-    : testActive()
-      ? '<div class="share-bonus ready" style="margin:0 0 10px"><span style="font-size:24px">⏱️</span><span><b>Teste do Acesso Completo ativo</b> · faltam <span data-test-countdown>'+fmtCountdown(state.testUntil-Date.now())+'</span><br>O que você ganhar no período fica seu.</span></div>'
-        + '<button class="btn btn-danger" style="width:100%" data-action="test-stop">Encerrar teste agora</button>'
-      : '<button class="btn btn-gold" style="width:100%;padding:15px" data-action="test-full">⏱️ Testar Acesso Completo (temporário · 15 min)</button>';
   var themeBtns=Object.keys(THEMES).map(function(id){
     var th=THEMES[id], really=themeReallyUnlocked(id);
     var active=activeTheme()===id, saved=(state.theme||"padrao")===id;
@@ -8730,19 +8717,11 @@ function openSettings(){
         ? '<span class="t-state" style="color:var(--red)">🔒 Guardado, mas trancado — usando o Tema Turbo</span>'
         : really
           ? '<span class="t-state" style="color:#15803d">✓ Liberado — toca pra usar</span>'
-          : THEMES_TEST_UNLOCKED
-            ? '<span class="t-state" style="color:#b45309">🧪 Liberado pra teste — toca pra usar</span>'
-            : '<span class="t-state">🔒 Trancado</span>';
+          : '<span class="t-state">🔒 Trancado</span>';
     return '<button class="theme-card'+(active?" active":"")+'" data-action="set-theme" data-theme="'+id+'">'
       + '<span class="swatch" style="background:'+th.swatch+'">'+th.icon+'</span>'
       + '<b>'+th.name+'</b>'+stateLine
-      + '<small>'+(really&&id!=="padrao"?"Já é seu ✓ · ":"De verdade libera: ")+th.unlockLabel+'</small></button>';
-  }).join("");
-  /* BOTOES DE TESTE DE EVENTO DO PEDRO (temporarios: remover antes do
-     lancamento publico, junto com o botao Testar Acesso Completo e
-     religando o cadeado dos temas). */
-  var testEventBtns=EVENTS.map(function(e){
-    return '<button class="btn btn-ghost" data-action="test-event" data-id="'+e.id+'">'+e.icon+' '+esc(e.short)+' · '+e.dur+'s</button>';
+      + '<small>'+(really&&id!=="padrao"?"Já é seu ✓ · ":"Libera com: ")+th.unlockLabel+'</small></button>';
   }).join("");
   openSheet('<div class="sheet-head"><div><h2>⚙️ Configurações</h2><p>Do seu jeito, sem perder o ritmo</p></div>'
     + '<button class="sheet-close" data-action="close-sheet" aria-label="Fechar">✕</button></div>'
@@ -8761,12 +8740,8 @@ function openSettings(){
     +   '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="nav" data-view="premium">Abrir a Loja Turbo →</button></section>'
     + '<section class="card mini-card" style="margin-bottom:14px"><h3>🎨 Tema do jogo inteiro</h3>'
     +   '<div class="theme-grid">'+themeBtns+'</div>'
-    +   '<p style="color:var(--muted);font-weight:600;font-size:13px;margin:10px 0 0">Cada tema muda paleta, fundo, cards, HUD e barra inferior na hora — e fica salvo. 🧪 Nesta fase de teste todos estão liberados; o cadeado de verdade (pacote/Moedas Turbo) volta antes do lançamento.</p></section>'
-    + '<section class="card mini-card" style="margin-bottom:14px;border:2px dashed #f59e0b"><h3>🧪 Testar eventos relâmpago (temporário)</h3>'
-    +   '<p style="color:var(--muted);font-weight:600;font-size:13px;margin:0 0 11px">Aciona o evento na hora, com animação completa e efeito de verdade, e te leva pra tela certa. Remover antes do lançamento público.</p>'
-    +   '<div class="test-event-grid">'+testEventBtns+'</div></section>'
+    +   '<p style="color:var(--muted);font-weight:600;font-size:13px;margin:10px 0 0">Cada tema muda paleta, fundo, cards, HUD e barra inferior na hora — e fica salvo. Tema trancado libera com o pacote correspondente ou com Moedas Turbo na Loja Turbo.</p></section>'
     + '<div style="display:grid;gap:10px">'
-    +   testBtn
     +   '<button class="btn btn-ghost" data-action="replay-tutorial">🎓 Rever tutorial</button>'
     +   '<button class="btn btn-danger" data-action="ask-reset">↺ Reiniciar o jogo do zero</button>'
     + '</div>');
@@ -9311,22 +9286,6 @@ document.addEventListener("click",function(e){
     toast("🧩 Coleção completa: "+colDef.name+"!",rewardLabel(colDef.reward),"gold");
     gainXP(150); checkAchievements(false); save();
   }
-  else if(action==="test-full"){
-    /* BOTAO DE TESTE DO PEDRO (remover da versao publica) */
-    if(planTier()>=3){ toast("👑 Você já tem o Completo","Não precisa de teste: já é seu pra sempre.","gold"); return; }
-    state.testUntil=Date.now()+15*60000;
-    save(); renderChrome(); render(); applyTheme();
-    sfx("rankup"); confetti(90); vibrate([70,40,120]);
-    toast("⏱️ Teste do Acesso Completo ativo por 15 minutos!","Épicos, consórcio, chat ilimitado, XP em dobro, funcionários… tudo liberado. O cronômetro fica na barra da patente.","gold");
-    openSettings();
-  }
-  else if(action==="test-stop"){
-    state.testUntil=0;
-    save(); renderChrome(); render(); applyTheme();
-    sfx("pop");
-    toast("⏱️ Teste encerrado","Voltou ao normal — seu progresso e tudo que ganhou no período continuam seus.","gold");
-    openSettings();
-  }
   else if(action==="set-theme"){
     var themeId=btn.getAttribute("data-theme");
     if(!themeUnlocked(themeId)){ toast("🎨 Tema bloqueado","Libera assim: "+THEMES[themeId].unlockLabel+".","bad","nav","premium"); return; }
@@ -9474,14 +9433,6 @@ document.addEventListener("click",function(e){
   }
   else if(action==="event-summary-close"){
     document.getElementById("eventSummary").classList.remove("show");
-  }
-  else if(action==="test-event"){
-    /* BOTAO DE TESTE DO PEDRO (remover da versao publica) */
-    var testDef=eventDef(btn.getAttribute("data-id"));
-    if(!testDef) return;
-    closeSheet();
-    go(testDef.view);
-    startEventNow(testDef.id);
   }
   else if(action==="offer-snooze"){
     state.offerSnoozeUntilSold=state.stats.sold+30;
