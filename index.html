@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f1; --paper:#ffffff; --ink:#10231a; --muted:#5c6f63; --faint:#8aa192;
+  --bg:#f4f6f1; --paper:#ffffff; --ink:#10231a; --muted:#4d6355; --faint:#5f7567;
   --deep:#0b3d27; --deep2:#072e1d; --green:#16a34a; --lime:#cdea4e; --lime2:#a8d92e; --mint:#e7f3e4;
   --gold:#f5b301; --gold-bg:#fff3cf; --red:#e11d48; --red-bg:#ffe4e9; --blue:#0284c7;
   --line:#e2e9de; --line2:#cbdcc9; --radius:22px;
@@ -20,6 +20,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
 body{margin:0;color:var(--ink);font-family:"Archivo",system-ui,sans-serif;background:
   radial-gradient(1000px 520px at 88% -12%,rgba(205,234,78,.35),transparent 60%),
   radial-gradient(760px 520px at -12% 26%,rgba(22,163,74,.13),transparent 60%),var(--bg);min-height:100vh}
@@ -91,7 +92,7 @@ img{max-width:100%}
 .hud{display:flex;align-items:stretch;background:var(--paper);border:1.5px solid var(--line2);border-radius:999px;padding:6px 10px;box-shadow:var(--shadow-sm);margin-left:auto}
 .hud .stat{padding:2px 16px;border-right:1px solid var(--line);min-width:0}
 .hud .stat:last-child{border-right:none}
-.hud small{display:flex;align-items:center;gap:5px;color:var(--faint);font-size:9.5px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
+.hud small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10.5px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
 .hud b{font-size:16.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--deep)}
 .hud .stat.pistons b{color:#b45309}
 .pass-btn{background:#101410;color:var(--lime);border:none;border-radius:999px;padding:13px 22px;font-weight:900;font-size:15px;display:inline-flex;gap:8px;align-items:center;box-shadow:0 12px 26px rgba(16,20,16,.3);transition:transform .18s;animation:pulseGlow 2.4s infinite}
@@ -174,7 +175,7 @@ button.bonus-panel:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(
 .empty p{margin:0 auto 16px;max-width:430px;font-size:14.5px;line-height:1.55}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
 .kv:last-child{border-bottom:none}
-.kv span{color:var(--muted);font-weight:600}.kv b{font-variant-numeric:tabular-nums;text-align:right}
+.kv span{color:var(--muted);font-weight:600}.kv b{font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere;min-width:0}
 .mini-card{padding:20px}
 .mini-card h3{margin:0 0 12px;font-size:18px}
 .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;align-items:start}
@@ -207,7 +208,9 @@ button.bonus-panel:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(
 .challenge-bar .cb-sub{color:#bfe3c8;font-size:12.5px;font-weight:600;margin-top:8px;position:relative;z-index:1}
 .goal-pill{display:flex;align-items:center;gap:12px;background:var(--paper);border:1.5px dashed #b7d69a;border-radius:16px;padding:11px 16px;margin-bottom:16px;font-weight:700;font-size:14.5px;flex-wrap:wrap}
 .goal-pill .g-ico{font-size:21px;animation:wiggle 1.6s ease-in-out infinite}
-.goal-pill .progress{flex:1;min-width:110px}
+.goal-pill>span:nth-child(2){flex:1 1 240px;min-width:min(240px,100%)}
+.goal-pill .progress{flex:1 1 170px;min-width:min(170px,100%)}
+.goal-pill .g-reward{white-space:nowrap}
 .goal-pill .g-reward{color:#b45309;font-weight:900}
 .combo-pill{background:linear-gradient(90deg,#7c2d12,#c2410c);color:#fff;border:none}
 .combo-pill .g-reward{color:#ffd94d}
@@ -220,7 +223,7 @@ button.bonus-panel:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(
 .client-card.enter{animation:cardEnter .55s cubic-bezier(.2,1.2,.3,1) both}
 @keyframes cardEnter{from{opacity:0;transform:translateY(46px) rotate(2.5deg) scale(.94)}to{opacity:1;transform:none}}
 .client-card.shake{animation:shakeX .45s both}
-.stamp{position:absolute;top:96px;z-index:5;font-family:"Bricolage Grotesque";font-weight:800;font-size:34px;letter-spacing:.05em;padding:6px 20px;border:4px solid;border-radius:14px;opacity:0;pointer-events:none;text-transform:uppercase}
+.stamp{visibility:hidden;position:absolute;top:96px;z-index:5;font-family:"Bricolage Grotesque";font-weight:800;font-size:34px;letter-spacing:.05em;padding:6px 20px;border:4px solid;border-radius:14px;opacity:0;pointer-events:none;text-transform:uppercase}
 .stamp.accept{right:26px;color:var(--green);border-color:var(--green);transform:rotate(10deg);background:rgba(220,252,231,.85)}
 .stamp.dismiss{left:26px;color:var(--red);border-color:var(--red);transform:rotate(-10deg);background:rgba(255,228,233,.85)}
 .client-head{display:flex;gap:17px;align-items:center;margin-bottom:20px}
@@ -248,7 +251,8 @@ button.bonus-panel:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(
 .info-chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px}
 .info-chip b{display:flex;align-items:center;gap:7px;font-size:14.5px}
 .info-chip span{color:var(--muted);font-size:12.5px;font-weight:600;display:block;margin-top:3px;line-height:1.4}
-.client-actions{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}
+.client-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.client-actions .accept-main{grid-column:1/-1}
 .client-actions .btn{padding:17px;font-size:17.5px;border-radius:17px}
 .swipe-hint{text-align:center;color:var(--faint);font-size:12px;font-weight:900;letter-spacing:.22em;margin:16px 0 0;text-transform:uppercase}
 .side-stack{display:grid;gap:16px}
@@ -369,7 +373,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .rank-row.me .rank-pos{color:#15803d}
 .rank-name{font-weight:800;min-width:0}
 .rank-name small{display:block;color:var(--muted);font-weight:600;font-size:12px}
-.rank-money{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank-money{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
 .league-hero{padding:24px;display:flex;gap:19px;align-items:center;flex-wrap:wrap;margin-bottom:16px;background:linear-gradient(120deg,var(--deep2),var(--deep));color:#fff;border:none}
 .league-hero .shield{font-size:56px;line-height:1;animation:floaty 2.8s ease-in-out infinite}
 .league-hero h2{margin:0;font-size:30px}
@@ -795,8 +799,9 @@ body.full-access .pass-btn{background:linear-gradient(180deg,#ffd94d,var(--gold)
   .icon-btn{order:3;width:42px;height:42px}
   .music-btn{width:auto;height:42px;padding:0 13px}
   .hud{order:4;width:100%;margin-left:0;padding:5px 4px}
-  .hud .stat{flex:1;padding:2px 7px;text-align:center}
-  .hud small{justify-content:center;font-size:8.5px;letter-spacing:.05em}
+  .hud .stat{flex:1;padding:2px 4px;text-align:center}
+  .hud .stat:nth-child(2){flex:1.3}
+  .hud small{justify-content:center;font-size:8px;letter-spacing:0}
   .hud b{font-size:13.5px}
   .view{padding:17px 14px calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .view-head h1{font-size:27px}
@@ -818,7 +823,7 @@ body.full-access .pass-btn{background:linear-gradient(180deg,#ffd94d,var(--gold)
   .bottom-nav{display:grid;grid-template-columns:repeat(10,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;
     background:rgba(255,255,255,.97);border-top:1.5px solid var(--line2);backdrop-filter:blur(14px);
     padding:6px 3px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .bottom-nav button{background:transparent;border:none;color:var(--faint);font-size:8px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 1px;border-radius:12px;min-height:52px;position:relative;transition:all .16s}
+  .bottom-nav button{background:transparent;border:none;color:var(--muted);font-size:9.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 1px;border-radius:12px;min-height:52px;position:relative;transition:all .16s}
   .bottom-nav button svg{width:22px;height:22px}
   .bottom-nav button.active{color:var(--deep);background:var(--mint);transform:translateY(-3px)}
   .bottom-nav .dot{position:absolute;top:5px;right:calc(50% - 17px);width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulseGlow 1.6s infinite}
@@ -839,8 +844,8 @@ body.full-access .pass-btn{background:linear-gradient(180deg,#ffd94d,var(--gold)
   .daily-cal{gap:5px}
   .daily-day{padding:9px 2px 7px;border-radius:12px}
   .daily-day .d-ico{font-size:20px}
-  .daily-day b{font-size:10px}
-  .daily-day small{font-size:8.5px}
+  .daily-day b{font-size:11px;line-height:1.25}
+  .daily-day small{font-size:9.5px}
   .journey::before{left:35px}
   .journey::after{left:35px}
   .j-node{grid-template-columns:72px minmax(0,1fr);margin-bottom:15px}
@@ -890,7 +895,7 @@ body.full-access .pass-btn{background:linear-gradient(180deg,#ffd94d,var(--gold)
   .matrix-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
   .matrix-row .m-feat{grid-column:1/-1}
   .matrix-row.head{display:none}
-  .matrix-row .m-cell::before{content:attr(data-p);display:block;font-size:9.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+  .matrix-row .m-cell::before{content:attr(data-p);display:block;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
 }
 .chest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr));gap:15px;margin-bottom:20px}
 .chest-card{padding:21px;text-align:center;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -937,7 +942,53 @@ body.theme-magnata .client-card{border-color:#c084fc}
 body.theme-magnata .pass-btn{background:linear-gradient(90deg,#581c87,#b45309);color:#fff7d6}
 .supporter-tag{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(180deg,#bae6fd,#38bdf8);color:#082f49;font-size:10.5px;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:2px 9px;text-transform:uppercase;white-space:nowrap}
 .magnata-tag{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(90deg,#7c3aed,#db2777,#f5b301);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:2px 9px;text-transform:uppercase;white-space:nowrap}
-@media(max-width:980px){.hud .stat{padding:2px 3px}.hud b{font-size:11.5px;letter-spacing:-.02em}.hud small{font-size:7.5px;letter-spacing:.02em}}
+@media(min-width:761px) and (max-width:980px){.hud .stat{padding:2px 3px;min-width:0}.hud b{font-size:12px;letter-spacing:-.02em}.hud small{font-size:9px;letter-spacing:.02em}}
+
+/* ============ playtest: faixa do combo, bundle, desejo, resgatar tudo ============ */
+.combo-band{position:relative;height:30px;margin:7px 2px 0}
+.combo-band i{position:absolute;top:0;height:11px;border-radius:999px;background:repeating-linear-gradient(45deg,#ffd94d 0 8px,#f5b301 8px 16px);border:1.5px solid #b45309;box-shadow:0 3px 9px rgba(245,179,1,.45)}
+.combo-band span{position:absolute;top:14px;transform:translateX(-50%);font-size:11.5px;line-height:1.2;color:#92400e;font-weight:900;white-space:nowrap}
+.slider-advice{margin:9px 0 0;color:#92400e;background:var(--gold-bg);border:1px solid #fcd34d;border-radius:12px;padding:9px 12px;font-weight:800;font-size:13.5px;line-height:1.45}
+.bundle-head{text-align:center;margin-bottom:14px}
+.bundle-head h2{margin:8px 0 4px;font-size:29px}
+.bundle-head p{margin:0;color:var(--muted);font-weight:700}
+.bundle-item{border:1.5px solid var(--line2);border-radius:19px;padding:16px;margin:12px 0;background:linear-gradient(150deg,#fff,#f6faf1);overflow:hidden}
+.bundle-item .celebrate{padding:0}
+.bundle-item .big-ico{font-size:52px}
+.bundle-item h2{font-size:24px}
+.bundle-item .reward-num{font-size:clamp(22px,5vw,32px)}
+.bundle-paywall{border:2px solid var(--gold);background:linear-gradient(140deg,#fffbeb,#fff)}
+.desire-card{overflow:hidden;border:2px solid var(--gold);background:linear-gradient(150deg,#101410,#0b3d27);color:#eaffea}
+.desire-card img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+.desire-card .d-body{padding:18px}
+.desire-card h3{margin:7px 0 8px;font-size:22px;color:#fff;line-height:1.15}
+.desire-card p{color:#cfe6d2;font-weight:650;line-height:1.55;margin:0 0 12px}
+.desire-card .d-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.desire-card .d-num{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:15px;padding:12px}
+.desire-card .d-num small{display:block;color:#bfe3c8;font-weight:900;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase}
+.desire-card .d-num b{font-family:"Bricolage Grotesque";font-size:21px;color:#fff}
+.desire-card .d-num span{display:block;color:#d9f2dc;font-size:12.5px;font-weight:700;margin-top:3px;line-height:1.4}
+.claim-all{border:2px solid var(--gold);background:linear-gradient(120deg,#fffbeb,#f0fdf4);padding:18px;margin-bottom:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.claim-all h3{margin:0;font-size:20px}.claim-all p{margin:3px 0 0;color:var(--muted);font-weight:700}
+.claim-all .btn{margin-left:auto}
+.chat-queue-note{margin:4px 2px 10px;color:var(--muted);font-weight:800;font-size:13.5px;line-height:1.5;background:var(--mint);border:1px solid #bfe3b4;border-radius:13px;padding:10px 13px}
+.loss-alert{background:var(--red-bg);border:1.5px solid #fda4af;color:#881337;border-radius:14px;padding:12px 14px;font-weight:850;line-height:1.45}
+@media(min-width:761px) and (max-width:1100px){
+  .view{padding-left:20px;padding-right:20px}
+  .sales-grid{grid-template-columns:minmax(0,1.45fr) minmax(250px,.72fr)}
+  .req-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .client-chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .matrix-row{grid-template-columns:minmax(128px,1.35fr) repeat(5,minmax(62px,.7fr));gap:7px;font-size:12.5px}
+  .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bottom-nav button{font-size:10.5px}
+  .hud b{font-size:14px}.hud small{font-size:9.5px}
+}
+@media(max-width:640px){
+  .desire-card .d-nums{grid-template-columns:minmax(0,1fr)}
+  .claim-all .btn{margin-left:0;width:100%}
+  .combo-band span{font-size:11px}
+  .client-actions .btn{padding:15px 8px;font-size:15.5px}
+}
 </style>
 </head>
 <body>
@@ -1006,6 +1057,10 @@ body.theme-magnata .pass-btn{background:linear-gradient(90deg,#581c87,#b45309);c
 var BODIES = ["Hatch","Sedan","SUV","Picape","Esportivo","Conversível"];
 var RARITY = {comum:"Comum",incomum:"Incomum",raro:"Raro",epico:"Épico",lendario:"Lendário",superluxo:"Super Luxo",hiper:"Hipercarro"};
 var RARITY_RANK = {comum:1,incomum:2,raro:3,epico:4,lendario:5,superluxo:6,hiper:7};
+/* timers do jogo (cedo: a migracao do save usa no load) */
+var PARCEL_FIRST_MS=2*60000;
+var PARCEL_INTERVAL_MS=5*60000;
+var CONSORCIO_DRAW_MS=20*60000;
 /* Fotos: caminhos COMPLETOS e literais (nunca montar por concatenacao).
    E isso que permite exportar o jogo como um unico HTML autossuficiente
    (GitHub Pages): o exportador embute cada arquivo citado literalmente.
@@ -1054,8 +1109,8 @@ var RAW_CARS = [
 ["Koda Veloz",2024,155,"Hatch","comum",62400],["Orbe Prisma",2025,175,"Hatch","incomum",88900],
 ["Lume Vortex",2025,220,"Hatch","raro",134900],["Ferra Turbilhão",2025,265,"Hatch","raro",178900],
 ["Nimbus Vetor",2025,330,"Hatch","epico",242900],["Zênite Íon",2026,410,"Hatch","epico",329900],
-["Nimbus Aurum",2026,520,"Hatch","lendario",524900],["Zênite Palácio",2026,640,"Hatch","superluxo",1800000,60],
-["Vetor Singular",2026,1100,"Hatch","hiper",18000000,150],
+["Nimbus Aurum",2026,520,"Hatch","lendario",524900],["Zênite Palácio",2026,640,"Hatch","superluxo",1800000,80],
+["Vetor Singular",2026,1100,"Hatch","hiper",18000000,180],
 ["Veltra Estrada",2024,185,"Sedan","comum",118900],["Koda Meridiano",2025,210,"Sedan","incomum",146900],
 ["Orbe Diplomata",2025,280,"Sedan","raro",212900],["Lume Sinfonia",2025,340,"Sedan","raro",286900],
 ["Ferra Monarca",2026,450,"Sedan","epico",424900],["Nimbus Imperador",2026,560,"Sedan","epico",584900],
@@ -1131,14 +1186,14 @@ var LEVELS = [
  {level:10,sales:380,profit:6500000,patrimony:10000000,reward:{cash:500000,pistons:13000,label:"+R$ 500.000 e 13.000 Pistões"}},
  {level:11,sales:520,profit:9000000,patrimony:14000000,reward:{pistons:19500,chest:"raro",label:"+19.500 Pistões e 1 Baú Raro"}},
  {level:12,sales:700,profit:13000000,patrimony:20000000,reward:{cash:800000,label:"+R$ 800.000 em caixa"}},
- {level:13,sales:950,profit:20000000,patrimony:30000000,reward:{pistons:32500,coins:5,label:"+32.500 Pistões e 5 Moedas Turbo"}},
+ {level:13,sales:950,profit:20000000,patrimony:30000000,reward:{pistons:32500,coins:10,label:"+32.500 Pistões e 10 Moedas Turbo"}},
  {level:14,sales:1300,profit:32000000,patrimony:48000000,reward:{cash:1500000,chest:"epico",label:"+R$ 1,5 milhão e 1 Baú Épico"}},
- {level:15,sales:1800,profit:50000000,patrimony:75000000,reward:{pistons:52000,coins:10,label:"+52.000 Pistões e 10 Moedas Turbo"}},
+ {level:15,sales:1800,profit:50000000,patrimony:75000000,reward:{pistons:52000,coins:20,label:"+52.000 Pistões e 20 Moedas Turbo"}},
  {level:16,sales:2500,profit:85000000,patrimony:125000000,reward:{cash:3000000,label:"+R$ 3 milhões em caixa"}},
  {level:17,sales:3400,profit:140000000,patrimony:210000000,reward:{pistons:97500,chest:"lendario",label:"+97.500 Pistões e 1 Baú Lendário"}},
- {level:18,sales:4600,profit:240000000,patrimony:360000000,reward:{cash:8000000,coins:25,label:"+R$ 8 milhões e 25 Moedas Turbo"}},
+ {level:18,sales:4600,profit:240000000,patrimony:360000000,reward:{cash:8000000,coins:50,label:"+R$ 8 milhões e 50 Moedas Turbo"}},
  {level:19,sales:6200,profit:420000000,patrimony:620000000,reward:{pistons:195000,label:"+195.000 Pistões"}},
- {level:20,sales:8500,profit:750000000,patrimony:1000000000,reward:{cash:25000000,coins:60,chest:"lendario",label:"+R$ 25 milhões, 60 Moedas Turbo e 1 Baú Lendário"}}
+ {level:20,sales:8500,profit:750000000,patrimony:1000000000,reward:{cash:25000000,coins:120,chest:"lendario",label:"+R$ 25 milhões, 120 Moedas Turbo e 1 Baú Lendário"}}
 ];
 var TROPHY_TRACK = [
  {at:5,reward:{cash:10000},label:"R$ 10.000 em caixa"},
@@ -1155,7 +1210,7 @@ var TROPHY_TRACK = [
  {at:750,reward:{super:18},label:"18 boosts Super Lucro"},
  {at:1000,reward:{pistons:16250},label:"16.250 Pistões"},
  {at:1500,reward:{cash:1500000},label:"R$ 1,5 milhão em caixa"},
- {at:2500,reward:{coins:10},label:"10 Moedas Turbo"},
+ {at:2500,reward:{coins:20},label:"20 Moedas Turbo"},
  {at:4000,reward:{cash:5000000},label:"R$ 5 milhões em caixa"},
  {at:6000,reward:{pistons:65000},label:"65.000 Pistões"}
 ];
@@ -1189,10 +1244,10 @@ var RANKS = [
  {name:"Diretor",xp:16000,reward:{pistons:2600,super:7},perk:"−3% no Mercado (total −5%)",colors:["#7dd3fc","#0369a1","#e0f2fe"],chevrons:3,stars:2,discount:3},
  {name:"Magnata",xp:32000,reward:{cash:250000},perk:"+5% de lucro em toda venda",colors:["#67e8f9","#0e7490","#ecfeff"],chevrons:3,stars:3,profit:5},
  {name:"Lenda da Revenda",xp:65000,reward:{cash:1000000,pistons:13000},perk:"+5 de chance, −5% no Mercado e +5% de lucro (totais +10 / −10% / +10%)",colors:["#fde68a","#9333ea","#fff7d6"],chevrons:3,stars:3,chance:5,discount:5,profit:5,crown:true},
- {name:"Barão da Revenda",xp:120000,reward:{cash:2500000,coins:10,chest:"epico"},perk:"+3 de chance e +3% de lucro (totais +13 / −10% / +13%)",colors:["#fda4af","#be123c","#fff1f2"],chevrons:3,stars:3,chance:3,profit:3,crown:true},
- {name:"Imperador do Pátio",xp:220000,reward:{pistons:39000,coins:20},perk:"−5% no Mercado (total −15%)",colors:["#c4b5fd","#6d28d9","#f5f3ff"],chevrons:3,stars:3,discount:5,crown:true},
+ {name:"Barão da Revenda",xp:120000,reward:{cash:2500000,coins:20,chest:"epico"},perk:"+3 de chance e +3% de lucro (totais +13 / −10% / +13%)",colors:["#fda4af","#be123c","#fff1f2"],chevrons:3,stars:3,chance:3,profit:3,crown:true},
+ {name:"Imperador do Pátio",xp:220000,reward:{pistons:39000,coins:40},perk:"−5% no Mercado (total −15%)",colors:["#c4b5fd","#6d28d9","#f5f3ff"],chevrons:3,stars:3,discount:5,crown:true},
  {name:"Titã Turbo",xp:400000,reward:{cash:10000000,chest:"lendario"},perk:"+5 de chance e +5% de lucro (totais +18 / −15% / +18%)",colors:["#6ee7b7","#047857","#ecfdf5"],chevrons:3,stars:3,chance:5,profit:5,crown:true},
- {name:"Mito Eterno",xp:750000,reward:{cash:20000000,pistons:130000,coins:60},perk:"Bônus máximos de lenda viva: +5 de chance, −5% no Mercado e +5% de lucro",colors:["#fde68a","#111827","#fff7d6"],chevrons:3,stars:3,chance:5,discount:5,profit:5,crown:true}
+ {name:"Mito Eterno",xp:750000,reward:{cash:20000000,pistons:130000,coins:120},perk:"Bônus máximos de lenda viva: +5 de chance, −5% no Mercado e +5% de lucro",colors:["#fde68a","#111827","#fff7d6"],chevrons:3,stars:3,chance:5,discount:5,profit:5,crown:true}
 ];
 var DAILY_REWARDS = [
  {icon:"💵",short:"R$ 6 mil + 300 🔩",reward:{cash:6000,pistons:300}},
@@ -1201,7 +1256,7 @@ var DAILY_REWARDS = [
  {icon:"🔩",short:"900 🔩 + 3 IPVA",reward:{pistons:900,ipva:3}},
  {icon:"💰",short:"R$ 25 mil + 3 Super + 400 🔩",reward:{cash:25000,super:3,pistons:400}},
  {icon:"⭐",short:"1.600 🔩 + 4 IPVA",reward:{pistons:1600,ipva:4}},
- {icon:"🎁",short:"R$ 60 mil + 2.500 🔩 + 5 Super + moeda + baú",reward:{cash:60000,pistons:2500,super:5,coins:1,chest:"raro"},box:true}
+ {icon:"🎁",short:"R$ 60 mil + 2.500 🔩 + 5 Super + 2 moedas + baú",reward:{cash:60000,pistons:2500,super:5,coins:2,chest:"raro"},box:true}
 ];
 function achVal(kind){
   var st=state.stats;
@@ -1311,34 +1366,34 @@ var ACHIEVEMENTS = [
  {id:"friends5",cat:"👥 Convites",icon:"📣",name:"Embaixador Turbo",desc:"Traga 5 amigos pra revenda",kind:"friends",target:5,reward:{cash:75000},xp:200,gold:true},
  {id:"friends10",cat:"👥 Convites",icon:"👑",name:"Lenda dos convites",desc:"Traga 10 amigos. O pátio inteiro veio por você!",kind:"friends",target:10,reward:{cash:300000,pistons:6500},xp:500,gold:true},
  {id:"share1",cat:"👥 Convites",icon:"📲",name:"Compartilhou, ganhou!",desc:"Compartilhe seu convite e ganhe o bônus do dia",kind:"shares",target:1,reward:{pistons:200},xp:25},
- {id:"share10",cat:"👥 Convites",icon:"📣",name:"Voz do pátio",desc:"Compartilhe seu convite em 10 dias diferentes",kind:"shares",target:10,reward:{coins:3},xp:150,gold:true},
- {id:"play50h",cat:"⏱️ Tempo de loja",icon:"🏙️",name:"Meio século de pátio",desc:"Jogue por 50 horas acumuladas",kind:"play",target:180000,fmt:"time",reward:{cash:1500000,coins:5},xp:1500,gold:true},
+ {id:"share10",cat:"👥 Convites",icon:"📣",name:"Voz do pátio",desc:"Compartilhe seu convite em 10 dias diferentes",kind:"shares",target:10,reward:{coins:6},xp:150,gold:true},
+ {id:"play50h",cat:"⏱️ Tempo de loja",icon:"🏙️",name:"Meio século de pátio",desc:"Jogue por 50 horas acumuladas",kind:"play",target:180000,fmt:"time",reward:{cash:1500000,coins:10},xp:1500,gold:true},
  {id:"play100h",cat:"⏱️ Tempo de loja",icon:"🌆",name:"100 horas de revenda",desc:"Jogue por 100 horas acumuladas",kind:"play",target:360000,fmt:"time",reward:{pistons:32500,chest:"epico"},xp:3000,gold:true},
- {id:"play250h",cat:"⏱️ Tempo de loja",icon:"♾️",name:"Eterno no pátio",desc:"Jogue por 250 horas acumuladas. Isso não é jogo, é profissão.",kind:"play",target:900000,fmt:"time",reward:{cash:8000000,coins:15},xp:8000,gold:true,secret:true},
- {id:"sold1000",cat:"🚗 Vendas",icon:"🚀",name:"Mil carros!",desc:"Venda 1.000 carros",kind:"sold",target:1000,reward:{cash:1000000,coins:5},xp:2000,gold:true},
+ {id:"play250h",cat:"⏱️ Tempo de loja",icon:"♾️",name:"Eterno no pátio",desc:"Jogue por 250 horas acumuladas. Isso não é jogo, é profissão.",kind:"play",target:900000,fmt:"time",reward:{cash:8000000,coins:30},xp:8000,gold:true,secret:true},
+ {id:"sold1000",cat:"🚗 Vendas",icon:"🚀",name:"Mil carros!",desc:"Venda 1.000 carros",kind:"sold",target:1000,reward:{cash:1000000,coins:10},xp:2000,gold:true},
  {id:"sold2500",cat:"🚗 Vendas",icon:"🏙️",name:"Cidade inteira de carro",desc:"Venda 2.500 carros",kind:"sold",target:2500,reward:{pistons:39000,chest:"epico"},xp:4000,gold:true},
- {id:"sold5000",cat:"🚗 Vendas",icon:"🌍",name:"Império das vendas",desc:"Venda 5.000 carros",kind:"sold",target:5000,reward:{cash:15000000,coins:25},xp:9000,gold:true,secret:true},
- {id:"profit50m",cat:"💰 Lucro e patrimônio",icon:"🛩️",name:"Lucro de jatinho",desc:"Acumule R$ 50 milhões de lucro",kind:"profit",target:50000000,fmt:"money",reward:{coins:10,chest:"epico"},xp:2500,gold:true},
+ {id:"sold5000",cat:"🚗 Vendas",icon:"🌍",name:"Império das vendas",desc:"Venda 5.000 carros",kind:"sold",target:5000,reward:{cash:15000000,coins:50},xp:9000,gold:true,secret:true},
+ {id:"profit50m",cat:"💰 Lucro e patrimônio",icon:"🛩️",name:"Lucro de jatinho",desc:"Acumule R$ 50 milhões de lucro",kind:"profit",target:50000000,fmt:"money",reward:{coins:20,chest:"epico"},xp:2500,gold:true},
  {id:"profit250m",cat:"💰 Lucro e patrimônio",icon:"🚀",name:"Lucro orbital",desc:"Acumule R$ 250 milhões de lucro",kind:"profit",target:250000000,fmt:"money",reward:{cash:10000000},xp:6000,gold:true},
- {id:"profit1b",cat:"💰 Lucro e patrimônio",icon:"♾️",name:"Bilhão de lucro",desc:"Acumule R$ 1 bilhão de lucro",kind:"profit",target:1000000000,fmt:"money",reward:{coins:50,chest:"lendario"},xp:20000,gold:true,secret:true},
- {id:"pat100m",cat:"💰 Lucro e patrimônio",icon:"🏙️",name:"Dono da metrópole",desc:"Chegue a R$ 100 milhões de patrimônio",kind:"pat",target:100000000,fmt:"money",reward:{pistons:26000,coins:10},xp:3000,gold:true},
+ {id:"profit1b",cat:"💰 Lucro e patrimônio",icon:"♾️",name:"Bilhão de lucro",desc:"Acumule R$ 1 bilhão de lucro",kind:"profit",target:1000000000,fmt:"money",reward:{coins:100,chest:"lendario"},xp:20000,gold:true,secret:true},
+ {id:"pat100m",cat:"💰 Lucro e patrimônio",icon:"🏙️",name:"Dono da metrópole",desc:"Chegue a R$ 100 milhões de patrimônio",kind:"pat",target:100000000,fmt:"money",reward:{pistons:26000,coins:20},xp:3000,gold:true},
  {id:"pat500m",cat:"💰 Lucro e patrimônio",icon:"🌌",name:"Patrimônio galáctico",desc:"Chegue a R$ 500 milhões de patrimônio",kind:"pat",target:500000000,fmt:"money",reward:{cash:20000000},xp:9000,gold:true},
- {id:"pat1b",cat:"💰 Lucro e patrimônio",icon:"♾️",name:"Um bilhão!",desc:"Chegue a R$ 1 bilhão de patrimônio",kind:"pat",target:1000000000,fmt:"money",reward:{coins:60,chest:"lendario"},xp:25000,gold:true,secret:true},
- {id:"boxes100",cat:"🔥 Estilo e combo",icon:"🧰",name:"Caçador de baús",desc:"Abra 100 caixas e baús da sorte",kind:"boxes",target:100,reward:{coins:8,chest:"epico"},xp:1000,gold:true},
- {id:"legendary1",cat:"⭐ Coleção",icon:"🔥",name:"Primeiro Lendário",desc:"Compre um carro Lendário (exclusivo do Completão Magnata)",kind:"legendary",target:1,reward:{cash:500000,coins:5},xp:600,gold:true},
- {id:"superluxo1",cat:"⭐ Coleção",icon:"💎",name:"Super Luxo na garagem",desc:"Compre um carro Super Luxo com Moedas Turbo (a partir de 60 moedas, patente Gerente)",kind:"superluxo",target:1,reward:{pistons:13000},xp:800,gold:true},
- {id:"hiper1",cat:"⭐ Coleção",icon:"🌌",name:"Hipercarro absurdo",desc:"Compre um Hipercarro de fim de jogo",kind:"hiper",target:1,reward:{cash:5000000,coins:20},xp:3000,gold:true,secret:true},
- {id:"body16",cat:"⭐ Coleção",icon:"🧩",name:"Carroceria lendária",desc:"Tenha os 16 modelos de uma carroceria no álbum",kind:"body",target:16,reward:{cash:1000000,coins:8},xp:1200,gold:true},
- {id:"album96",cat:"⭐ Coleção",icon:"🏆",name:"Álbum infinito!",desc:"Descubra todos os 96 modelos do jogo",kind:"album",target:96,reward:{cash:10000000,coins:40,chest:"lendario"},xp:15000,gold:true,secret:true},
+ {id:"pat1b",cat:"💰 Lucro e patrimônio",icon:"♾️",name:"Um bilhão!",desc:"Chegue a R$ 1 bilhão de patrimônio",kind:"pat",target:1000000000,fmt:"money",reward:{coins:120,chest:"lendario"},xp:25000,gold:true,secret:true},
+ {id:"boxes100",cat:"🔥 Estilo e combo",icon:"🧰",name:"Caçador de baús",desc:"Abra 100 caixas e baús da sorte",kind:"boxes",target:100,reward:{coins:16,chest:"epico"},xp:1000,gold:true},
+ {id:"legendary1",cat:"⭐ Coleção",icon:"🔥",name:"Primeiro Lendário",desc:"Compre um carro Lendário (exclusivo do Completão Magnata)",kind:"legendary",target:1,reward:{cash:500000,coins:10},xp:600,gold:true},
+ {id:"superluxo1",cat:"⭐ Coleção",icon:"💎",name:"Super Luxo na garagem",desc:"Compre um carro Super Luxo com Moedas Turbo (a partir de 80 moedas, patente Gerente)",kind:"superluxo",target:1,reward:{pistons:13000},xp:800,gold:true},
+ {id:"hiper1",cat:"⭐ Coleção",icon:"🌌",name:"Hipercarro absurdo",desc:"Compre um Hipercarro de fim de jogo",kind:"hiper",target:1,reward:{cash:5000000,coins:40},xp:3000,gold:true,secret:true},
+ {id:"body16",cat:"⭐ Coleção",icon:"🧩",name:"Carroceria lendária",desc:"Tenha os 16 modelos de uma carroceria no álbum",kind:"body",target:16,reward:{cash:1000000,coins:16},xp:1200,gold:true},
+ {id:"album96",cat:"⭐ Coleção",icon:"🏆",name:"Álbum infinito!",desc:"Descubra todos os 96 modelos do jogo",kind:"album",target:96,reward:{cash:10000000,coins:80,chest:"lendario"},xp:15000,gold:true,secret:true},
  {id:"rank11",cat:"🎖️ Patentes",icon:"♾️",name:"Mito Eterno",desc:"Alcance a patente máxima: Mito Eterno (750.000 XP)",kind:"rank",target:11,reward:{cash:15000000},xp:0,gold:true,secret:true},
  {id:"top10000",cat:"🏆 Ranking vivo",icon:"⭐",name:"Top 10.000 do Brasil",desc:"Entre para os 10 mil maiores revendedores entre 87.432 concorrentes",kind:"rankpos",target:-10000,reward:{pistons:2600,ipva:4},xp:200},
  {id:"top1000",cat:"🏆 Ranking vivo",icon:"🏆",name:"Top 1.000 do Brasil",desc:"Mil maiores patrimônios do país. A elite começa aqui",kind:"rankpos",target:-1000,reward:{cash:500000,pistons:6500,chest:"raro"},xp:800,gold:true},
- {id:"top100",cat:"🏆 Ranking vivo",icon:"💎",name:"Top 100 — bilhões altos",desc:"Cem maiores do Brasil: só quem tem bilhões entra",kind:"rankpos",target:-100,reward:{cash:5000000,coins:15,chest:"epico"},xp:3000,gold:true},
- {id:"top21",cat:"🏆 Ranking vivo",icon:"🔱",name:"A muralha dos trilhões",desc:"Top 21: todos trilionários. Atravesse a muralha",kind:"rankpos",target:-21,reward:{cash:100000000,coins:60,chest:"lendario"},xp:15000,gold:true,secret:true},
- {id:"top10",cat:"🏆 Ranking vivo",icon:"🌌",name:"Top 10 — prestígio absoluto",desc:"Dez maiores revendedores do Brasil. Meses de guerra",kind:"rankpos",target:-10,reward:{cash:500000000,coins:150,chest:"lendario"},xp:40000,gold:true,secret:true},
+ {id:"top100",cat:"🏆 Ranking vivo",icon:"💎",name:"Top 100 — bilhões altos",desc:"Cem maiores do Brasil: só quem tem bilhões entra",kind:"rankpos",target:-100,reward:{cash:5000000,coins:30,chest:"epico"},xp:3000,gold:true},
+ {id:"top21",cat:"🏆 Ranking vivo",icon:"🔱",name:"A muralha dos trilhões",desc:"Top 21: todos trilionários. Atravesse a muralha",kind:"rankpos",target:-21,reward:{cash:100000000,coins:120,chest:"lendario"},xp:15000,gold:true,secret:true},
+ {id:"top10",cat:"🏆 Ranking vivo",icon:"🌌",name:"Top 10 — prestígio absoluto",desc:"Dez maiores revendedores do Brasil. Meses de guerra",kind:"rankpos",target:-10,reward:{cash:500000000,coins:300,chest:"lendario"},xp:40000,gold:true,secret:true},
  {id:"offers1",cat:"💌 Ofertas no Estoque",icon:"💌",name:"Primeira oferta fechada",desc:"Venda um carro por uma oferta recebida no estoque",kind:"offers",target:1,reward:{pistons:400},xp:40},
  {id:"offers10",cat:"💌 Ofertas no Estoque",icon:"📬",name:"Caixa de entrada quente",desc:"Feche 10 vendas por ofertas do estoque",kind:"offers",target:10,reward:{cash:80000,pistons:2600},xp:300,gold:true},
- {id:"top1",cat:"🏆 Ranking vivo",icon:"👑",name:"Nº 1 do Brasil",desc:"O maior patrimônio entre 87.432 revendedores. Dezenas de trilhões",kind:"rankpos",target:-1,reward:{cash:2000000000,coins:500,chest:"lendario",chestCount:3},xp:100000,gold:true,secret:true}
+ {id:"top1",cat:"🏆 Ranking vivo",icon:"👑",name:"Nº 1 do Brasil",desc:"O maior patrimônio entre 87.432 revendedores. Dezenas de trilhões",kind:"rankpos",target:-1,reward:{cash:2000000000,coins:1000,chest:"lendario",chestCount:3},xp:100000,gold:true,secret:true}
 ];
 var JOURNEY = [
  {icon:"🎓",title:"Tutorial concluído",sub:"Você abriu a loja e vendeu o primeiro carro guiado pelo Rafa",reward:"Loja aberta 🏁",check:function(){return state.tutorialDone;}},
@@ -1346,7 +1401,7 @@ var JOURNEY = [
  {icon:"🎁",title:"Primeiro baú da sorte",sub:"Baús caem a cada poucas vendas — toque 3 vezes pra abrir",reward:"Prêmio surpresa 🎁",prog:function(){return [state.stats.boxesOpened||0,1];},check:function(){return (state.stats.boxesOpened||0)>=1;}},
  {icon:"🎖️",title:"Patente Vendedor",sub:"Junte 150 XP vendendo, lucrando e jogando",reward:"+300 🔩",prog:function(){return [state.xp||0,150];},check:function(){return myRankIdx()>=1;}},
  {icon:"🟢",title:"Liberar carros Incomuns",sub:"Patente Vendedor (150 XP) libera a compra de Incomuns no Mercado",reward:"Nova raridade 🟢",prog:function(){return [state.xp||0,150];},check:function(){return myRankIdx()>=1;}},
- {icon:"💬",title:"Liberar o Chat (nível 5)",sub:"Quem recusa fica guardado na fila — no nível 5 você recupera todo mundo no Pix ou parcelado. Essencial/Completo ou 10 moedas liberam na hora",reward:"Chat de recuperação 💬",prog:function(){return [state.level,5];},check:function(){return chatUnlocked();}},
+ {icon:"💬",title:"Liberar o Chat (nível 4 ou 25 vendas)",sub:"Quem recusa fica guardado na fila, com o interesse congelado — no nível 4 ou com 25 vendas você recupera todo mundo no Pix ou parcelado. Essencial/Completo ou 10 moedas liberam na hora",reward:"Chat de recuperação 💬",prog:function(){return [Math.max(state.level/4,state.stats.sold/25)*4,4];},check:function(){return chatUnlocked();}},
  {icon:"🔟",title:"10 vendas",sub:"O pátio começou a girar de verdade",reward:"Conquista + pista de troféus",prog:function(){return [state.stats.sold,10];},check:function(){return state.stats.sold>=10;}},
  {icon:"👥",title:"Traga 1 amigo pra revenda",sub:"Mande seu link de convite: seu amigo ganha pacote de boas-vindas e você ganha bônus quando ele vender o primeiro carro",reward:"+600 🔩 + meta de convite 🎁",prog:function(){return [(state.invite&&state.invite.friends)||0,1];},check:function(){return !!state.invite&&state.invite.friends>=1;}},
  {icon:"💜",title:"Comprar um carro Raro",sub:"Raros atraem cliente que paga bônus",reward:"+400 🔩 na conquista",check:function(){return !!state.stats.everRare;}},
@@ -1357,7 +1412,7 @@ var JOURNEY = [
  {icon:"📈",title:"25 vendas",sub:"Metade do desafio das 50",reward:"Caixas e troféus no caminho",prog:function(){return [state.stats.sold,25];},check:function(){return state.stats.sold>=25;}},
  {icon:"🏁",title:"Desafio das 50 vendas",sub:"O marco que separa amador de revendedor",reward:"6.000 🔩",prog:function(){return [state.stats.sold,50];},check:function(){return state.stats.sold>=50;}},
  {icon:"🎖️",title:"Patente Gerente",sub:"8.000 XP — semanas de revenda, não uma tarde",reward:"+R$ 50.000",prog:function(){return [state.xp||0,8000];},check:function(){return myRankIdx()>=4;}},
- {icon:"💎",title:"Liberar Super Luxo",sub:"Patente Gerente (8.000 XP) + Moedas Turbo a partir de 60 moedas",reward:"Nova raridade 💎",prog:function(){return [state.xp||0,8000];},check:function(){return myRankIdx()>=4;}},
+ {icon:"💎",title:"Liberar Super Luxo",sub:"Patente Gerente (8.000 XP) + Moedas Turbo a partir de 80 moedas",reward:"Nova raridade 💎",prog:function(){return [state.xp||0,8000];},check:function(){return myRankIdx()>=4;}},
  {icon:"💯",title:"100 vendas",sub:"Centenário da revenda",reward:"+3.250 🔩 na conquista",prog:function(){return [state.stats.sold,100];},check:function(){return state.stats.sold>=100;}},
  {icon:"👑",title:"Comprar um carro Épico",sub:"O sonho de todo cliente dourado",reward:"+R$ 60.000 na conquista",check:function(){return !!state.stats.everEpic;}},
  {icon:"🎉",title:"Cliente contemplado",sub:"O sorteio do consórcio chamou seu cliente de volta",reward:"Venda quase garantida",prog:function(){return [state.stats.contemplados||0,1];},check:function(){return (state.stats.contemplados||0)>=1;}},
@@ -1370,15 +1425,15 @@ var JOURNEY = [
  {icon:"⭐",title:"Top 10.000 do ranking",sub:"De 87.432 revendedores, você entre os 10 mil maiores — patrimônio perto de R$ 3 milhões",reward:"+2.600 🔩 na conquista",prog:function(){return [patrimony(),patNeededFor(10000)];},check:function(){return bestRankPos()<=10000;}},
  {icon:"🔥",title:"Liberar carros Lendários",sub:"Duas chaves: Completão Magnata + patente Gerente (Diretor sem o atalho do pacote)",reward:"Nova raridade 🔥",prog:function(){return [state.xp||0,8000];},check:function(){return effTier()>=4 && myRankIdx()>=4;}},
  {icon:"🔥",title:"Comprar um Lendário",sub:"Exclusivo do Completão Magnata: o carro que todo mundo olha",reward:"+R$ 500.000 na conquista",check:function(){return !!state.stats.everLegendary;}},
- {icon:"💎",title:"Comprar um Super Luxo",sub:"Com Moedas Turbo, a partir de 60 moedas e patente Gerente. Luxo de verdade na garagem",reward:"+13.000 🔩 na conquista",check:function(){return !!state.stats.everSuperLuxo;}},
+ {icon:"💎",title:"Comprar um Super Luxo",sub:"Com Moedas Turbo, a partir de 80 moedas e patente Gerente. Luxo de verdade na garagem",reward:"+13.000 🔩 na conquista",check:function(){return !!state.stats.everSuperLuxo;}},
  {icon:"🏙️",title:"Patrimônio de R$ 50 milhões",sub:"Liga Platina alta: faltam R$ 70 milhões pra Diamante e pro top 1.000",reward:"Conquista dourada",prog:function(){return [patrimony(),50000000];},check:function(){return patrimony()>=50000000;}},
  {icon:"🏆",title:"Top 1.000 do ranking",sub:"Entre os mil maiores entre 87.432 revendedores — patrimônio na casa de R$ 130 milhões",reward:"+R$ 500.000 e Baú Raro na conquista",prog:function(){return [patrimony(),patNeededFor(1000)];},check:function(){return bestRankPos()<=1000;}},
- {icon:"🚀",title:"1.000 vendas",sub:"Mil carros vendidos. Semanas de pátio, não horas",reward:"+R$ 1.000.000 e 5 moedas",prog:function(){return [state.stats.sold,1000];},check:function(){return state.stats.sold>=1000;}},
+ {icon:"🚀",title:"1.000 vendas",sub:"Mil carros vendidos. Semanas de pátio, não horas",reward:"+R$ 1.000.000 e 10 moedas",prog:function(){return [state.stats.sold,1000];},check:function(){return state.stats.sold>=1000;}},
  {icon:"🎖️",title:"Patente Titã Turbo",sub:"400.000 XP — prestígio de longo prazo",reward:"+R$ 10.000.000 e Baú Lendário",prog:function(){return [state.xp||0,400000];},check:function(){return myRankIdx()>=10;}},
- {icon:"🌌",title:"Liberar Hipercarros",sub:"Patente Lenda da Revenda (65.000 XP) + 150 ou mais Moedas Turbo",reward:"Nova raridade 🌌",prog:function(){return [state.xp||0,65000];},check:function(){return myRankIdx()>=7;}},
- {icon:"🌌",title:"Comprar um Hipercarro",sub:"O absurdo de fim de jogo: 150+ Moedas Turbo, patente Lenda e presença de outro planeta",reward:"+R$ 5.000.000 na conquista",check:function(){return !!state.stats.everHiper;}},
- {icon:"🖼️",title:"Álbum com 96 modelos",sub:"Todas as carrocerias, marcas e raridades. Coleção completa de verdade",reward:"+R$ 25.000.000 e 60 moedas",prog:function(){return [Object.keys(state.ownedEver||{}).length,96];},check:function(){return Object.keys(state.ownedEver||{}).length>=96;}},
- {icon:"♾️",title:"R$ 1 bilhão de patrimônio",sub:"Liga Mestre, top ~250 do Brasil. Acima de você, só bilhões altos e a muralha dos trilhões",reward:"60 moedas e Baú Lendário na conquista",prog:function(){return [patrimony(),1000000000];},check:function(){return patrimony()>=1000000000;}},
+ {icon:"🌌",title:"Liberar Hipercarros",sub:"Patente Lenda da Revenda (65.000 XP) + 180 ou mais Moedas Turbo",reward:"Nova raridade 🌌",prog:function(){return [state.xp||0,65000];},check:function(){return myRankIdx()>=7;}},
+ {icon:"🌌",title:"Comprar um Hipercarro",sub:"O absurdo de fim de jogo: 180+ Moedas Turbo, patente Lenda e presença de outro planeta",reward:"+R$ 5.000.000 na conquista",check:function(){return !!state.stats.everHiper;}},
+ {icon:"🖼️",title:"Álbum com 96 modelos",sub:"Todas as carrocerias, marcas e raridades. Coleção completa de verdade",reward:"+R$ 25.000.000 e 120 moedas",prog:function(){return [Object.keys(state.ownedEver||{}).length,96];},check:function(){return Object.keys(state.ownedEver||{}).length>=96;}},
+ {icon:"♾️",title:"R$ 1 bilhão de patrimônio",sub:"Liga Mestre, top ~250 do Brasil. Acima de você, só bilhões altos e a muralha dos trilhões",reward:"120 moedas e Baú Lendário na conquista",prog:function(){return [patrimony(),1000000000];},check:function(){return patrimony()>=1000000000;}},
  {icon:"💎",title:"Top 100 do ranking",sub:"Cem maiores do Brasil: bilhões altos de patrimônio. Prestígio de meses",reward:"+R$ 5.000.000 e Baú Épico na conquista",prog:function(){return [patrimony(),patNeededFor(100)];},check:function(){return bestRankPos()<=100;}},
  {icon:"♾️",title:"Mito Eterno",sub:"750.000 XP. A patente que quase ninguém alcança",reward:"+R$ 50.000.000 e bônus de mito",prog:function(){return [state.xp||0,750000];},check:function(){return myRankIdx()>=11;}},
  {icon:"🔱",title:"Top 21 — a muralha dos trilhões",sub:"Todos acima de R$ 1 trilhão. A guerra mais longa do jogo",reward:"+R$ 100.000.000 na conquista",prog:function(){return [patrimony(),patNeededFor(21)];},check:function(){return bestRankPos()<=21;}},
@@ -1798,12 +1853,19 @@ function newClient(forceGenerous){
   if(typeof state!=="undefined" && state && (state.dismissChain||0)>=2) goldenChance *= 0.25; /* pescar dourado dispensando nao compensa */
   var type = forceGenerous ? "golden" : (roll < goldenChance ? "golden" : (roll < goldenChance+0.13 ? "suspect" : "normal"));
   var female = Math.random() < 0.5;
-  var name = female ? pick(NAMES_F) : pick(NAMES_M);
-  var avatar = female ? pick(AVATARS_F) : pick(AVATARS_M);
+  /* cooldown: quem acabou de sair nao volta com o mesmo nome/rosto */
+  var recentNames = (typeof state!=="undefined" && state && Array.isArray(state.recentNames)) ? state.recentNames : [];
+  var recentAvatars = (typeof state!=="undefined" && state && Array.isArray(state.recentAvatars)) ? state.recentAvatars : [];
+  var namePool = (female ? NAMES_F : NAMES_M).filter(function(n){ return recentNames.indexOf(n)<0; });
+  var avatarPool = (female ? AVATARS_F : AVATARS_M).filter(function(a){ return recentAvatars.indexOf(a)<0; });
+  var name = pick(namePool.length ? namePool : (female ? NAMES_F : NAMES_M));
+  var avatar = pick(avatarPool.length ? avatarPool : (female ? AVATARS_F : AVATARS_M));
   var profile = pick(PROFILES);
   var body = forceGenerous ? pick(["Sedan","SUV","Hatch"]) : pick(BODIES);
-  var reliability = forceGenerous ? 100 : type==="golden" ? randInt(95,100) : type==="suspect" ? randInt(42,66) : randInt(84,98);
-  var offerFactor = forceGenerous ? 1.28 : type==="golden" ? 1.08+Math.random()*0.10 : type==="suspect" ? 1.02+Math.random()*0.12 : 0.98+Math.random()*0.10;
+  var reliability = forceGenerous ? 100 : type==="golden" ? randInt(95,100) : type==="suspect" ? randInt(38,62) : randInt(84,98);
+  /* suspeito paga ~30% acima do mercado: mesmo com o calote, o valor
+     esperado fica acima do cliente normal — risco de verdade, nao armadilha */
+  var offerFactor = forceGenerous ? 1.28 : type==="golden" ? 1.08+Math.random()*0.10 : type==="suspect" ? 1.22+Math.random()*0.16 : 0.98+Math.random()*0.10;
   var prog = (typeof state!=="undefined" && state) ? (state.level||1)+myRankIdx() : 1;
   var minHp = forceGenerous ? 0 : pick(prog<4?[0,0,120,150]:prog<8?[0,120,150,200,250]:[0,150,200,300,400]);
   var minYear = forceGenerous ? 2020 : pick(prog<4?[2020,2020,2021,2022]:prog<8?[2021,2022,2023,2024]:[2022,2023,2024,2025]);
@@ -1863,24 +1925,34 @@ function newClient(forceGenerous){
     tutorial: !!forceGenerous
   };
 }
-function makeGoal(step){
+function makeGoal(step, patOverride){
+  var pat = patOverride || ((typeof state!=="undefined" && state) ? patOfState(state) : 750000);
+  pat = Math.max(300000, pat);
   var templates = [
     {kind:"sell",target:1,reward:{pistons:150}},
-    {kind:"profit",target:8000,reward:{cash:3000}},
+    {kind:"profit",frac:0.012,reward:{cashFrac:0.004}},
     {kind:"sell",target:2,reward:{pistons:300}},
     {kind:"buy",target:1,reward:{ipva:2}},
-    {kind:"profit",target:20000,reward:{super:2}},
-    {kind:"sell",target:3,reward:{cash:8000}},
-    {kind:"profit",target:45000,reward:{pistons:700}},
-    {kind:"buy",target:2,reward:{cash:12000}}
+    {kind:"profit",frac:0.025,reward:{super:2}},
+    {kind:"sell",target:3,reward:{cashFrac:0.007}},
+    {kind:"profit",frac:0.05,reward:{pistons:700}},
+    {kind:"buy",target:2,reward:{cashFrac:0.01}}
   ];
   var t = templates[step % templates.length];
   var cycle = Math.floor(step/templates.length);
-  var targetMult = t.kind==="profit" ? Math.min(6,1+cycle) : 1;
-  var rewardMult = Math.min(3,1+cycle*0.4);
-  var target = t.target*targetMult;
+  /* vendas/compras sobem devagar; lucro e caixa acompanham o patrimonio
+     sem teto fixo — meta de quem tem milhoes nao e meta de quem comecou */
+  var countBonus = pat>=20000000?4:pat>=8000000?3:pat>=3000000?2:pat>=1500000?1:0;
+  var target = t.kind==="profit"
+    ? Math.max(8000, round100(pat*t.frac*(1+Math.min(cycle,4)*0.35)))
+    : t.target + (t.kind==="sell" ? countBonus : Math.min(2,countBonus));
+  var pistonScale = clamp(1+Math.log10(pat/750000)*0.9,1,4);
   var reward={};
-  Object.keys(t.reward).forEach(function(k){ reward[k]=Math.round(t.reward[k]*rewardMult); });
+  Object.keys(t.reward).forEach(function(k){
+    if(k==="cashFrac") reward.cash=Math.max(3000,round100(pat*t.reward[k]*(1+Math.min(cycle,4)*0.25)));
+    else if(k==="pistons") reward.pistons=Math.round(t.reward[k]*pistonScale*(1+Math.min(cycle,4)*0.3));
+    else reward[k]=t.reward[k];
+  });
   var label = t.kind==="sell" ? ("Venda "+target+(target===1?" carro":" carros"))
     : t.kind==="buy" ? ("Compre "+target+(target===1?" carro":" carros")+" no Mercado")
     : ("Lucre "+money(target));
@@ -1924,8 +1996,11 @@ function defaultState(){
     bestStreak:0, billsStreak:0, bestBillsStreak:0, retroPending:false,
     chats:[], receivables:[], consorcios:[], consorcioNextDrawAt:0, chatIntroSeen:false, seq:1,
     invite:defaultInvite(),
-    planRewardTier:0, coupon5:false, dismissChain:0, swapsToday:0, swapsDay:1,
-    empBoostDate:"", flashCooldownUntil:0,
+    planRewardTier:0, coupon5:false, couponPct:0, dismissChain:0, swapsToday:0, swapsDay:1,
+    empBoostDate:"", empBoostCount:0, flashCooldownUntil:0,
+    lastSlider:14, lastUseSuper:false, lastOfferSlider:5,
+    recentNames:[], recentAvatars:[], autoPayBills:false,
+    desireSnoozePat:0, chatWasUnlocked:false,
     ranking:defaultRankingState(),
     offers:[], offerCooldown:{}, nextOfferAt:0
   };
@@ -1970,6 +2045,15 @@ function normalizeState(s){
   });
   if(!Array.isArray(s.chats)) s.chats=[];
   if(!Array.isArray(s.receivables)) s.receivables=[];
+  s.receivables.forEach(function(r){
+    if(r && !r.fastSchedule){
+      r.fastSchedule=true;
+      if(typeof r.nextAt==="number" && r.nextAt>Date.now()+PARCEL_FIRST_MS)
+        r.nextAt=Date.now()+PARCEL_FIRST_MS;
+    }
+  });
+  if(typeof s.consorcioNextDrawAt==="number" && s.consorcioNextDrawAt>Date.now()+CONSORCIO_DRAW_MS)
+    s.consorcioNextDrawAt=Date.now()+CONSORCIO_DRAW_MS;
   if(!Array.isArray(s.consorcios)) s.consorcios=[];
   if(!hadXp){
     /* quem ja jogava ganha XP e conquistas retroativas pelo que ja fez */
@@ -2053,6 +2137,32 @@ function normalizeState(s){
   if(typeof s.planRewardTier!=="number")
     s.planRewardTier = s.plan==="magnata"?4:s.plan==="completo"?3:s.plan==="essencial"?2:s.supporter?1:0;
   s.coupon5=!!s.coupon5;
+  if(typeof s.couponPct!=="number") s.couponPct=s.coupon5?5:0;
+  s.coupon5=s.couponPct>0;
+  if(typeof s.empBoostCount!=="number") s.empBoostCount=0;
+  if(typeof s.lastSlider!=="number") s.lastSlider=14;
+  s.lastSlider=clamp(Math.round(s.lastSlider),0,30);
+  s.lastUseSuper=!!s.lastUseSuper;
+  if(typeof s.lastOfferSlider!=="number") s.lastOfferSlider=5;
+  s.lastOfferSlider=clamp(Math.round(s.lastOfferSlider),-20,10);
+  if(!Array.isArray(s.recentNames)) s.recentNames=[];
+  if(!Array.isArray(s.recentAvatars)) s.recentAvatars=[];
+  s.autoPayBills=!!s.autoPayBills;
+  if(typeof s.desireSnoozePat!=="number") s.desireSnoozePat=0;
+  /* chat liberando mais cedo: quem estava na fila com o chat trancado
+     nao perde interesse pelo tempo de espera — relogio recomeca agora */
+  var chatNowUnlocked = (["essencial","completo","magnata"].indexOf(s.plan)>=0) || !!(s.unlocks&&s.unlocks.chat)
+    || s.level>=4 || (st.sold||0)>=25;
+  if(chatNowUnlocked && !s.chatWasUnlocked){
+    (s.chats||[]).forEach(function(c){ if(c.status==="active"){ c.interestAt=Date.now(); c.interestFrozen=false; } });
+  }
+  s.chatWasUnlocked=!!chatNowUnlocked;
+  /* meta curta antiga ficou trivial perto do patrimonio: reescala */
+  if(s.goal && s.goal.kind==="profit" && s.goal.target < patOfState(s)*0.008){
+    var oldProgress=s.goal.progress||0;
+    s.goal=makeGoal(s.goal.step||0, patOfState(s));
+    s.goal.progress=Math.min(oldProgress, Math.floor(s.goal.target*0.5));
+  }
   if(typeof s.dismissChain!=="number") s.dismissChain=0;
   if(typeof s.swapsToday!=="number") s.swapsToday=0;
   if(typeof s.swapsDay!=="number") s.swapsDay=s.day||1;
@@ -2124,27 +2234,27 @@ var PLANS = {
              tag:"TUDO do Completo e o absurdo por cima. Pay-to-win sem vergonha",flag:"Melhor custo-benefício"}
 };
 var COIN_PACKS = [
-  {coins:10,price:"R$ 4,90",label:"Chat na hora ou metade do consórcio"},
-  {coins:25,price:"R$ 9,90",label:"Consórcio liberado + troco pra baú"},
-  {coins:60,price:"R$ 19,90",label:"O primeiro Super Luxo (60 moedas)",flag:"Popular"},
-  {coins:150,price:"R$ 39,90",label:"Super Luxo top ou rumo ao Hipercarro",flag:"Melhor valor"}
+  {coins:20,price:"R$ 4,90",label:"Consórcio liberado (20) ou chat + troco"},
+  {coins:55,price:"R$ 9,90",label:"Consórcio + chat e ainda sobra pra baú"},
+  {coins:130,price:"R$ 19,90",label:"Super Luxo de entrada (80) + folga",flag:"Popular"},
+  {coins:320,price:"R$ 39,90",label:"Hiper de 210 moedas com 110 de folga",flag:"Melhor valor"}
 ];
 var CHESTS = {
-  comum:   {id:"comum",name:"Baú Comum",icon:"📦",coinPrice:2,pistonPrice:2500,carChance:0.015,pity:12,carRarities:["comum","incomum"],
+  comum:   {id:"comum",name:"Baú Comum",icon:"📦",coinPrice:3,pistonPrice:4000,carChance:0.015,pity:12,carRarities:["comum","incomum"],
             desc:"O baú do dia a dia: dinheiro, Pistões, boosts, XP e uma chancezinha de carro."},
-  raro:    {id:"raro",name:"Baú Raro",icon:"🎁",coinPrice:6,carChance:0.06,pity:8,carRarities:["incomum","raro"],
+  raro:    {id:"raro",name:"Baú Raro",icon:"🎁",coinPrice:10,pistonPrice:12000,carChance:0.06,pity:8,carRarities:["incomum","raro"],
             desc:"Prêmios maiores, moedas no meio e chance real de sair um carro Raro."},
-  epico:   {id:"epico",name:"Baú Épico",icon:"🧰",coinPrice:15,carChance:0.14,pity:5,carRarities:["raro","epico"],
+  epico:   {id:"epico",name:"Baú Épico",icon:"🧰",coinPrice:25,pistonPrice:35000,carChance:0.14,pity:5,carRarities:["raro","epico"],
             desc:"Caixa grande, moedas e chance boa de ganhar um carro Épico."},
-  lendario:{id:"lendario",name:"Baú Lendário",icon:"👑",coinPrice:40,carChance:0.28,pity:4,carRarities:["epico","lendario"],
+  lendario:{id:"lendario",name:"Baú Lendário",icon:"👑",coinPrice:65,pistonPrice:100000,carChance:0.28,pity:4,carRarities:["epico","lendario"],
             desc:"O baú absurdo: fortuna em caixa, moedas e chance enorme de Lendário."}
 };
 var THEMES = {
   padrao:{id:"padrao",name:"Tema Turbo (padrão)"},
-  apoiador:{id:"apoiador",name:"Tema Apoiador 💙",coinPrice:15},
-  dourado:{id:"dourado",name:"Tema Dourado 👑",coinPrice:25},
-  neon:{id:"neon",name:"Tema Neon 🌌",coinPrice:20},
-  magnata:{id:"magnata",name:"Tema + Moldura Magnata 🌌👑",coinPrice:40}
+  apoiador:{id:"apoiador",name:"Tema Apoiador 💙",coinPrice:25},
+  dourado:{id:"dourado",name:"Tema Dourado 👑",coinPrice:45},
+  neon:{id:"neon",name:"Tema Neon 🌌",coinPrice:35},
+  magnata:{id:"magnata",name:"Tema + Moldura Magnata 🌌👑",coinPrice:70}
 };
 function planTier(){ return state.plan && PLANS[state.plan] ? PLANS[state.plan].tier : 0; }
 function testActive(){ return !!(state.testUntil && state.testUntil>Date.now()); }
@@ -2173,7 +2283,7 @@ function benefits(){
     consLimit:t>=4?10:(t>=3?6:3),
     decay:t>=4?0.05:(t>=3?0.08:(t===2?0.14:0.20)),
     lateMult:t>=4?0.35:(t>=3?0.5:1),
-    achPistons:[1,1,1.25,1.5,1.75][t],
+    achPistons:[1,1,1.15,1.3,1.5][t],
     inviteMult:t>=3?2:1
   };
 }
@@ -2239,7 +2349,34 @@ function isLocked(car){
 function boxInterval(){ return benefits().boxInterval; }
 function stockCap(){ return benefits().stockCap; }
 function chatLimit(){ return benefits().chatLimit; }
-function chatUnlocked(){ return effTier()>=2 || !!(state.unlocks&&state.unlocks.chat) || state.level>=5; }
+function chatUnlocked(){ return effTier()>=2 || !!(state.unlocks&&state.unlocks.chat) || state.level>=4 || state.stats.sold>=25; }
+function chatUnlockProgress(){
+  return clamp(Math.max(state.level/4, state.stats.sold/25)*100,0,100);
+}
+/* interesse congela com o chat trancado e na fila alem do limite:
+   ninguem esfria esperando uma vaga que nao existe */
+function chatUsableIds(){
+  var ids={};
+  activeChats().slice(0,chatLimit()).forEach(function(c){ ids[c.id]=true; });
+  return ids;
+}
+function syncChatInterest(){
+  if(!chatUnlocked()){
+    activeChats().forEach(function(c){ c.interestFrozen=true; });
+    return;
+  }
+  if(!state.chatWasUnlocked){
+    state.chatWasUnlocked=true;
+    activeChats().forEach(function(c){ c.interestAt=Date.now(); c.interestFrozen=false; });
+    return;
+  }
+  var usable=chatUsableIds();
+  activeChats().forEach(function(c){
+    if(usable[c.id]){
+      if(c.interestFrozen){ c.interestAt=Date.now(); c.interestFrozen=false; }
+    }else c.interestFrozen=true;
+  });
+}
 function stockItems(){ return state.inventory.filter(function(i){return !i.collection;}); }
 function collectionItems(){ return state.inventory.filter(function(i){return i.collection;}); }
 function patrimony(){ return state.cash + state.inventory.reduce(function(s,i){return s+i.cost;},0) + receivablesTotal(); }
@@ -2253,8 +2390,12 @@ function billAmount(){
    usa o mesmo custo de boost que carro de 40 mil. */
 function boostPriceMult(){
   var pat=patrimony();
-  var tier=pat>=1000000000?3:pat>=100000000?2:pat>=10000000?1:0;
-  return 1+tier*0.75;
+  if(pat>=1000000000) return 5.5;
+  if(pat>=100000000) return 4;
+  if(pat>=10000000) return 2.75;
+  if(pat>=3000000) return 2;
+  if(pat>=1000000) return 1.5;
+  return 1;
 }
 function boostPackPrice(kind){ return Math.round((kind==="ipva"?2500:5000)*boostPriceMult()/50)*50; }
 function boostSinglePrice(kind){ return Math.round((kind==="ipva"?300:600)*boostPriceMult()/10)*10; }
@@ -2268,7 +2409,7 @@ function saleXP(profit,car,golden,chat){
   return Math.max(8,Math.round(xp));
 }
 function caloteChance(client){
-  var base=(100-client.reliability)*(client.type==="suspect"?0.55:0.22);
+  var base=(100-client.reliability)*(client.type==="suspect"?0.50:0.22);
   var t=effTier();
   if(t>=4) base*=0.5; else if(t>=3) base*=0.7;
   return Math.round(base*10)/10;
@@ -2281,6 +2422,68 @@ function bonusApplies(bonus,car){
   if(bonus.kind==="hp") return car.hp>=200;
   if(bonus.kind==="year") return car.year>=2023;
   return false;
+}
+/* faixa recomendada do slider: chance ~60-72%, combo vivo.
+   O otimo de papel (+18-20%) derruba o combo e rende menos no fim. */
+function comboBand(bonusChance, min, max){
+  var lo=Math.round((90+(bonusChance||0)-72)/2.2);
+  var hi=Math.round((90+(bonusChance||0)-60)/2.2);
+  lo=clamp(lo,min,max); hi=clamp(Math.max(hi,lo+2),min,max);
+  return {lo:lo,hi:hi};
+}
+function comboBandHTML(band,min,max,label){
+  var span=max-min;
+  var left=(band.lo-min)/span*100, width=Math.max(6,(band.hi-band.lo)/span*100);
+  var center=clamp(left+width/2,14,86);
+  return '<div class="combo-band" aria-hidden="true"><i style="left:'+left+'%;width:'+width+'%"></i>'
+    + '<span style="left:'+center+'%">🔥 '+(label||"faixa do combo")+' '+(band.lo>0?"+":"")+band.lo+'% a '+(band.hi>0?"+":"")+band.hi+'%</span></div>';
+}
+function swapCost(){
+  if(state.swapsDay!==state.day) return 350;
+  return Math.min(11200, 350*Math.pow(2,state.swapsToday||0));
+}
+function empBoostCost(){
+  if(state.empBoostDate!==todayStr()) return 800;
+  return Math.min(12800, 800*Math.pow(2,state.empBoostCount||0));
+}
+function chatBoostCost(conv){
+  return Math.min(4800, 300*Math.pow(2,(conv&&conv.boostCount)||0));
+}
+function couponNext(){
+  var pct=state.couponPct||0;
+  if(pct>=15) return null;
+  if(pct>=10) return {pct:15,cost:4500};
+  if(pct>=5) return {pct:10,cost:1800};
+  return {pct:5,cost:600};
+}
+function maybeAutoPayBill(){
+  if(!state.autoPayBills || !state.bill || state.bill.paid) return false;
+  if(state.cash<state.bill.amount) return false;
+  var wasLate=billOverdue(), amount=state.bill.amount;
+  state.cash-=amount;
+  state.bill.paid=true;
+  if(!wasLate){
+    state.billsStreak=(state.billsStreak||0)+1;
+    if(state.billsStreak>(state.bestBillsStreak||0)) state.bestBillsStreak=state.billsStreak;
+  }
+  toast("🧾 Contas pagas automaticamente","−"+money(amount)+" · lucro cheio liberado, sem você precisar lembrar.","gold");
+  return true;
+}
+function rememberClient(c){
+  if(!c) return;
+  if(!Array.isArray(state.recentNames)) state.recentNames=[];
+  if(!Array.isArray(state.recentAvatars)) state.recentAvatars=[];
+  state.recentNames=state.recentNames.filter(function(n){return n!==c.name;});
+  state.recentNames.unshift(c.name);
+  state.recentNames=state.recentNames.slice(0,8);
+  state.recentAvatars=state.recentAvatars.filter(function(a){return a!==c.avatar;});
+  state.recentAvatars.unshift(c.avatar);
+  state.recentAvatars=state.recentAvatars.slice(0,4);
+}
+function parcelQuitMs(r){
+  if(!r || r.paidCount>=r.count) return 0;
+  var lastAt=r.nextAt+(r.count-r.paidCount-1)*PARCEL_INTERVAL_MS;
+  return Math.max(0,lastAt-Date.now());
 }
 function claimableCount(){
   var n = TROPHY_TRACK.filter(function(t){return state.trophies>=t.at && state.claimedTrophies.indexOf(t.at)<0;}).length;
@@ -2527,17 +2730,17 @@ function leagueRows(){
 function seasonIdNow(){ return Math.floor((Date.now()-rankEpoch())/SEASON_MS)+1; }
 function seasonEndsAt(){ return rankEpoch()+seasonIdNow()*SEASON_MS; }
 function seasonRewardFor(pos){
-  if(pos<=21) return {reward:{coins:60,chest:"lendario"},label:"60 Moedas Turbo + Baú Lendário",faixa:"Top 21 🔱"};
-  if(pos<=100) return {reward:{coins:25,chest:"epico",pistons:20000},label:"25 Moedas Turbo + Baú Épico + 20.000 Pistões",faixa:"Top 100 💎"};
-  if(pos<=1000) return {reward:{coins:10,chest:"raro",pistons:8000},label:"10 Moedas Turbo + Baú Raro + 8.000 Pistões",faixa:"Top 1.000 🏆"};
+  if(pos<=21) return {reward:{coins:120,chest:"lendario"},label:"120 Moedas Turbo + Baú Lendário",faixa:"Top 21 🔱"};
+  if(pos<=100) return {reward:{coins:50,chest:"epico",pistons:20000},label:"50 Moedas Turbo + Baú Épico + 20.000 Pistões",faixa:"Top 100 💎"};
+  if(pos<=1000) return {reward:{coins:20,chest:"raro",pistons:8000},label:"20 Moedas Turbo + Baú Raro + 8.000 Pistões",faixa:"Top 1.000 🏆"};
   if(pos<=10000) return {reward:{pistons:3000,chest:"raro"},label:"3.000 Pistões + Baú Raro",faixa:"Top 10.000 ⭐"};
   if(patrimony()>=LEAGUES[1].min) return {reward:{pistons:1200,ipva:3},label:"1.200 Pistões + 3 IPVA",faixa:"Ranking Global 🏁"};
   return {reward:{pistons:400},label:"400 Pistões de participação",faixa:"Liga Bronze 🥉"};
 }
 var LEAGUE_PROMO_REWARDS=[null,
  {pistons:800,ipva:3},{pistons:2000,super:4},{cash:150000,chest:"raro"},
- {cash:600000,coins:5,chest:"epico"},{cash:2500000,coins:12},
- {cash:10000000,coins:30,chest:"lendario"},{cash:100000000,coins:100,chest:"lendario"}];
+ {cash:600000,coins:10,chest:"epico"},{cash:2500000,coins:24},
+ {cash:10000000,coins:60,chest:"lendario"},{cash:100000000,coins:200,chest:"lendario"}];
 function rankFeed(icon,text){
   var rk=rankingState();
   rk.feed.unshift({icon:icon,text:text,at:Date.now()});
@@ -2564,7 +2767,7 @@ function rankCelebrate(icon,chip,title,body,rewardTxt){
     + (rewardTxt?'<div class="reward-num" style="font-size:clamp(22px,5.2vw,34px)">'+esc(rewardTxt)+'</div>':"")
     + '<button class="btn btn-gold" style="padding:15px 32px;font-size:16.5px" data-action="queue-next">Continuar subindo →</button>'
     + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="nav" data-view="ranking">Ver o ranking 🏆</button></div>',
-    function(){ sfx("rankup"); vibrate([80,50,80,50,160]); confetti(120); burst(window.innerWidth/2,window.innerHeight*0.35); });
+    function(){ sfx("rankup"); vibrate([80,50,80,50,160]); confetti(120); burst(window.innerWidth/2,window.innerHeight*0.35); },"celebrate");
 }
 function checkRanking(opts){
   opts=opts||{};
@@ -2639,7 +2842,7 @@ function checkRanking(opts){
   /* rival-alvo */
   var rival=rivalNow();
   if(rival && pat>rival.money){
-    var prize=clamp(Math.round(pat*0.002/50)*50,300,20000);
+    var prize=clamp(Math.round(pat*0.0008/50)*50,250,5000);
     applyReward({pistons:prize});
     rankFeed("🎯","Você passou seu rival-alvo "+rival.name+"!");
     toast("🎯 Rival-alvo ultrapassado!","Você deixou "+rival.name+" para trás e ganhou "+num(prize)+" Pistões. Novo alvo a caminho…","gold","nav","ranking");
@@ -2845,6 +3048,7 @@ function animateHUD(){
   shown = target;
 }
 function toast(title, sub, kind, action, view){
+  if(typeof shown!=="undefined" && document.getElementById("hudCash")) animateHUD();
   var box = document.getElementById("toasts");
   var el = document.createElement("div");
   el.className = "toast" + (kind ? " "+kind : "") + (action ? " clickable" : "");
@@ -2939,7 +3143,7 @@ function goalPillHTML(){
   var g = state.goal;
   var pct = clamp(g.progress/g.target*100,0,100);
   var combo = state.combo>=2
-    ? '<div class="goal-pill combo-pill"><span class="g-ico">🔥</span><span>Combo x'+state.combo+'! Próxima venda com <b>+'+(Math.min(state.combo,5)*3)+'% de lucro extra</b> — não recuse ninguém!</span><span class="g-reward">Recorde: x'+state.bestCombo+'</span></div>'
+    ? '<div class="goal-pill combo-pill"><span class="g-ico">🔥</span><span>Combo x'+state.combo+'! Próxima venda com <b>+'+(Math.min(state.combo,5)*3)+'% de lucro extra</b> — fica na faixa do combo do slider. Dispensar suspeito não zera.</span><span class="g-reward">Recorde: x'+state.bestCombo+'</span></div>'
     : "";
   return combo + '<div class="goal-pill"><span class="g-ico">🎯</span><span>Meta: <b>'+esc(g.label)+'</b> ('+(g.kind==="profit"?money(Math.min(g.progress,g.target))+" / "+money(g.target):Math.min(g.progress,g.target)+" / "+g.target)+')</span>'
     + '<div class="progress"><i style="width:'+pct+'%"></i></div><span class="g-reward">'+esc(g.rewardLabel)+'</span></div>';
@@ -2959,9 +3163,9 @@ var INVITE_WELCOME = {pistons:400, ipva:4, super:4};
 var INVITE_PER_FRIEND = {pistons:600, ipva:2, super:2, xp:50};
 var INVITE_MILESTONES = [
   {at:1, icon:"👥", label:"1 amigo", reward:{pistons:800, ipva:4}, xp:50},
-  {at:3, icon:"🎉", label:"3 amigos", reward:{pistons:2400, super:4, coins:2}, xp:120},
+  {at:3, icon:"🎉", label:"3 amigos", reward:{pistons:2400, super:4, coins:4}, xp:120},
   {at:5, icon:"🎁", label:"5 amigos", reward:{cash:50000, pistons:4000, chest:"raro"}, xp:250},
-  {at:10, icon:"👑", label:"10 amigos", reward:{cash:250000, pistons:12000, super:8, coins:10, chest:"epico"}, xp:600}
+  {at:10, icon:"👑", label:"10 amigos", reward:{cash:250000, pistons:12000, super:8, coins:20, chest:"epico"}, xp:600}
 ];
 var INVITE_DAILY_LIMIT = 5;
 function inviteState(){
@@ -2969,14 +3173,11 @@ function inviteState(){
   return state.invite;
 }
 function myInviteCode(){ return inviteState().code; }
+/* endereco publico do jogo (GitHub Pages do Pedro): o convite aponta pra ca,
+   nao pra URL interna de onde a pagina estiver aberta */
+var INVITE_BASE_URL="https://phnp.github.io/megacarros/";
 function inviteLink(){
-  var base;
-  try{
-    base = (location.protocol==="file:")
-      ? location.href.split(/[?#]/)[0]
-      : location.origin + location.pathname;
-  }catch(e){ base = ""; }
-  return base + "?ref=" + myInviteCode();
+  return INVITE_BASE_URL + "?ref=" + myInviteCode();
 }
 function inviteMessage(){
   return "Tô jogando Revenda Turbo 🚗💨, jogo de loja de carros: compro, negocio e lucro (dinheiro do jogo!). "
@@ -3222,7 +3423,7 @@ function queueReturnCodeModal(){
     + '<div class="code-big">'+esc(inv.returnCode)+'</div>'
     + returnShareButtonsHTML()
     + '<button class="btn btn-lime" style="padding:14px 30px;font-size:16px;margin-top:14px" data-action="queue-next">Continuar vendendo →</button></div>',
-    function(){ sfx("box"); confetti(70); vibrate([50,30,80]); });
+    function(){ sfx("box"); confetti(70); vibrate([50,30,80]); },"return");
   return true;
 }
 function processInviteRef(){
@@ -3342,7 +3543,7 @@ function nextAchCardHTML(){
     var a=ready[0];
     return '<section class="card mini-card" style="border:2px solid var(--gold);background:linear-gradient(130deg,#fffbeb,#fff)">'
       + '<h3>🏅 Conquista pronta!</h3><p style="margin:0 0 10px;color:var(--muted);font-weight:700">'+a.icon+' <b style="color:var(--ink)">'+esc(a.name)+'</b> — recompensa esperando: '+esc(rewardLabel(a.reward))+'</p>'
-      + '<button class="btn btn-gold btn-claim-ready" style="width:100%" data-action="nav" data-view="conquistas">Resgatar agora 🎉</button></section>';
+      + '<button class="btn btn-gold btn-claim-ready" style="width:100%" data-action="claim-all-ach">Resgatar agora'+(ready.length>1?' ('+ready.length+' conquistas)':'')+' 🎉</button></section>';
   }
   var best=null,bestPct=-1;
   ACHIEVEMENTS.forEach(function(a){
@@ -3361,10 +3562,10 @@ function chatHintCardHTML(){
   var waiting=activeChats().length;
   if(!chatUnlocked()){
     return '<section class="card mini-card"><h3>💬 Chat de Recuperação 🔒</h3>'
-      + '<p style="margin:0 0 10px;color:var(--muted);font-weight:700;line-height:1.55">Libera no <b>nível 5</b> (você está no '+state.level+').'
-      + (waiting?' <b style="color:#b45309">'+waiting+' cliente(s)</b> já esperando na fila!':' Quem recusar fica guardado na fila.')
+      + '<p style="margin:0 0 10px;color:var(--muted);font-weight:700;line-height:1.55">Libera no <b>nível 4</b> ou com <b>25 vendas</b> (você está no nível '+state.level+' com '+state.stats.sold+' vendas).'
+      + (waiting?' <b style="color:#b45309">'+waiting+' cliente(s)</b> já esperando na fila — o interesse deles fica <b>congelado</b> até o chat liberar!':' Quem recusar fica guardado na fila, com o interesse congelado.')
       + ' Essencial/Completo ou 10 moedas liberam na hora</p>'
-      + '<div class="progress" style="height:11px"><i style="width:'+(state.level/5*100)+'%"></i></div>'
+      + '<div class="progress" style="height:11px"><i style="width:'+chatUnlockProgress()+'%"></i></div>'
       + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="nav" data-view="chat">Ver a fila do chat</button></section>';
   }
   var unread=chatUnreadTotal(), late=lateReceivables().length;
@@ -3377,12 +3578,40 @@ function chatHintCardHTML(){
     + '</p><button class="btn '+(unread||late?"btn-gold btn-claim-ready":"btn-ghost")+'" style="width:100%" data-action="nav" data-view="chat">Abrir o Chat 💬</button></section>';
 }
 
+function desireCardHTML(){
+  var pat=patrimony();
+  if(effTier()>=3 || pat<3000000 || pat>7000000) return "";
+  if(state.desireSnoozePat && pat<state.desireSnoozePat) return "";
+  var freeCars=CARS.filter(function(c){ return !c.coinCost && !planLocked(c) && rankUnlocked(c); });
+  var biggestFree=freeCars.slice().sort(function(a,b){return b.base-a.base;})[0];
+  var epics=CARS.filter(function(c){ return c.rarity==="epico"; })
+    .sort(function(a,b){ return Math.abs(a.base-1100000)-Math.abs(b.base-1100000); });
+  var epic=epics[0];
+  if(!biggestFree || !epic) return "";
+  var avgProfit=state.stats.sold>0 ? state.stats.profit/state.stats.sold : 30000;
+  var freePerSale=Math.max(25000, avgProfit, biggestFree.base*0.16);
+  var paidPerSale=Math.max(freePerSale*1.7, epic.base*0.26);
+  var remaining=Math.max(0,10000000-pat);
+  var freeSales=Math.max(5,Math.round(remaining/freePerSale*0.8));
+  var paidSales=Math.max(3,Math.round(remaining/paidPerSale*0.8));
+  return '<section class="card desire-card"><img src="'+epic.photo+'" alt="'+esc(epic.name)+'" class="'+(epic.hueCls||"")+'">'
+    + '<div class="d-body"><span class="chip gold">👑 O próximo salto</span>'
+    + '<h3>Seu maior ticket hoje: '+moneyShort(biggestFree.base)+' × Épico de '+moneyShort(epic.base)+' no Completo</h3>'
+    + '<p>Você bateu <b style="color:#fff">'+moneyShort(pat)+'</b> no grátis. Daqui pra frente o teto é o tamanho do carro: no grátis o maior que você compra é o <b style="color:#fff">'+esc(biggestFree.name)+'</b> ('+RARITY[biggestFree.rarity]+'). No Acesso Completo, Épicos como o <b style="color:#fff">'+esc(epic.name)+'</b> entram no pátio — e cada venda rende bem mais.</p>'
+    + '<div class="d-nums">'
+    +   '<div class="d-num"><small>No grátis até R$ 10 mi</small><b>~'+freeSales+' vendas</b><span>ticket de até '+moneyShort(biggestFree.base)+' por carro</span></div>'
+    +   '<div class="d-num"><small>No Completo até R$ 10 mi</small><b>~'+paidSales+' vendas</b><span>Épico de '+moneyShort(epic.base)+' + R$ 1 mi de caixa na entrega</span></div>'
+    + '</div>'
+    + '<button class="btn btn-gold" style="width:100%;padding:15px" data-action="nav" data-view="premium">Ver o Acesso Completo · R$ 19,90 👑</button>'
+    + '<button class="btn btn-ghost" style="width:100%;margin-top:9px" data-action="desire-snooze">Agora não, segue no grátis</button>'
+    + '</div></section>';
+}
 function viewVendas(){
   var c = state.client;
   var compat = compatibleItems();
   var desired = carById(c.desiredCarId);
   var typeBadge = c.type==="golden" ? '<span class="chip gold">⭐ Cliente dourado · paga mais · +3 🏆</span>'
-    : c.type==="suspect" ? '<span class="chip red">⚠️ Suspeito · risco de calote</span>'
+    : c.type==="suspect" ? '<span class="chip red">⚠️ Suspeito · paga ~30% acima · risco de calote</span>'
     : '<span class="chip lime">Cliente · +1 🏆 por venda</span>';
   if(c.wantsConsorcio)
     typeBadge += consorcioUnlocked()
@@ -3406,7 +3635,7 @@ function viewVendas(){
   + goalPillHTML()
   + '<div class="sales-grid"><div class="client-wrap">'
   + '<section class="card client-card enter '+c.type+'" id="clientCard">'
-  +   '<div class="stamp accept" id="stampAccept">Aceitar</div><div class="stamp dismiss" id="stampDismiss">Dispensar</div>'
+  +   '<div class="stamp accept" id="stampAccept" aria-hidden="true">Aceitar</div><div class="stamp dismiss" id="stampDismiss" aria-hidden="true">Dispensar</div>'
   +   '<div class="client-head"><img class="avatar" src="'+avatarSrc(c.avatar)+'" alt="Foto de '+esc(c.name)+'">'
   +     '<div><div class="c-label">Cliente</div><h2>'+esc(c.name)+'</h2><p>📍 '+esc(c.city)+' · '+esc(c.profile)+' · '+esc(c.hint)+'</p><p style="margin-top:8px">'+typeBadge+'</p></div>'
   +     '<button class="back-btn" data-action="dismiss" aria-label="Dispensar e chamar o próximo"><span>↩</span>Voltar</button></div>'
@@ -3418,7 +3647,7 @@ function viewVendas(){
   +       '<span class="bonus-cta">'+(ownedDesired?"✓ Você já tem esse carro — negociar →":"🛒 Ver esse carro no Mercado →")+'</span>'
   +       '<img src="'+desired.photo+'" alt="" class="'+(desired.hueCls||"")+'"></button>'
   +   '</div>'
-  +   (c.type==="suspect" ? '<div class="alert bad" style="margin-bottom:14px">🚨 Perfil suspeito: se fechar, existe risco de calote parcial. O preço oferecido é tentador…</div>' : "")
+  +   (c.type==="suspect" ? '<div class="alert bad" style="margin-bottom:14px">🚨 Suspeito paga <b>~30% acima do mercado</b>, mas tem <b>'+String(caloteChance(c)).replace(".",",")+'% de chance de calote parcial</b> (se der calote, você recebe 60%). No longo prazo compensa — numa venda só, é aposta. Dispensar <b>não zera seu combo</b>.</div>' : "")
   +   '<div class="client-chips">'
   +     '<div class="info-chip"><b>'+offerLabel[2]+' '+offerLabel[0]+'</b><span>'+offerLabel[1]+'</span></div>'
   +     '<div class="info-chip"><b>'+(c.reliability>=85?"🛡️ Confiável":c.reliability>=70?"🟡 Atenção":"🚨 Arriscado")+'</b><span>'+String(caloteChance(c)).replace(".",",")+'% de chance de calote parcial · confiabilidade '+c.reliability+'%</span></div>'
@@ -3427,10 +3656,10 @@ function viewVendas(){
         : '<button type="button" class="info-chip chip-btn" data-action="goto-desired"><b>🛒 Nenhum compatível no estoque</b><span>Toque para abrir o Mercado já no '+esc(desired.name)+' →</span></button>')
   +   '</div>'
   +   '<div class="client-actions"><button class="btn btn-danger" data-action="dismiss">✕ Dispensar</button>'
-  +   '<button class="btn btn-ghost" data-action="swap-client" title="Troca o cliente sem perder o combo">🔄 Trocar · 350 🔩</button>'
+  +   '<button class="btn btn-ghost" data-action="swap-client" title="Troca o cliente sem perder o combo. Cada troca no mesmo dia custa o dobro.">🔄 Trocar · '+num(swapCost())+' 🔩</button>'
   +   (compat.length
-      ? '<button class="btn btn-lime" data-action="accept">Aceitar e negociar →</button>'
-      : '<button class="btn btn-lime" data-action="goto-desired" style="font-size:15.5px;line-height:1.25">🛒 Ver o '+esc(desired.name)+' no Mercado →</button>')
+      ? '<button class="btn btn-lime accept-main" data-action="accept">Aceitar e negociar →</button>'
+      : '<button class="btn btn-lime accept-main" data-action="goto-desired" style="font-size:15.5px;line-height:1.25">🛒 Ver o '+esc(desired.name)+' no Mercado →</button>')
   +   '</div>'
   +   '<p class="swipe-hint">← Dispensar · Arraste · Aceitar →</p>'
   + '</section></div>'
@@ -3447,6 +3676,7 @@ function viewVendas(){
         ? '<p style="margin:0;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.5">Recompensa de hoje resgatada ✓ Amanhã: <b>'+dailyRewardFor(dailyCalDay(state.streak+1)).icon+' '+esc(dailyRewardFor(dailyCalDay(state.streak+1)).short)+'</b>. Quem some, perde o fogo!</p>'
         : '<button class="btn btn-gold btn-claim-ready" style="width:100%" data-action="open-daily">🎁 Resgatar recompensa de hoje</button>')
   +   '</section>'
+  +   desireCardHTML()
   +   inviteCardHTML()
   +   nextAchCardHTML()
   +   chatHintCardHTML()
@@ -3476,8 +3706,8 @@ function bindSwipe(){
     dx=e.clientX-startX;
     var dy=(e.clientY-startY)*0.25;
     card.style.transform="translate("+dx+"px,"+dy+"px) rotate("+(dx/24)+"deg)";
-    if(stampA) stampA.style.opacity=String(clamp(dx/110,0,1));
-    if(stampD) stampD.style.opacity=String(clamp(-dx/110,0,1));
+    if(stampA){ stampA.style.opacity=String(clamp(dx/110,0,1)); stampA.style.visibility=dx>24?"visible":"hidden"; }
+    if(stampD){ stampD.style.opacity=String(clamp(-dx/110,0,1)); stampD.style.visibility=dx<-24?"visible":"hidden"; }
   });
   function end(){
     if(!dragging) return;
@@ -3494,8 +3724,8 @@ function bindSwipe(){
       setTimeout(function(){ dismissClient(); },240);
     }else{
       card.style.transform=""; card.style.opacity="";
-      if(stampA) stampA.style.opacity="0";
-      if(stampD) stampD.style.opacity="0";
+      if(stampA){ stampA.style.opacity="0"; stampA.style.visibility="hidden"; }
+      if(stampD){ stampD.style.opacity="0"; stampD.style.visibility="hidden"; }
     }
   }
   card.addEventListener("pointerup",end);
@@ -3595,9 +3825,9 @@ function viewMercado(){
   +     '<option value="queda"'+(f.sort==="queda"?" selected":"")+'>Maior queda hoje</option>'
   +   '</select></div>'
   +   '<div class="filter-chips">'+bodyChips+'</div>'
-  +   '<p style="margin:0;color:var(--muted);font-size:13.5px;font-weight:600">'+list.length+' de '+CARS.length+' modelos · raridade libera por <b>patente</b> (Incomum no Vendedor, Raro no Consultor, Super Luxo no Gerente, Hipercarro na Lenda) · <b>Épicos</b> também pedem Completo, <b>Lendários</b> o Completão e <b>Super Luxo/Hiper</b> Moedas Turbo (a partir de 60) · toque no ♡ para marcar um sonho.</p>'
+  +   '<p style="margin:0;color:var(--muted);font-size:13.5px;font-weight:600">'+list.length+' de '+CARS.length+' modelos · raridade libera por <b>patente</b> (Incomum no Vendedor, Raro no Consultor, Super Luxo no Gerente, Hipercarro na Lenda) · <b>Épicos</b> também pedem Completo, <b>Lendários</b> o Completão e <b>Super Luxo/Hiper</b> Moedas Turbo (a partir de 80) · toque no ♡ para marcar um sonho.</p>'
   +   (nextRarityUnlock() ? '<p style="margin:6px 0 0;color:#92400e;font-weight:800;font-size:13.5px">🎖️ Faltam '+num(nextRarityUnlock().xpLeft)+' XP para liberar os carros '+RARITY[nextRarityUnlock().rarity]+' (patente '+RANKS[nextRarityUnlock().req].name+').</p>' : '')
-  +   (state.coupon5 ? '<p style="margin:6px 0 0;color:#15803d;font-weight:900;font-size:13.5px">🏷️ Cupom de −5% ativo: vale na próxima compra com caixa.</p>' : '')
+  +   ((state.couponPct||0)>0 ? '<p style="margin:6px 0 0;color:#15803d;font-weight:900;font-size:13.5px">🏷️ Cupom de −'+state.couponPct+'% ativo: vale na próxima compra com caixa.</p>' : '')
   + '</div>'
   + (list.length ? '<div class="car-grid">'+cards+'</div>'
     : '<div class="card empty"><span class="big">🔎</span><h3>Nenhum carro encontrado</h3><p>Tente outra busca ou limpe os filtros.</p><button class="btn btn-lime" data-action="clear-filters">Limpar filtros</button></div>');
@@ -3629,13 +3859,13 @@ function collectionDefs(){
   BODIES.forEach(function(b){
     var cars=CARS.filter(function(c){return c.body===b;});
     defs.push({id:"body-"+b,icon:"🚗",name:"Todos os "+b+" ("+cars.length+")",cars:cars,
-      reward:{cash:300000,pistons:4000,coins:2,chest:"raro"}});
+      reward:{cash:300000,pistons:4000,coins:4,chest:"raro"}});
   });
   Object.keys(RARITY).forEach(function(r){
     var cars=CARS.filter(function(c){return c.rarity===r;});
-    var rewards={comum:{pistons:1500},incomum:{pistons:2500,ipva:6},raro:{cash:200000,coins:2},
-      epico:{cash:600000,coins:5,chest:"epico"},lendario:{cash:3000000,coins:10,chest:"lendario"},
-      superluxo:{cash:5000000,coins:15},hiper:{cash:20000000,coins:40,chest:"lendario"}};
+    var rewards={comum:{pistons:1500},incomum:{pistons:2500,ipva:6},raro:{cash:200000,coins:4},
+      epico:{cash:600000,coins:10,chest:"epico"},lendario:{cash:3000000,coins:20,chest:"lendario"},
+      superluxo:{cash:5000000,coins:30},hiper:{cash:20000000,coins:80,chest:"lendario"}};
     defs.push({id:"rarity-"+r,icon:r==="hiper"?"🌌":r==="superluxo"?"💎":r==="lendario"?"🔥":"⭐",
       name:"Todos os "+RARITY[r]+" ("+cars.length+")",cars:cars,reward:rewards[r]});
   });
@@ -3643,7 +3873,7 @@ function collectionDefs(){
   CARS.forEach(function(c){ (brands[c.brand]=brands[c.brand]||[]).push(c); });
   Object.keys(brands).sort().forEach(function(b){
     defs.push({id:"brand-"+b,icon:"🏷️",name:"Marca "+b+" completa ("+brands[b].length+")",cars:brands[b],
-      reward:{cash:450000,pistons:5000,coins:3,chest:"raro"}});
+      reward:{cash:450000,pistons:5000,coins:6,chest:"raro"}});
   });
   return defs;
 }
@@ -3821,7 +4051,7 @@ function offerCalc(o,item){
     : clamp(Math.round(90-2.2*slider+bonusChance+methodBonus),5,95);
   var receivedTotal=price, detail="À vista no ato da entrega";
   if(method==="pix"){ receivedTotal=round100(price*0.96); detail="Pix: −4% de desconto, cai na hora ⚡"; }
-  else if(method==="cartao"){ receivedTotal=round100(price*0.94); detail="Cartão 12x: taxa de 6%, 1 parcela por hora"; }
+  else if(method==="cartao"){ receivedTotal=round100(price*0.94); detail="Cartão 12x: taxa de 6%, 1ª parcela em ~2 min, depois a cada 5 min"; }
   else if(method==="fin"){ receivedTotal=round100(price*0.30+price*0.70*1.09); detail="Financiamento: 30% de entrada + 12x com juros a seu favor"; }
   else if(method==="consorcio"){ detail="Consórcio: comissão de "+benefits().consRate+"% sobre a carta de "+money(round100(car.base))+" — o carro continua no estoque"; }
   var profitBase=receivedTotal-item.cost;
@@ -3850,7 +4080,8 @@ function renderOfferNego(){
     + '<div class="kv"><span>Chance de fechar</span><b id="offerChance">'+c.chance+'%</b></div>'
     + '<p id="offerDetail" style="color:var(--muted);font-weight:600;margin:8px 0 0">'+esc(c.detail)+'</p>'
     + '<div style="margin:16px 0 4px"><input type="range" id="offerSlider" min="-20" max="10" step="1" value="'+offerNego.slider+'" style="width:100%" aria-label="Contraproposta sobre a oferta">'
-    + '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--faint)"><span>−20% fecha fácil</span><span id="offerSliderOut">'+(offerNego.slider>0?"+":"")+offerNego.slider+'% sobre a oferta</span><span>+10% arriscado</span></div></div>'
+    + comboBandHTML(comboBand(Math.min(25,rankPerks().chance+benefits().chance),-20,10),-20,10)
+    + '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted)"><span>−20% fecha fácil</span><span id="offerSliderOut">'+(offerNego.slider>0?"+":"")+offerNego.slider+'% sobre a oferta</span><span>+10% arriscado</span></div></div>'
     + '<div class="method-pills">'+methods.map(function(m){
         return '<button data-action="offer-method" data-method="'+m[0]+'" class="'+(offerNego.method===m[0]?"active":"")+'">'+m[1]+'</button>';
       }).join("")+'</div>'
@@ -3864,7 +4095,7 @@ function renderOfferNego(){
     var paint=function(){ slider.style.setProperty("--fill",((offerNego.slider+20)/30*100)+"%"); };
     paint();
     slider.addEventListener("input",function(){
-      offerNego.slider=Number(slider.value); paint();
+      offerNego.slider=Number(slider.value); state.lastOfferSlider=offerNego.slider; save(); paint();
       var cc=offerCalc(o,item);
       document.getElementById("offerSliderOut").textContent=(offerNego.slider>0?"+":"")+offerNego.slider+"% sobre a oferta";
       document.getElementById("offerPrice").textContent=money(cc.price);
@@ -3895,16 +4126,17 @@ function completeOfferSale(o,item,calc){
     state.stats.cardSales=(state.stats.cardSales||0)+1;
     state.cash+=extra;
     state.receivables.push({id:state.seq++,kind:"cartao",convId:null,clientName:o.buyerName,avatar:o.avatar,carName:car.name,
-      installment:round100(calc.receivedTotal/12),count:12,paidCount:0,nextAt:now+3600000,late:false,reliability:o.reliability});
+      installment:round100(calc.receivedTotal/12),count:12,paidCount:0,nextAt:now+PARCEL_FIRST_MS,fastSchedule:true,late:false,reliability:o.reliability});
   }else if(method==="fin"){
     state.stats.finSales=(state.stats.finSales||0)+1;
     var entrada=round100(calc.price*0.30)+extra;
     var financiado=round100(calc.price*0.70*1.09);
     state.cash+=entrada;
     state.receivables.push({id:state.seq++,kind:"financiamento",convId:null,clientName:o.buyerName,avatar:o.avatar,carName:car.name,
-      installment:round100(financiado/12),count:12,paidCount:0,nextAt:now+3600000,late:false,reliability:o.reliability});
+      installment:round100(financiado/12),count:12,paidCount:0,nextAt:now+PARCEL_FIRST_MS,fastSchedule:true,late:false,reliability:o.reliability});
   }
   gainXP(saleXP(calc.profit,car,o.golden,false));
+  maybeAutoPayBill();
   sfx("sale"); vibrate([50,30,90]); confetti(64);
   burst(window.innerWidth/2,window.innerHeight*0.4);
   floatMoney("+"+money(calc.profit),window.innerWidth/2,window.innerHeight*0.4,38,calc.profit<0);
@@ -3917,6 +4149,7 @@ function completeOfferSale(o,item,calc){
     setTimeout(function(){ openSurpriseBox(false); },700);
   }
   gained.forEach(function(g){ queueLevelModal(g.level,g.label); });
+  maybeQueueChatUnlock();
   maybeQueueOffer();
   setTimeout(processQueue,800);
   checkRanking({});
@@ -3957,7 +4190,7 @@ function proposeOffer(){
     state.consorcios.unshift(novaCarta);
     highlightCartaId=novaCarta.id;
     if(!state.consorcioNextDrawAt || state.consorcioNextDrawAt<Date.now())
-      state.consorcioNextDrawAt=Date.now()+10*60000;
+      state.consorcioNextDrawAt=Date.now()+5*60000;
     removeOffer(o,120);
     gainXP(15+Math.round(20*Math.log10(carta/80000+1)));
     sfx("coin"); confetti(44); vibrate(60);
@@ -4043,7 +4276,7 @@ function employeesCardHTML(){
       + '<div class="kv"><span>Renda da equipe</span><b style="color:#15803d">'+money(employeesRate())+'/hora</b></div>'
       + '<div class="kv"><span>Sobe com</span><b>nível da loja + patente + patrimônio</b></div>'
       + '<p style="color:var(--muted);font-weight:600;margin:10px 0 0">Ao voltar, você vê a tela "enquanto você estava fora" com o caixa cheio 💰</p>'
-      + '<button class="btn btn-gold" style="width:100%;margin-top:12px" data-action="emp-boost" '+(state.empBoostDate===todayStr()?"disabled":"")+'>'+(state.empBoostDate===todayStr()?"⏩ Turno extra já usado hoje":"⏩ Turno extra da equipe · 800 🔩 (+2h de renda)")+'</button></section>';
+      + '<button class="btn btn-gold" style="width:100%;margin-top:12px" data-action="emp-boost" '+(state.pistons>=empBoostCost()?"":"disabled")+'>⏩ Turno extra da equipe · '+num(empBoostCost())+' 🔩 (+2h de renda)</button></section>';
   }
   return '<section class="card mini-card"><h3>👥 Funcionários 🔒</h3>'
     + '<p style="color:var(--muted);font-weight:600;margin:0 0 12px;line-height:1.55">No <b>Acesso Completo</b>, 2 vendedores vendem sozinhos enquanto você está fora (4 no Completão). Ou contrate 1 funcionário extra com Moedas Turbo na Loja.</p>'
@@ -4055,7 +4288,7 @@ function financeCardHTML(){
     + '<div class="kv"><span>A receber (cartão/financiamento)</span><b style="color:#15803d">'+money(receivablesTotal())+'</b></div>'
     + '<div class="kv"><span>Parcelas atrasadas</span><b style="color:'+(late?"var(--red)":"#15803d")+'">'+late+'</b></div>'
     + '<div class="kv"><span>Cartas de consórcio ativas</span><b>'+(state.consorcios||[]).filter(function(c){return c.status==="aguardando";}).length+(consorcioUnlocked()?"":" 🔒")+'</b></div>'
-    + '<div class="kv"><span>Clientes no chat</span><b>'+activeChats().length+(chatUnlocked()?"":" (fila · nível 5 libera)")+'</b></div>'
+    + '<div class="kv"><span>Clientes no chat</span><b>'+activeChats().length+(chatUnlocked()?"":" (fila · nível 4/25 vendas libera)")+'</b></div>'
     + '<button class="btn btn-ghost" style="width:100%;margin-top:12px" data-action="chat-tab-goto" data-tab="receber">Ver painel A receber →</button></section>';
 }
 
@@ -4091,6 +4324,7 @@ function viewLoja(){
       + '</p><div class="bill-amount" style="color:'+(billOverdue()?"var(--red)":"#b45309")+'">'+money(bill.amount)+'</div>'
       + '<button class="btn '+(state.cash>=bill.amount?"btn-gold":"btn-ghost")+'" style="width:100%;margin-top:12px" data-action="pay-bill" '+(state.cash>=bill.amount?"":"disabled")+'>'+(state.cash>=bill.amount?"Pagar contas":"Caixa insuficiente para pagar")+'</button>';
   }
+  billCard += '<button class="toggle'+(state.autoPayBills?" on":"")+'" style="margin-top:14px" data-action="toggle-autopay"><span class="sw"></span><span><b>🧾 Pagar contas automaticamente</b><small>Quando houver caixa, a conta do dia se paga sozinha — sem atraso e sem lucro cortado pela metade.</small></span></button>';
   billCard += '</section>';
   var accountCard = '<section class="card mini-card"><h3>'+(state.accountClaimed?"✅ Bônus resgatado":"🎁 Bônus de boas-vindas")+'</h3>'
     + (state.accountClaimed
@@ -4154,7 +4388,11 @@ function viewPremios(){
     + (achClaimable().length?' · <b style="color:#b45309">'+achClaimable().length+' pronta(s) pra resgatar!</b>':"")+'</p>'
     + '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-lime" data-action="nav" data-view="conquistas">Ver conquistas 🏅</button>'
     + '<button class="btn btn-ghost" data-action="nav-tab" data-tab="jornada">Minha Jornada 🗺️</button></div></section>';
-  return viewHead("premios") + billAlertHTML() + goalPillHTML() + achBanner + challenge + chestSectionHTML()
+  var claimableTotal=claimableCount()+achClaimable().length;
+  var claimAllCard=claimableTotal>0
+    ? '<section class="card claim-all"><div><h3>🎁 '+claimableTotal+' prêmio(s) esperando</h3><p>Troféus, desafio e conquistas prontos — resgata tudo de uma vez, sem caçar botão.</p></div>'
+      + '<button class="btn btn-gold" style="padding:15px 26px" data-action="claim-all">Resgatar tudo 🎉</button></section>' : "";
+  return viewHead("premios") + billAlertHTML() + goalPillHTML() + claimAllCard + achBanner + challenge + chestSectionHTML()
     + '<h2 class="section-title">Pista de troféus</h2><p class="section-sub">Cada venda rende troféus: cliente normal +1, cliente dourado +3. Resgate as recompensas pelo caminho.</p>'
     + '<div class="track">'+steps+'</div>' + premiumTrack;
 }
@@ -4213,7 +4451,7 @@ function viewRanking(){
   var sr=seasonRewardFor(rk.seasonBestPos||pos);
   var season='<section class="card season-card"><h3>🏁 Temporada '+seasonIdNow()+' · termina em <span data-season-countdown>'+fmtSeasonLeft()+'</span></h3>'
     + '<p>Sua melhor posição na temporada: <b>#'+num(rk.seasonBestPos||pos)+'</b> · recompensa projetada: <b>'+esc(sr.label)+'</b> (faixa '+esc(sr.faixa)+'). '
-    + 'Top 21 leva 60 moedas + Baú Lendário; top 100, 25 moedas; top 1.000, 10 moedas. Fecha toda semana, com título e moldura pra faixa alcançada.</p>'
+    + 'Top 21 leva 120 moedas + Baú Lendário; top 100, 50 moedas; top 1.000, 20 moedas. Fecha toda semana, com título e moldura pra faixa alcançada.</p>'
     + (rk.history.length?'<p style="margin-top:8px;font-size:13px">Histórico: '+rk.history.slice(0,3).map(function(h){
         return "T"+h.season+": melhor #"+num(h.bestPos)+" ("+esc(h.faixa)+")";}).join(" · ")+'</p>':"")
     + '</section>';
@@ -4317,10 +4555,10 @@ function offerBenefitsHTML(){
     + '<li>👑 <b>Épicos liberados</b> (patente Consultor com o pacote) <b>+ consórcio</b> com comissão de 7%</li>'
     + '<li>🎯 <b>+9 pts de chance</b> em toda negociação e <b>−8% no Mercado</b></li>'
     + '<li>⚡ <b>XP de patente em dobro</b>, diária ×1,75 e baú a cada 5 vendas</li>'
-    + '<li>💬 <b>Chat na hora e ilimitado</b> (grátis: nível 5, 3 conversas)</li>'
+    + '<li>💬 <b>Chat na hora e ilimitado</b> (grátis: nível 4 ou 25 vendas, 3 conversas)</li>'
     + '<li>💌 <b>Ofertas no Estoque</b>: cada carro recebe ofertas de compradores pra você negociar em paralelo</li>'
     + '<li>👥 <b>2 funcionários</b> vendendo enquanto você está fora</li>'
-    + '<li>💰 <b>R$ 1 milhão</b> de caixa, 4.500 Pistões, boosts, 25 Moedas Turbo e 1 Baú Épico</li>'
+    + '<li>💰 <b>R$ 1 milhão</b> de caixa, 4.500 Pistões, boosts, 50 Moedas Turbo e 1 Baú Épico</li>'
     + '</ul>';
 }
 function planBenefits(id){
@@ -4328,15 +4566,15 @@ function planBenefits(id){
     "💙 <b>Selo de Apoiador</b> no perfil e no ranking, pra sempre",
     "🎯 <b>+2 pts de chance</b> e <b>−2% no Mercado</b>, pra sempre",
     "⚡ <b>XP e diária +10%</b> · contas da loja <b>−10%</b> · baú a cada 7 vendas",
-    "💰 <b>R$ 120 mil</b> de caixa + <b>1.000 Pistões</b> + 10 IPVA 🧾 + 8 Super Lucro 🚀",
+    "💰 <b>R$ 120 mil</b> de caixa + <b>1.000 Pistões</b> + 10 IPVA 🧾 + 8 Super Lucro 🚀 + <b>5 Moedas Turbo</b> 🪙",
     "🎁 <b>1 Baú Raro</b> da sorte · 🎨 <b>Tema exclusivo de Apoiador</b>"];
   if(id==="essencial") return [
-    "💬 <b>Chat liberado na hora</b> (sem esperar o nível 5) · <b>10 conversas</b>",
+    "💬 <b>Chat liberado na hora</b> (sem esperar nível 4/25 vendas) · <b>10 conversas</b>",
     "💜 <b>Carros Raros uma patente antes</b> (no Vendedor)",
     "🎯 <b>+5 pts de chance</b> · 🏷️ <b>−5% permanente</b> no Mercado",
     "⚡ <b>XP de patente +50%</b>, diária +35% e baú a cada 6 vendas",
     "💰 <b>R$ 300 mil</b> + <b>2.200 Pistões</b> + boosts na entrega",
-    "🎁 <b>2 Baús Raros</b> + <b>10 Moedas Turbo</b> 🪙",
+    "🎁 <b>2 Baús Raros</b> + <b>20 Moedas Turbo</b> 🪙",
     "🅿️ Estoque de <b>18 vagas</b> · ⭐ cliente dourado mais frequente"];
   if(id==="completo") return [
     "👑 <b>Carros Épicos liberados</b> a partir da patente <b>Consultor</b>",
@@ -4346,7 +4584,7 @@ function planBenefits(id){
     "💬 <b>Chat na hora e ilimitado</b> · cliente esfria devagar",
     "💌 <b>Ofertas no Estoque incluídas</b> (avulso custa R$ 5): compradores ofertando nos seus carros, você negocia no slider",
     "👥 <b>2 funcionários</b> vendendo enquanto você está fora",
-    "💰 <b>R$ 1 milhão</b> + 4.500 Pistões + boosts + <b>25 Moedas</b> + 1 Baú Épico",
+    "💰 <b>R$ 1 milhão</b> + 4.500 Pistões + boosts + <b>50 Moedas</b> + 1 Baú Épico",
     "🅿️ Estoque de <b>30 vagas</b> · contas −30% · tema dourado"];
   return [
     "🌌 <b>TUDO do Acesso Completo</b>, e o absurdo por cima:",
@@ -4356,7 +4594,7 @@ function planBenefits(id){
     "👥 <b>4 funcionários</b> offline · ⭐ cliente dourado bem mais frequente",
     "💌 <b>Ofertas no Estoque incluídas</b> + mais ofertas ativas ao mesmo tempo",
     "🎟️ Comissão de consórcio de <b>9%</b> · calote bem menor",
-    "💰 <b>R$ 1,8 milhão</b> + 9.000 Pistões + boosts + <b>60 Moedas</b> + 1 Baú Lendário",
+    "💰 <b>R$ 1,8 milhão</b> + 9.000 Pistões + boosts + <b>120 Moedas</b> + 1 Baú Lendário",
     "🅿️ Estoque máximo de <b>60 vagas</b> · insígnia e moldura Magnata"];
 }
 function planOwned(id){
@@ -4389,7 +4627,7 @@ function planCardHTML(id,idx){
 }
 function matrixHTML(){
   var rows=[
-    ["Chat de recuperação","Nível 5 · 3","—","Na hora · 10","Na hora · ∞","Na hora · ∞"],
+    ["Chat de recuperação","Nível 4/25 vendas · 3","—","Na hora · 10","Na hora · ∞","Na hora · ∞"],
     ["Consórcio","20 moedas · 5%","—","🔒","✓ 7%","✓ 9%"],
     ["Ofertas no Estoque","R$ 5 avulso","R$ 5 avulso","R$ 5 avulso","✓ incluído","✓ incluído + vagas"],
     ["Raridade por patente","Incomum Vendedor · Raro Consultor","—","Raro no Vendedor","Épico no Consultor","Lendário no Gerente"],
@@ -4398,7 +4636,7 @@ function matrixHTML(){
     ["XP de patente / diária","×1","×1,1","×1,5 / ×1,35","×2 / ×1,75","×2,75 / ×2,5"],
     ["Funcionários offline","—","—","—","2","4"],
     ["Baú da sorte","8 vendas","7 vendas","6 vendas","5 vendas","4 vendas"],
-    ["Caixa + moedas na entrega*","—","R$ 120 mil","R$ 300 mil + 10🪙","R$ 1 mi + 25🪙","R$ 1,8 mi + 60🪙"],
+    ["Caixa + moedas na entrega*","—","R$ 120 mil + 5🪙","R$ 300 mil + 20🪙","R$ 1 mi + 50🪙","R$ 1,8 mi + 120🪙"],
     ["Estoque","12 vagas","12","18","30","60"]
   ];
   var plans=["Grátis","Apoio","Essencial","Completo","Magnata"];
@@ -4436,20 +4674,20 @@ function spendOptions(){
     {kind:"consorcio",icon:"🎟️",name:"Liberar o Consórcio",cost:20,owned:consorcioUnlocked(),
      desc:"Venda cartas de consórcio sem precisar de pacote: comissão de "+benefits().consRate+"% na hora e cliente contemplado voltando pra comprar."},
     {kind:"chat",icon:"💬",name:"Liberar o Chat agora",cost:10,owned:chatUnlocked(),
-     desc:"Recupere quem recusou no Pix, cartão e financiamento sem esperar o nível 5."},
-    {kind:"funcionario",icon:"👥",name:"Funcionário extra",cost:40+extra*20,owned:extra>=3,
+     desc:"Recupere quem recusou no Pix, cartão e financiamento sem esperar o nível 4 ou as 25 vendas."},
+    {kind:"funcionario",icon:"👥",name:"Funcionário extra",cost:70+extra*35,owned:extra>=3,
      desc:"+1 vendedor vendendo enquanto você está fora, pra sempre. Você tem "+extra+" extra(s) (máx. 3)."},
-    {kind:"xp250",icon:"🎖️",name:"Acelerar patente +250 XP",cost:8,owned:false,
+    {kind:"xp250",icon:"🎖️",name:"Acelerar patente +250 XP",cost:14,owned:false,
      desc:"Um empurrão na escada de patentes (o multiplicador do seu plano ainda aplica)."},
-    {kind:"xp750",icon:"🚀",name:"Acelerar patente +750 XP",cost:20,owned:false,
+    {kind:"xp750",icon:"🚀",name:"Acelerar patente +750 XP",cost:35,owned:false,
      desc:"O pacote grande de XP pra quem quer a próxima insígnia logo."},
-    {kind:"contas",icon:"🧾",name:"Quitar contas da loja",cost:10,owned:!!(state.bill&&state.bill.paid),
+    {kind:"contas",icon:"🧾",name:"Quitar contas da loja",cost:18,owned:!!(state.bill&&state.bill.paid),
      desc:"Paga as contas do dia com moedas e libera o lucro cheio das vendas."},
-    {kind:"tema-neon",icon:"🌌",name:"Tema Neon",cost:20,owned:themeUnlocked("neon"),
+    {kind:"tema-neon",icon:"🌌",name:"Tema Neon",cost:35,owned:themeUnlocked("neon"),
      desc:"HUB com brilho neon roxo e ciano. Estilo de quem manda no pátio à noite."},
-    {kind:"tema-dourado",icon:"👑",name:"Tema Dourado",cost:25,owned:themeUnlocked("dourado"),
+    {kind:"tema-dourado",icon:"👑",name:"Tema Dourado",cost:45,owned:themeUnlocked("dourado"),
      desc:"O dourado do Acesso Completo, sem precisar do pacote."},
-    {kind:"tema-magnata",icon:"🌌",name:"Tema + Moldura Magnata",cost:40,owned:themeUnlocked("magnata"),
+    {kind:"tema-magnata",icon:"🌌",name:"Tema + Moldura Magnata",cost:70,owned:themeUnlocked("magnata"),
      desc:"A moldura mais absurda do jogo na sua patente e na HUB."}
   ];
 }
@@ -4482,11 +4720,16 @@ function boostSectionHTML(){
   + '<h2 class="section-title">Usar Pistões no jogo</h2>'
   + '<p class="section-sub">Outros jeitos de gastar Pistão sem sair do ritmo:</p>'
   + '<div class="spend-grid">'
-  + '<article class="card spend-card"><h3>🔄 Trocar cliente</h3><p>Na tela de Vendas: troca o cliente sem perder o combo e sem mandar ele pro chat. Até 5x por dia.</p><button class="btn btn-ghost" data-action="nav" data-view="vendas">350 🔩 · ir pra Vendas</button></article>'
-  + '<article class="card spend-card"><h3>📦 Baú Comum</h3><p>Um baú da sorte na hora, pago com Pistões. Chance de carro com pity garantido.</p><button class="btn '+(state.pistons>=CHESTS.comum.pistonPrice?"btn-gold":"btn-ghost")+'" data-action="buy-chest-pistons" data-tier="comum" '+(state.pistons>=CHESTS.comum.pistonPrice?"":"disabled")+'>'+num(CHESTS.comum.pistonPrice)+' 🔩 · abrir agora</button></article>'
-  + '<article class="card spend-card"><h3>🏷️ Cupom do Mercado −5%</h3><p>Desconto extra de 5% na próxima compra de carro com caixa. '+(state.coupon5?"<b style=\"color:#15803d\">Cupom ativo!</b>":"Um por vez.")+'</p><button class="btn '+(state.coupon5||state.pistons<600?"btn-ghost":"btn-gold")+'" data-action="buy-coupon" '+((state.coupon5||state.pistons<600)?"disabled":"")+'>'+(state.coupon5?"✓ Cupom ativo":"600 🔩 · ativar cupom")+'</button></article>'
-  + '<article class="card spend-card"><h3>⏩ Turno extra da equipe</h3><p>'+(benefits().employees>0?"Sua equipe rende +2h de vendas na hora. Uma vez por dia.":"Com funcionários (Completo/Magnata ou moeda), pague um turno extra de +2h de renda.")+'</p><button class="btn '+(benefits().employees>0&&state.empBoostDate!==todayStr()&&state.pistons>=800?"btn-gold":"btn-ghost")+'" data-action="emp-boost" '+((benefits().employees>0&&state.empBoostDate!==todayStr()&&state.pistons>=800)?"":"disabled")+'>'+(state.empBoostDate===todayStr()?"✓ Usado hoje":"800 🔩 · acelerar equipe")+'</button></article>'
-  + '<article class="card spend-card"><h3>🔥 Reacender interesse no chat</h3><p>No chat, devolve +25 de interesse pra um cliente esfriando. Uma vez por conversa a cada 30 min.</p><button class="btn btn-ghost" data-action="nav" data-view="chat">300 🔩 · ir pro Chat</button></article>'
+  + '<article class="card spend-card"><h3>🔄 Trocar cliente</h3><p>Na tela de Vendas: troca o cliente sem perder o combo e sem mandar ele pro chat. Sem limite diário — mas cada troca no mesmo dia custa o dobro da anterior.</p><button class="btn btn-ghost" data-action="nav" data-view="vendas">'+num(swapCost())+' 🔩 · ir pra Vendas</button></article>'
+  + '<article class="card spend-card"><h3>📦 Baús com Pistões</h3><p>Todos os baús abrem com Pistões: Comum '+num(CHESTS.comum.pistonPrice)+' · Raro '+num(CHESTS.raro.pistonPrice)+' · Épico '+num(CHESTS.epico.pistonPrice)+' · Lendário '+num(CHESTS.lendario.pistonPrice)+' 🔩. Chance de carro com pity garantido.</p><button class="btn '+(state.pistons>=CHESTS.comum.pistonPrice?"btn-gold":"btn-ghost")+'" data-action="buy-chest-pistons" data-tier="comum" '+(state.pistons>=CHESTS.comum.pistonPrice?"":"disabled")+'>'+num(CHESTS.comum.pistonPrice)+' 🔩 · abrir o Comum</button></article>'
+  + (function(){ var nx=couponNext(), pct=state.couponPct||0;
+      return '<article class="card spend-card"><h3>🏷️ Cupom do Mercado'+(pct?' −'+pct+'% ativo':'')+'</h3><p>'
+        + (pct?'<b style="color:#15803d">Cupom de −'+pct+'% ativo</b> pra próxima compra com caixa. ':"Desconto extra na próxima compra de carro com caixa. ")
+        + (nx?'Suba o cupom pra <b>−'+nx.pct+'%</b> por '+num(nx.cost)+' 🔩.':'Cupom máximo alcançado 👑')
+        + '</p><button class="btn '+(nx&&state.pistons>=nx.cost?"btn-gold":"btn-ghost")+'" data-action="buy-coupon" '+((!nx||state.pistons<nx.cost)?"disabled":"")+'>'
+        + (nx?num(nx.cost)+' 🔩 · cupom −'+nx.pct+'%':"✓ Cupom máximo")+'</button></article>'; })()
+  + '<article class="card spend-card"><h3>⏩ Turno extra da equipe</h3><p>'+(benefits().employees>0?"Sua equipe rende +2h de vendas na hora. Pode repetir — cada turno no mesmo dia custa o dobro.":"Com funcionários (Completo/Magnata ou moeda), pague turnos extras de +2h de renda.")+'</p><button class="btn '+(benefits().employees>0&&state.pistons>=empBoostCost()?"btn-gold":"btn-ghost")+'" data-action="emp-boost" '+((benefits().employees>0&&state.pistons>=empBoostCost())?"":"disabled")+'>'+num(empBoostCost())+' 🔩 · acelerar equipe</button></article>'
+  + '<article class="card spend-card"><h3>🔥 Reacender interesse no chat</h3><p>No chat, devolve +25 de interesse pra um cliente esfriando. Repetir na mesma conversa custa o dobro a cada vez.</p><button class="btn btn-ghost" data-action="nav" data-view="chat">a partir de 300 🔩 · ir pro Chat</button></article>'
   + '<article class="card spend-card"><h3>🎯 Lance no consórcio</h3><p>Na aba Consórcio, um lance aumenta a chance de contemplação da carta no próximo sorteio.</p><button class="btn btn-ghost" data-action="chat-tab-goto" data-tab="consorcio">400 🔩 · ver consórcio</button></article>'
   + '</div></div>';
 }
@@ -4516,10 +4759,10 @@ function viewPremium(){
       + '<button class="btn btn-gold" data-action="buy-coins" data-idx="'+i+'">Comprar moedas 🪙</button></div>';
   }).join("");
   var coins = '<div id="coinsSection"><h2 class="section-title">🪙 Moedas Turbo</h2>'
-    + '<p class="section-sub">A moeda premium do jogo: <b>10 moedas = R$ 4,90</b> libera o chat na hora; <b>20 moedas</b> liberam o consórcio; <b>60 moedas</b> compram o primeiro carro <b>Super Luxo</b> (patente Gerente). Ganhando jogando: dia 7 da diária, conquistas altas, metas de convite e baús — pouquinho de propósito.</p>'
+    + '<p class="section-sub">A moeda premium do jogo, agora com <b>o dobro de moedas pelo mesmo preço</b>: <b>20 moedas = R$ 4,90</b> já liberam o consórcio; o <b>Super Luxo de entrada custa 80 moedas</b> (patente Gerente) e cabe no pacote de R$ 19,90 com folga; o <b>Hiper de 210 moedas</b> cabe no de R$ 39,90 e ainda sobram 110. Ganhando jogando: dia 7 da diária, conquistas altas, metas de convite e baús.</p>'
     + '<div class="pack-grid" style="margin-bottom:20px">'+coinPacks+'</div>'
     + '<h2 class="section-title">Gastar Moedas Turbo</h2>'
-    + '<p class="section-sub">Saldo: <b style="color:#b45309">'+num(state.coins||0)+' moedas</b>. Carros Super Luxo e Hipercarros ficam no Mercado, a partir de 60 moedas.</p>'
+    + '<p class="section-sub">Saldo: <b style="color:#b45309">'+num(state.coins||0)+' moedas</b>. Carros Super Luxo e Hipercarros ficam no Mercado, a partir de 80 moedas — patente continua sendo a segunda chave.</p>'
     + spendGridHTML()+'</div>';
   var ofertasCard='<h2 class="section-title">💌 Ofertas no Estoque — avulso</h2>'
     + '<p class="section-sub">Não quer pacote inteiro? Libere só isso: cada carro do seu estoque recebe ofertas de compradores com prazo, e você aceita, recusa ou negocia no slider (Pix, cartão, financiamento e consórcio). Giro de estoque em paralelo ao cliente da loja.</p>'
@@ -4564,10 +4807,10 @@ function openCheckout(kind,id){
   sfx("pop");
 }
 var PLAN_REWARDS = {
-  apoio:{cash:120000,pistons:1000,ipva:10,super:8,chest:"raro",chestCount:1},
-  essencial:{cash:300000,pistons:2200,ipva:18,super:14,coins:10,chest:"raro",chestCount:2},
-  completo:{cash:1000000,pistons:4500,ipva:30,super:24,coins:25,chest:"epico",chestCount:1},
-  magnata:{cash:1800000,pistons:9000,ipva:50,super:40,coins:60,chest:"lendario",chestCount:1}
+  apoio:{cash:120000,pistons:1000,ipva:10,super:8,coins:5,chest:"raro",chestCount:1},
+  essencial:{cash:300000,pistons:2200,ipva:18,super:14,coins:20,chest:"raro",chestCount:2},
+  completo:{cash:1000000,pistons:4500,ipva:30,super:24,coins:50,chest:"epico",chestCount:1},
+  magnata:{cash:1800000,pistons:9000,ipva:50,super:40,coins:120,chest:"lendario",chestCount:1}
 };
 function planRewardDelta(id){
   var target=PLAN_REWARDS[id], prevTier=state.planRewardTier||0;
@@ -4693,7 +4936,10 @@ function viewConquistas(){
   if(achTab==="conquistas"){
     var cats=[];
     ACHIEVEMENTS.forEach(function(a){ if(cats.indexOf(a.cat)<0) cats.push(a.cat); });
-    body=dailyCardHTML()+cats.map(function(cat){
+    var readyAch=achClaimable().length;
+    body=dailyCardHTML()
+      + (readyAch?'<section class="card claim-all"><div><h3>🏅 '+readyAch+' conquista(s) pronta(s)</h3><p>Recompensas e XP de todas de uma vez.</p></div><button class="btn btn-gold" style="padding:15px 26px" data-action="claim-all-ach">Resgatar tudo 🎉</button></section>':"")
+      + cats.map(function(cat){
       var list=ACHIEVEMENTS.filter(function(a){return a.cat===cat;});
       var doneCount=list.filter(function(a){return state.achClaimed[a.id];}).length;
       return '<h2 class="section-title">'+cat+'</h2><p class="section-sub">'+doneCount+' de '+list.length+' resgatadas · recompensa sempre a poucos minutos no começo, prestígio no longo prazo</p>'
@@ -4765,6 +5011,7 @@ var typingConvId=null;
 function convInterest(c){
   if(c.status!=="active") return 0;
   if(c.contemplado) return 100;
+  if(!chatUnlocked() || c.interestFrozen) return clamp(Math.round(c.interestBase||70),0,100);
   var mins=(Date.now()-(c.interestAt||c.createdAt))/60000;
   var decayPerMin=benefits().decay;
   return clamp(Math.round((c.interestBase||70)-mins*decayPerMin),0,100);
@@ -4836,6 +5083,23 @@ function chatOfferBase(conv,car){
   if(car.id===conv.desiredCarId) base*=(1+conv.desiredPct/100);
   return round100(base);
 }
+function chatNoLossSlider(conv,item,method){
+  var car=carById(item.carId);
+  var base=chatOfferBase(conv,car);
+  var bonus=bonusApplies(conv.bonus,car)?conv.bonus.amount:0;
+  var factor=method==="pix"?0.96:method==="cartao"?0.94:method==="fin"?1.063:1;
+  var need=((item.cost-bonus)/Math.max(1,base*factor)-1)*100;
+  return clamp(Math.ceil(need),-20,10);
+}
+function defaultChatProposal(conv,compat){
+  var best=null,bestProfit=-Infinity,bestSlider=-5;
+  compat.forEach(function(item){
+    var slider=clamp(Math.max(-5,chatNoLossSlider(conv,item,"pix")),-20,10);
+    var calc=chatCalc(conv,item,slider,"pix");
+    if(calc.profit>bestProfit){ bestProfit=calc.profit; best=item; bestSlider=slider; }
+  });
+  return {convId:conv.id,uid:best?best.uid:null,slider:bestSlider,method:"pix"};
+}
 function chatCalc(conv,item,slider,method){
   var car=carById(item.carId);
   var price=round100(chatOfferBase(conv,car)*(1+slider/100));
@@ -4845,7 +5109,7 @@ function chatCalc(conv,item,slider,method){
     + (convInterest(conv)-50)/5 + (conv.contemplado?35:0);
   var receivedTotal=price+bonus, detail="";
   if(method==="pix"){ chance+=16; receivedTotal=round100(price*0.96)+bonus; detail="Pix: −4% de desconto, cai na hora ⚡"; }
-  else if(method==="cartao"){ chance+=8; receivedTotal=round100(price*0.94)+bonus; detail="Cartão 12x: taxa da maquininha de 6%, 1 parcela por hora"; }
+  else if(method==="cartao"){ chance+=8; receivedTotal=round100(price*0.94)+bonus; detail="Cartão 12x: taxa da maquininha de 6%, 1ª parcela em ~2 min, depois a cada 5 min"; }
   else if(method==="fin"){ chance+=10; receivedTotal=round100(price*0.30 + price*0.70*1.09)+bonus; detail="Financiamento: 30% de entrada + 12x com juros a seu favor (total ≈1,06×)"; }
   else detail="À vista no ato da entrega";
   chance=clamp(Math.round(chance),5,conv.contemplado?97:95);
@@ -4858,6 +5122,14 @@ function consorcioCalc(conv){
 }
 function completeChatSale(conv,item,calc,method){
   var car=calc.car, price=calc.price;
+  var calote=conv.type==="suspect" && Math.random()*100<caloteChance(conv);
+  var caloteFactor=calote?0.60:1;
+  if(calote){
+    calc={car:calc.car,price:calc.price,bonus:calc.bonus,
+      receivedTotal:round100(calc.receivedTotal*caloteFactor),
+      profit:round100(calc.receivedTotal*caloteFactor)-item.cost,
+      chance:calc.chance,detail:calc.detail};
+  }
   state.inventory=state.inventory.filter(function(i){return i.uid!==item.uid;});
   var trophies=conv.type==="golden"?3:1;
   state.trophies+=trophies;
@@ -4876,17 +5148,17 @@ function completeChatSale(conv,item,calc,method){
     chatMsg(conv,"sys","💵 Pagamento à vista recebido: "+money(calc.receivedTotal));
   }else if(method==="cartao"){
     state.stats.cardSales=(state.stats.cardSales||0)+1;
-    var totalCard=round100(price*0.94)+calc.bonus;
+    var totalCard=round100((round100(price*0.94)+calc.bonus)*caloteFactor);
     state.receivables.push({id:state.seq++,kind:"cartao",convId:conv.id,clientName:conv.name,avatar:conv.avatar,carName:car.name,
-      installment:round100(totalCard/12),count:12,paidCount:0,nextAt:now+3600000,late:false,reliability:conv.reliability});
+      installment:round100(totalCard/12),count:12,paidCount:0,nextAt:now+PARCEL_FIRST_MS,fastSchedule:true,late:false,reliability:conv.reliability});
     chatMsg(conv,"sys","💳 Cartão aprovado em 12x de "+money(round100(totalCard/12))+" (taxa de 6% já descontada). Parcelas no painel A receber.");
   }else if(method==="fin"){
     state.stats.finSales=(state.stats.finSales||0)+1;
-    var entrada=round100(price*0.30)+calc.bonus;
-    var financiado=round100(price*0.70*1.09);
+    var entrada=round100((round100(price*0.30)+calc.bonus)*caloteFactor);
+    var financiado=round100(price*0.70*1.09*caloteFactor);
     state.cash+=entrada;
     state.receivables.push({id:state.seq++,kind:"financiamento",convId:conv.id,clientName:conv.name,avatar:conv.avatar,carName:car.name,
-      installment:round100(financiado/12),count:12,paidCount:0,nextAt:now+3600000,late:false,reliability:conv.reliability});
+      installment:round100(financiado/12),count:12,paidCount:0,nextAt:now+PARCEL_FIRST_MS,fastSchedule:true,late:false,reliability:conv.reliability});
     chatMsg(conv,"sys","🏦 Financiamento aprovado! Entrada de "+money(entrada)+" recebida + 12x de "+money(round100(financiado/12))+" (juros a seu favor).");
   }
   conv.status="closed"; conv.unread=0;
@@ -4898,7 +5170,10 @@ function completeChatSale(conv,item,calc,method){
   burst(window.innerWidth/2,window.innerHeight*0.4);
   floatMoney("+"+money(calc.profit),window.innerWidth/2,window.innerHeight*0.4,38,calc.profit<0);
   flyTrophy();
-  toast("💬 Cliente recuperado no chat! 🎉",car.name+" vendido por "+money(price)+" · lucro de "+money(calc.profit)+" · +"+trophies+" 🏆","gold");
+  toast(calote?"💬 Vendeu no chat, mas deu calote parcial! 🚨":"💬 Cliente recuperado no chat! 🎉",
+    car.name+" vendido por "+money(price)+" · lucro de "+money(calc.profit)+" · +"+trophies+" 🏆"+(calote?" · suspeito pagou só 60%":""),
+    calote?"bad":"gold");
+  maybeAutoPayBill();
   var gained=checkLevel();
   save(); render(); animateHUD();
   if(state.stats.sold>=state.nextBoxAt){
@@ -4907,6 +5182,7 @@ function completeChatSale(conv,item,calc,method){
   }
   ensureReturnCode();
   gained.forEach(function(g){ queueLevelModal(g.level,g.label); });
+  maybeQueueChatUnlock();
   maybeQueueOffer();
   queueReturnCodeModal();
   setTimeout(processQueue,800);
@@ -4931,7 +5207,7 @@ function sellConsorcio(conv){
   state.consorcios.unshift(novaCarta);
   highlightCartaId=novaCarta.id;
   if(!state.consorcioNextDrawAt || state.consorcioNextDrawAt<Date.now())
-    state.consorcioNextDrawAt=Date.now()+10*60000;
+    state.consorcioNextDrawAt=Date.now()+5*60000;
   chatMsg(conv,"sys","🎟️ Carta de consórcio de "+money(cc.carta)+" vendida! Comissão de "+money(cc.commission)+" ("+cc.rate+"%) caiu na conta.");
   chatMsg(conv,"client","Entrei no grupo! 🎟️ Quando eu contemplar, volto aí pra comprar o "+carById(conv.desiredCarId).name+". Torce por mim!");
   conv.unread=0;
@@ -4959,7 +5235,7 @@ function processReceivables(fromLoad){
           break;
         }
       }
-      r.paidCount++; r.nextAt+=3600000;
+      r.paidCount++; r.nextAt+=PARCEL_INTERVAL_MS;
       state.cash+=r.installment; paidTotal+=r.installment; paidCount++;
       state.stats.parcelasRecebidas=(state.stats.parcelasRecebidas||0)+1;
     }
@@ -4991,7 +5267,7 @@ function maybeConsorcioDraw(fromLoad){
   if(!waiting.length || !state.consorcioNextDrawAt || Date.now()<state.consorcioNextDrawAt) return;
   if(tutorial.active) return;
   if(document.getElementById("overlay").classList.contains("open") && !fromLoad) return;
-  state.consorcioNextDrawAt=Date.now()+3600000;
+  state.consorcioNextDrawAt=Date.now()+CONSORCIO_DRAW_MS;
   var names=waiting.map(function(c){return c.clientName;});
   openSheet('<div class="celebrate"><span class="chip gold">🎟️ Assembleia do consórcio</span>'
     + '<h2>Sorteio de contemplação!</h2><p>'+waiting.length+' carta(s) do seu grupo na disputa. Quem vai contemplar e voltar pra comprar carro?</p>'
@@ -5029,12 +5305,12 @@ function maybeConsorcioDraw(fromLoad){
       }else{
         if(el) el.textContent="😅 Ninguém dessa vez";
         var hint2=document.getElementById("drawHint");
-        if(hint2) hint2.textContent="Nenhuma carta sua contemplou nessa assembleia. Próximo sorteio em 1h — sugere um lance pra aumentar a chance!";
+        if(hint2) hint2.textContent="Nenhuma carta sua contemplou nessa assembleia. Próximo sorteio em 20 min — sugere um lance pra aumentar a chance!";
         var sheet2=document.getElementById("sheet");
         if(sheet2) sheet2.insertAdjacentHTML("beforeend",'<div style="text-align:center;margin-top:14px"><button class="btn btn-lime" style="padding:14px 28px" data-action="queue-next">Continuar vendendo →</button></div>');
         waiting.forEach(function(c){
           var cv=convById(c.convId);
-          if(cv) chatMsg(cv,"sys","🎟️ Assembleia de hoje: sua carta ainda não contemplou. Próximo sorteio em 1h. Quer que eu sugira um lance?");
+          if(cv) chatMsg(cv,"sys","🎟️ Assembleia de hoje: sua carta ainda não contemplou. Próximo sorteio em 20 min. Quer que eu sugira um lance?");
         });
       }
       save(); renderChrome(); checkAchievements(false);
@@ -5058,7 +5334,7 @@ function convListHTML(){
     return '<button class="conv-item'+(openChatId===c.id?" active":"")+'" data-action="'+(locked?"chat-locked-item":"open-conv")+'" data-id="'+c.id+'" '+(locked?'style="opacity:.65"':"")+'>'
       + '<img src="'+avatarSrc(c.avatar)+'" alt="">'
       + '<span class="c-main"><b>'+esc(c.name)+(c.contemplado?' 🎉':"")+(c.type==="golden"?' ⭐':"")+'</b>'
-      + '<span class="c-last">'+(locked?"🔒 Na fila — Essencial tem 10, Completo libera todas":esc(last?last.text:""))+'</span>'
+      + '<span class="c-last">'+(locked?"🔒 Na fila — interesse congelado até abrir vaga":esc(last?last.text:""))+'</span>'
       + '<span class="interest-bar"><i style="width:'+interest+'%"></i></span>'
       + '<span class="c-last">🔥 interesse '+interest+'% · quer '+esc(c.body)+' · sonho: '+esc(carById(c.desiredCarId).name)+'</span></span>'
       + '<span class="c-meta"><span class="c-time">'+timeAgo(c.lastMsgAt)+'</span>'
@@ -5067,10 +5343,12 @@ function convListHTML(){
   var html='<div class="conv-list">';
   if(!usable.length && !queued.length)
     html+='<div class="card empty"><span class="big">💬</span><h3>Nenhum cliente no chat ainda</h3><p>Quando alguém recusar sua proposta na negociação, ele aparece aqui pra você recuperar no Pix, cartão ou financiamento.</p><button class="btn btn-lime" data-action="nav" data-view="vendas">Ir vender →</button></div>';
+  if(usable.length || queued.length)
+    html+='<p class="chat-queue-note">💬 <b>'+usable.length+' conversa(s) ativa(s)</b> agora'
+      + (queued.length?' · <b>'+queued.length+' na fila</b> (limite do seu plano: '+(chatLimit()>=999?"ilimitado":chatLimit())+'). Quem está na fila tem o <b>interesse congelado</b> e entra assim que você fechar uma ativa.':' · limite do seu plano: '+(chatLimit()>=999?"ilimitado":chatLimit())+' conversas.')
+      + (effTier()<3?' Completo libera ilimitadas 👑':"")+'</p>';
   html+=usable.map(function(c){return item(c,false);}).join("");
   html+=queued.map(function(c){return item(c,true);}).join("");
-  if(queued.length)
-    html+='<p style="margin:4px 2px;color:var(--muted);font-weight:700;font-size:13px">Conversas ativas: '+chatLimit()+'. Completo = ilimitadas e cliente esfria bem mais devagar.</p>';
   if(closed.length){
     html+='<p style="margin:10px 2px 0;color:var(--faint);font-weight:900;font-size:11px;letter-spacing:.1em;text-transform:uppercase">Fechados recentemente</p>'
       + closed.map(function(c){return item(c,false);}).join("");
@@ -5088,8 +5366,7 @@ function chatPaneHTML(conv){
       && marketPrice(car.id)>=pMin && marketPrice(car.id)<=pMax;
   });
   if(!chatProposal || chatProposal.convId!==conv.id){
-    var best=compat.slice().sort(function(a,b){return (chatOfferBase(conv,carById(b.carId))-b.cost)-(chatOfferBase(conv,carById(a.carId))-a.cost);})[0];
-    chatProposal={convId:conv.id,uid:best?best.uid:null,slider:-5,method:"pix"};
+    chatProposal=defaultChatProposal(conv,compat);
   }
   var item=state.inventory.filter(function(i){return i.uid===chatProposal.uid;})[0];
   var msgs=conv.messages.map(function(m){
@@ -5111,7 +5388,7 @@ function chatPaneHTML(conv){
     }).join(""):'<p style="margin:0;color:var(--muted);font-weight:700">Você não tem '+esc(conv.body)+' compatível no estoque. <button class="btn btn-lime" style="padding:8px 14px;margin-left:6px" data-action="chat-goto-market" data-id="'+conv.desiredCarId+'">Ver o '+esc(carById(conv.desiredCarId).name)+' no Mercado →</button></p>';
     var methods=[
       ["pix","⚡ Pix","−4% no preço, +chance, cai na hora"],
-      ["cartao","💳 Cartão 12x","Taxa 6% · 1 parcela/hora · antecipável −15%"],
+      ["cartao","💳 Cartão 12x","Taxa 6% · parcela a cada 5 min · antecipável −10%"],
       ["fin","🏦 Financiamento","30% entrada + 12x com juros pra você"],
       ["vista","💵 À vista","Preço cheio no ato"]
     ].map(function(m){
@@ -5129,7 +5406,8 @@ function chatPaneHTML(conv){
         + '<div class="chance-bar"><small>'+chanceLabel+' de '+esc(conv.name.split(" ")[0])+' aceitar</small><div class="progress"><i style="width:'+calc.chance+'%"></i></div></div></div>'
         + '<div class="kv"><span>Preço proposto ('+(chatProposal.slider>0?"+":"")+chatProposal.slider+'% vs oferta)</span><b>'+money(calc.price)+'</b></div>'
         + '<div class="kv"><span>'+esc(calc.detail)+'</span><b>você recebe '+money(calc.receivedTotal)+'</b></div>'
-        + '<div class="kv"><span>Lucro total</span><b style="color:'+(calc.profit>=0?"#a8d92e":"#fb7185")+'">'+money(calc.profit)+'</b></div></div>';
+        + '<div class="kv"><span>Lucro total</span><b style="color:'+(calc.profit>=0?"#a8d92e":"#fb7185")+'">'+money(calc.profit)+'</b></div></div>'
+        + (calc.profit<0?'<div class="loss-alert">⚠️ Essa proposta dá <b>prejuízo de '+money(-calc.profit)+'</b>. Sobe o slider, troca o carro ou muda a forma de pagamento antes de enviar.</div>':"");
     }else if(chatProposal.method==="consorcio" && consorcioUnlocked()){
       var cc=consorcioCalc(conv);
       calcHtml='<div class="deal-summary" style="margin:0">'
@@ -5146,7 +5424,7 @@ function chatPaneHTML(conv){
       + '<button data-action="chat-quick" data-kind="fin">Financio com entrada baixa 🏦</button>'
       + (consorcioUnlocked()?'<button data-action="chat-quick" data-kind="consorcio">Que tal um consórcio? 🎟️</button>':"")
       + (lateHere?'<button data-action="cobrar" data-id="'+lateHere.id+'" style="border-color:#fda4af;color:var(--red)">📩 Cobrar parcela atrasada ('+money(lateHere.installment)+')</button>':"")
-      + '<button data-action="chat-boost-interest" style="border-color:#fcd34d;color:#92400e">🔥 Reacender interesse +25 · 300 🔩</button>'
+      + '<button data-action="chat-boost-interest" style="border-color:#fcd34d;color:#92400e">🔥 Reacender interesse +25 · '+num(chatBoostCost(conv))+' 🔩</button>'
       + '</div>'
       + '<div><p style="margin:0 0 8px;font-weight:800">🚗 Carro da proposta</p><div class="car-pick-row">'+carPicks+'</div></div>'
       + '<div class="slider-box" style="margin:0"><label for="chatSlider"><span>Preço vs oferta do cliente</span><output id="chatSliderOut">'+(chatProposal.slider>0?"+":"")+chatProposal.slider+'%</output></label>'
@@ -5154,8 +5432,10 @@ function chatPaneHTML(conv){
       + '<div class="slider-scale"><span>−20% · fecha fácil</span><span>oferta</span><span>+10% · arriscado</span></div></div>'
       + '<div><p style="margin:0 0 8px;font-weight:800">💳 Forma de pagamento <small style="color:var(--faint)">(simulação do jogo)</small></p><div class="pay-methods">'+methods+'</div></div>'
       + calcHtml
-      + '<button class="btn btn-lime" style="padding:16px;font-size:16.5px" data-action="chat-propose" '+((!item&&chatProposal.method!=="consorcio")?"disabled":"")+'>'
-      + (chatProposal.method==="consorcio"?"Oferecer consórcio 🎟️":"Enviar proposta pra "+esc(conv.name.split(" ")[0])+" 💬")+'</button>';
+      + '<button class="btn btn-lime" style="padding:16px;font-size:16.5px" data-action="chat-propose">'
+      + (chatProposal.method==="consorcio"?"Oferecer consórcio 🎟️"
+        : !item ? (compat.length?"👆 Selecione um carro acima pra enviar a proposta":"🛒 Compre um "+esc(conv.body)+" compatível pra propor")
+        : "Enviar proposta pra "+esc(conv.name.split(" ")[0])+" 💬")+'</button>';
   }
   return '<section class="card chat-pane">'
     + '<div class="chat-head"><button class="btn btn-ghost chat-back" data-action="chat-back" style="padding:9px 13px">←</button>'
@@ -5177,24 +5457,24 @@ function receberHTML(){
       return '<div class="fin-row"><img src="'+avatarSrc(r.avatar)+'" alt="">'
         + '<div class="f-main"><b>'+esc(r.clientName)+' · '+esc(r.carName)+'</b>'
         + '<small>'+r.paidCount+'/'+r.count+' parcelas pagas · '
-        + (r.late?'<span class="late-tag">⚠️ ATRASADA — cobra no chat!</span>':'próxima em '+fmtCountdown(r.nextAt-Date.now()))
+        + (r.late?'<span class="late-tag">⚠️ ATRASADA — cobra no chat!</span>':'próxima em '+fmtCountdown(r.nextAt-Date.now())+' · quita em ~'+fmtCountdown(parcelQuitMs(r)))
         + '</small><div class="interest-bar"><i style="width:'+(r.paidCount/r.count*100)+'%"></i></div></div>'
         + '<div class="f-val"><b>'+money(r.installment)+'</b><small style="display:block;color:var(--muted);font-weight:700">faltam '+money(r.installment*remaining)+'</small>'
         + (r.late?'<button class="btn btn-danger" style="padding:7px 12px;margin-top:6px" data-action="cobrar" data-id="'+r.id+'">📩 Cobrar</button>'
-                 :'<button class="btn btn-ghost" style="padding:7px 12px;margin-top:6px" data-action="antecipar" data-id="'+r.id+'">Antecipar −15%</button>')
+                 :'<button class="btn btn-ghost" style="padding:7px 12px;margin-top:6px" data-action="antecipar" data-id="'+r.id+'">Antecipar −10%</button>')
         + '</div></div>';
     }).join("");
   }
   var total=receivablesTotal();
   return '<section class="card hero-rank" style="margin-bottom:16px"><div class="hr-main">'
     + '<span class="chip gold">💰 A receber</span><h2>'+money(total)+'</h2>'
-    + '<p>Parcelas de cartão e financiamento caindo na conta a cada hora de jogo, mesmo em outra tela. Atrasou? Cobra no chat 📩</p>'
+    + '<p>Parcelas de cartão e financiamento caindo rápido: a primeira em ~2 min e depois uma a cada 5 min (12 parcelas ≈ 1h no total), mesmo em outra tela ou com o jogo fechado. Pix continua sendo o mais rápido: cai na hora ⚡ Atrasou? Cobra no chat 📩</p>'
     + '<div class="hr-stats"><div class="hr-stat"><small>💳 Cartão</small><b>'+money(byKind("cartao").reduce(function(n,r){return n+r.installment*(r.count-r.paidCount);},0))+'</b></div>'
     + '<div class="hr-stat"><small>🏦 Financiamento</small><b>'+money(byKind("financiamento").reduce(function(n,r){return n+r.installment*(r.count-r.paidCount);},0))+'</b></div>'
     + '<div class="hr-stat"><small>⚠️ Atrasadas</small><b>'+lateReceivables().length+'</b></div></div></div></section>'
     + '<div class="fin-grid">'
-    + '<section class="card fin-card"><h3>💳 Cartão de crédito</h3><p style="color:var(--muted);font-weight:600;margin:0">12x com taxa de 6% · 1 parcela por hora · antecipe com −15%</p>'+rows(byKind("cartao"))+'</section>'
-    + '<section class="card fin-card"><h3>🏦 Financiamento</h3><p style="color:var(--muted);font-weight:600;margin:0">Entrada de 30% + 12x com juros a seu favor · risco de atraso'+(benefits().lateMult<1?' <b style="color:#b45309">(risco reduzido pelo plano 👑)</b>':"")+'</p>'+rows(byKind("financiamento"))+'</section>'
+    + '<section class="card fin-card"><h3>💳 Cartão de crédito</h3><p style="color:var(--muted);font-weight:600;margin:0">12x com taxa de 6% · 1ª parcela em ~2 min, depois a cada 5 min · antecipe com −10%</p>'+rows(byKind("cartao"))+'</section>'
+    + '<section class="card fin-card"><h3>🏦 Financiamento</h3><p style="color:var(--muted);font-weight:600;margin:0">Entrada de 30% + 12x a cada 5 min, com juros a seu favor · risco de atraso'+(benefits().lateMult<1?' <b style="color:#b45309">(risco reduzido pelo plano 👑)</b>':"")+'</p>'+rows(byKind("financiamento"))+'</section>'
     + '</div>';
 }
 function consorcioHTML(){
@@ -5234,7 +5514,7 @@ function consorcioHTML(){
     + '</section>'
     + '<section class="card fin-card"><h3>🎲 Como funciona</h3>'
     + '<div class="kv"><span>Comissão da loja</span><b>'+benefits().consRate+'% da carta, na hora</b></div>'
-    + '<div class="kv"><span>Sorteio de contemplação</span><b>a cada 1h de jogo</b></div>'
+    + '<div class="kv"><span>Sorteio de contemplação</span><b>a cada 20 min de jogo</b></div>'
     + '<div class="kv"><span>Chance por carta</span><b>12% (+15% com lance de 400 🔩)</b></div>'
     + '<div class="kv"><span>Cliente contemplado</span><b>volta e compra quase garantido 🎉</b></div>'
     + '<p style="color:var(--muted);font-weight:600;line-height:1.55">É a brincadeira que virou mecânica: você lucra na comissão e lucra de novo na venda do carro.</p></section></div>';
@@ -5280,12 +5560,12 @@ function viewChat(){
   else if(chatTab==="comunidade") body=comunidadeHTML();
   else if(!chatUnlocked()){
     var waiting=activeChats();
-    var pct=clamp(state.level/5*100,0,100);
+    var pct=chatUnlockProgress();
     body='<section class="card chat-locked-hero"><span style="font-size:64px;display:block">💬🔒</span>'
-      + '<h2 style="font-size:29px;margin:10px 0 6px">Chat de Recuperação no nível 5</h2>'
-      + '<p style="color:var(--muted);font-weight:700;max-width:540px;margin:0 auto;line-height:1.6">Cliente que recusa sua proposta <b>não some</b>: fica guardado na fila. No <b>nível 5 da loja</b> você chama todo mundo no chat e fecha no <b>Pix, cartão ou financiamento</b>.</p>'
+      + '<h2 style="font-size:29px;margin:10px 0 6px">Chat de Recuperação no nível 4 ou 25 vendas</h2>'
+      + '<p style="color:var(--muted);font-weight:700;max-width:540px;margin:0 auto;line-height:1.6">Cliente que recusa sua proposta <b>não some</b>: fica guardado na fila com o <b>interesse congelado</b> — ninguém esfria esperando. No <b>nível 4 da loja ou com 25 vendas</b> você chama todo mundo no chat e fecha no <b>Pix, cartão ou financiamento</b>.</p>'
       + '<div style="max-width:460px;margin:20px auto 6px"><div class="progress" style="height:16px"><i style="width:'+pct+'%"></i></div>'
-      + '<p style="font-weight:900;color:var(--deep)">Nível '+state.level+' de 5 · faltam '+(5-state.level)+' nível(is)</p></div>'
+      + '<p style="font-weight:900;color:var(--deep)">Nível '+state.level+' de 4 · '+state.stats.sold+' de 25 vendas — o que vier primeiro libera</p></div>'
       + (waiting.length
           ? '<p style="font-weight:800">🙋 '+waiting.length+' cliente(s) já esperando na fila: '+waiting.slice(0,3).map(function(c){return esc(c.name.split(" ")[0]);}).join(", ")+(waiting.length>3?"…":"")+'</p>'
             + '<div style="display:flex;gap:8px;justify-content:center;margin:10px 0">'+waiting.slice(0,5).map(function(c){return '<img src="'+avatarSrc(c.avatar)+'" alt="" style="width:48px;height:48px;border-radius:14px;object-fit:cover;object-position:top;filter:grayscale(.4)">';}).join("")+'</div>'
@@ -5294,7 +5574,7 @@ function viewChat(){
       + '<button class="btn btn-lime" style="padding:14px 26px" data-action="nav" data-view="vendas">Vender pra subir de nível →</button>'
       + '<button class="btn btn-gold" style="padding:14px 26px" data-action="spend-coins" data-kind="chat">Liberar por 10 moedas 🪙</button>'
       + '<button class="btn btn-gold" style="padding:14px 26px" data-action="nav" data-view="premium">⚡ Essencial R$ 9,90 libera na hora</button></div>'
-      + '<p style="color:var(--faint);font-size:13px;font-weight:700;margin-top:14px">Grátis desbloqueia jogando no nível 5 · Essencial libera na hora com 10 conversas · Completo é ilimitado.</p></section>';
+      + '<p style="color:var(--faint);font-size:13px;font-weight:700;margin-top:14px">Grátis desbloqueia jogando no nível 4 ou com 25 vendas (3 conversas ativas; a fila não esfria) · Essencial libera na hora com 10 conversas · Completo é ilimitado.</p></section>';
   }else{
     var usable=usableChats();
     if(openChatId && !convById(openChatId)) openChatId=null;
@@ -5309,6 +5589,7 @@ function viewChat(){
 /* ================= render principal ================= */
 var RENDERERS = {vendas:viewVendas,chat:viewChat,mercado:viewMercado,estoque:viewEstoque,loja:viewLoja,premios:viewPremios,conquistas:viewConquistas,ranking:viewRanking,convite:viewConvite,premium:viewPremium};
 function render(){
+  syncChatInterest();
   renderChrome();
   document.getElementById("view").innerHTML =
     (currentView==="vendas" ? "" : "") + RENDERERS[currentView]();
@@ -5457,7 +5738,7 @@ function acceptClient(){
     return;
   }
   var best = compat.slice().sort(function(a,b){return (offerFor(b)-b.cost)-(offerFor(a)-a.cost);})[0];
-  nego = {selectedUid:best.uid, slider:12, useIpva:false, useSuper:state.superLucro>0};
+  nego = {selectedUid:best.uid, slider:clamp(state.lastSlider==null?14:state.lastSlider,0,30), useIpva:false, useSuper:!!state.lastUseSuper && state.superLucro>0};
   renderNego();
   if(tutorial.active && tutorial.step===1) tutorialGo(2);
 }
@@ -5488,7 +5769,9 @@ function renderNego(){
     + '<div class="pick-list">'+picks+'</div>'
     + '<div class="slider-box" id="sliderBox"><label for="priceSlider"><span>2 · Quanto pedir acima da oferta?</span><output id="sliderOut">+'+nego.slider+'%</output></label>'
     + '<input type="range" id="priceSlider" min="0" max="30" step="1" value="'+nego.slider+'" aria-label="Percentual acima da oferta">'
-    + '<div class="slider-scale"><span>+0% · fecha fácil</span><span>+15%</span><span>+30% · arriscado</span></div></div>'
+    + comboBandHTML(comboBand(Math.min(25,rankPerks().chance+benefits().chance),0,30),0,30)
+    + '<div class="slider-scale"><span>+0% · fecha fácil</span><span>chance ~60–72% na faixa</span><span>+30% · arriscado</span></div>'
+    + '<p class="slider-advice">🔥 Fica na <b>faixa do combo</b>: pedir +18–20% parece render mais, mas a recusa zera o combo (e queima o IPVA). Na faixa, o combo vivo paga mais no fim. Seu último slider fica lembrado.</p></div>'
     + '<div class="toggles">'
     +   '<button class="toggle'+(nego.useIpva?" on":"")+'" data-action="toggle-ipva" '+(state.ipva>0?"":"disabled")+'>'
     +     '<span class="sw"></span><span><b>🧾 Usar IPVA ('+state.ipva+')</b><small>+12 pontos na chance. Consome 1 mesmo se recusar. Guarda pra venda grande!</small></span></button>'
@@ -5510,6 +5793,7 @@ function renderNego(){
   paintSlider();
   slider.addEventListener("input",function(){
     nego.slider = Number(slider.value);
+    state.lastSlider = nego.slider; save();
     document.getElementById("sliderOut").textContent = "+"+nego.slider+"%";
     paintSlider();
     updateDealSummary(true);
@@ -5533,6 +5817,12 @@ function updateDealSummary(animate){
     + (d.superBonus ? '<div class="kv"><span>🚀 Bônus Super Lucro (+25%)</span><b style="color:#a8d92e">+'+money(d.superBonus)+'</b></div>' : "")
     + (d.comboBonus ? '<div class="kv"><span>🔥 Bônus de combo x'+state.combo+'</span><b style="color:#ffd94d">+'+money(d.comboBonus)+'</b></div>' : "")
     + (d.rankBonus ? '<div class="kv"><span>🎖️ Bônus de patente ('+esc(myRank().name)+' +'+d.perks.profit+'% lucro)</span><b style="color:#ffd94d">+'+money(d.rankBonus)+'</b></div>' : "")
+    + (function(){ var band=comboBand(Math.min(25,d.perks.chance+benefits().chance),0,30);
+        return nego.slider>band.hi
+          ? '<div class="kv"><span>⚠️ Acima da faixa do combo (+'+band.lo+'% a +'+band.hi+'%)</span><b style="color:#fb7185">recusa zera o combo</b></div>'
+          : '<div class="kv"><span>🔥 Na faixa do combo (+'+band.lo+'% a +'+band.hi+'%)</span><b style="color:#a8d92e">combo protegido</b></div>'; })()
+    + (state.client.type==="suspect"
+        ? '<div class="kv"><span>🚨 Calote parcial ('+String(caloteChance(state.client)).replace(".",",")+'% de chance)</span><b style="color:#fb7185">se der, recebe 60%</b></div>' : "")
     + (benefits().chance>0
         ? '<div class="kv"><span>👑 '+esc(planLabel())+'</span><b style="color:#ffd94d">+'+benefits().chance+' pts de chance</b></div>'
         : '<div class="kv"><span>👑 Com Apoio/Essencial/Completo/Magnata</span><b style="color:#a9cbb4">+2/+5/+9/+13 pts de chance aqui</b></div>')
@@ -5686,10 +5976,49 @@ function openCarDetail(carId){
 "use strict";
 /* ================= metas / celebrações ================= */
 var modalQueue = [];
-function queueModal(html, onOpen){ modalQueue.push({html:html,onOpen:onOpen}); }
+function queueModal(html, onOpen, kind){ modalQueue.push({html:html,onOpen:onOpen,kind:kind||"celebrate"}); }
+function collectCelebrations(){
+  var taken=[], rest=[];
+  modalQueue.forEach(function(item){
+    if(item.kind==="celebrate" || item.kind==="offer") taken.push(item);
+    else rest.push(item);
+  });
+  if(!taken.length) return null;
+  modalQueue=rest;
+  var sections=taken.map(function(item){
+    if(item.kind==="offer"){
+      return '<section class="bundle-item bundle-paywall"><div class="celebrate"><span class="big-ico">👑</span>'
+        + '<span class="chip gold">Loja Turbo</span><h2>Você está voando. Imagina sem cadeados?</h2>'
+        + '<p>Épicos, consórcio, chat ilimitado, ofertas no estoque e funcionários — a partir de <b>R$ 5,00</b>, pagamento único.</p>'
+        + '<button class="btn btn-gold" style="padding:14px 28px" data-action="nav" data-view="premium">Ver pacotes, moedas e baús →</button>'
+        + '<button class="btn btn-ghost" style="width:100%;margin-top:10px" data-action="offer-snooze">Continuar no grátis por enquanto</button></div></section>';
+    }
+    var wrap=document.createElement("div");
+    wrap.innerHTML=item.html;
+    wrap.querySelectorAll("button").forEach(function(b){ b.remove(); });
+    return '<section class="bundle-item">'+wrap.innerHTML+'</section>';
+  }).join("");
+  return {count:taken.length, items:taken,
+    html:'<div class="bundle-head"><span class="chip gold">🎉 Tudo de uma vez</span>'
+      + '<h2>'+taken.length+' novidade(s) da sua loja</h2>'
+      + '<p>Sem fila de telas: comemora tudo aqui e volta a vender.</p></div>'+sections};
+}
+function runBundleCallbacks(bundle){
+  if(!bundle) return;
+  bundle.items.forEach(function(item){ if(item.onOpen) setTimeout(item.onOpen,80); });
+}
 function processQueue(){
   if(!modalQueue.length) return;
   if(document.getElementById("overlay").classList.contains("open")) return;
+  var collectable=modalQueue.filter(function(i){return i.kind==="celebrate"||i.kind==="offer";}).length;
+  var first=modalQueue[0];
+  if(collectable>=2 && (first.kind==="celebrate"||first.kind==="offer")){
+    var bundle=collectCelebrations();
+    openSheet(bundle.html
+      + '<button class="btn btn-lime" style="width:100%;padding:16px;font-size:16.5px" data-action="queue-next">Continuar vendendo →</button>');
+    runBundleCallbacks(bundle);
+    return;
+  }
   var item = modalQueue.shift();
   openSheet(item.html);
   if(item.onOpen) setTimeout(item.onOpen,80);
@@ -5711,7 +6040,7 @@ function queueRankModal(idx){
     + (nextRank()?'<p>Próxima patente: <b>'+esc(nextRank().name)+'</b> — faltam '+num(nextRank().xp-state.xp)+' XP.</p>':"")
     + '<button class="btn btn-gold" style="padding:15px 32px;font-size:16.5px" data-action="queue-next">Usar minha patente →</button>'
     + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="nav" data-view="convite">👥 Comemorar convidando um amigo (bônus dos dois lados)</button></div>',
-    function(){ sfx("rankup"); vibrate([80,50,80,50,160]); confetti(110); burst(window.innerWidth/2,window.innerHeight*0.35); });
+    function(){ sfx("rankup"); vibrate([80,50,80,50,160]); confetti(110); burst(window.innerWidth/2,window.innerHeight*0.35); },"celebrate");
 }
 function gainXP(amount, silent){
   if(!amount || amount<=0) return;
@@ -5752,6 +6081,51 @@ function checkAchievements(silent){
   }
   return fresh;
 }
+function claimAllAchievements(){
+  var ready=achClaimable();
+  if(!ready.length) return 0;
+  var totalXP=0, labels=[];
+  ready.forEach(function(a){
+    state.achClaimed[a.id]=true;
+    var rw={};
+    Object.keys(a.reward).forEach(function(k){
+      rw[k]=a.reward[k];
+      if(k==="pistons") rw[k]=Math.round(a.reward[k]*benefits().achPistons);
+    });
+    applyReward(rw);
+    labels.push(a.icon+" "+a.name+": "+rewardLabel(rw));
+    totalXP+=a.xp||0;
+  });
+  save(); render(); animateHUD();
+  sfx("box"); confetti(ready.length>2?130:80); vibrate([60,40,100]);
+  toast("🏅 "+ready.length+" conquista(s) resgatada(s)!",labels.slice(0,3).join(" · ")+(labels.length>3?" · +"+(labels.length-3)+" outra(s)":""),"gold");
+  if(totalXP) gainXP(totalXP);
+  checkRanking({});
+  save(); renderChrome();
+  setTimeout(processQueue,650);
+  return ready.length;
+}
+function claimAllRewards(){
+  var n=0, xp=0;
+  TROPHY_TRACK.forEach(function(t){
+    if(state.trophies>=t.at && state.claimedTrophies.indexOf(t.at)<0){
+      state.claimedTrophies.push(t.at); applyReward(t.reward); n++; xp+=25;
+    }
+  });
+  if(state.stats.sold>=50 && !state.challengeClaimed){
+    state.challengeClaimed=true; state.pistons+=6000; n++; xp+=150;
+  }
+  var achN=achClaimable().length;
+  if(achN){ claimAllAchievements(); n+=achN; }
+  if(xp) gainXP(xp);
+  if(n && !achN){
+    save(); render(); animateHUD();
+    sfx("box"); confetti(90); vibrate([60,40,100]);
+    toast("🎁 Tudo resgatado!",n+" prêmio(s) caíram na sua conta.","gold");
+    setTimeout(processQueue,650);
+  }
+  return n;
+}
 function dailyCalDay(streak){ return ((Math.max(1,streak)-1)%7)+1; }
 function dailyScale(){
   return clamp(1+Math.log10(Math.max(patrimony(),750000)/750000)*1.2,1,4);
@@ -5760,7 +6134,8 @@ function dailyRewardFor(day){
   var base=DAILY_REWARDS[day-1], r={}, mult=benefits().dailyMult, scale=dailyScale();
   Object.keys(base.reward).forEach(function(k){
     if(k==="chest"||k==="coins") r[k]=base.reward[k]; /* moeda/baú não multiplica pelo pacote */
-    else if(k==="cash"||k==="pistons") r[k]=Math.round(base.reward[k]*mult*scale);
+    else if(k==="cash") r[k]=Math.round(base.reward[k]*mult*scale);
+    else if(k==="pistons") r[k]=Math.round(base.reward[k]*mult*(1+(scale-1)*0.5));
     else r[k]=Math.round(base.reward[k]*mult);
   });
   return {icon:base.icon,short:base.short,reward:r,box:!!base.box};
@@ -5807,7 +6182,7 @@ function rollChest(tier){
     return {type:"reward",reward:{cash:cash},label:money(cash),sub:"Dinheiro do jogo direto no caixa 💵"};
   }
   if(roll<0.56){
-    var pistons=Math.round(randInt(6,18)*100*mult*Math.min(scale,3));
+    var pistons=Math.round(randInt(5,15)*100*mult*Math.min(scale,2));
     return {type:"reward",reward:{pistons:pistons},label:num(pistons)+" 🔩 Pistões",sub:"Pra boosts e atalhos da loja 🔩"};
   }
   if(roll<0.70){
@@ -5820,7 +6195,7 @@ function rollChest(tier){
     return {type:"reward",reward:{super:superB,ipva:ipvaB},
       label:"+"+superB+" Super Lucro 🚀 · +"+ipvaB+" IPVA 🧾",sub:"Boosts pra fechar as próximas vendas"};
   }
-  var coins=tier==="comum"?1:tier==="raro"?randInt(2,3):tier==="epico"?randInt(4,8):randInt(10,20);
+  var coins=tier==="comum"?2:tier==="raro"?randInt(4,6):tier==="epico"?randInt(8,16):randInt(20,40);
   return {type:"reward",reward:{coins:coins},label:"+"+coins+" Moedas Turbo 🪙",
     sub:"Moeda premium: Super Luxo, consórcio, baús e temas"};
 }
@@ -5839,15 +6214,16 @@ function openChestFlow(tier,opts){
   document.getElementById("spotlight").classList.remove("open");
   document.getElementById("spotArrow").classList.remove("open");
   var roll=rollChest(tier);
-  boxState={tier:tier,taps:0,roll:roll,fromTutorial:!!opts.fromTutorial,after:opts.after||null};
+  var tapsNeeded=(opts.fromTutorial || (state.stats.boxesOpened||0)<1) ? 3 : 1;
+  boxState={tier:tier,taps:0,need:tapsNeeded,roll:roll,fromTutorial:!!opts.fromTutorial,after:opts.after||null};
   save();
   var pity=(state.chestPity&&state.chestPity[tier])||0;
   openSheet('<div class="celebrate"><span class="chip gold">'+c.icon+' '+c.name+' da Sorte</span>'
-    + '<h2>Você ganhou um baú!</h2><p>Toque <b>3 vezes</b> para abrir. Pode sair dinheiro, Pistões, XP, moedas… ou um <b>carro</b> 🚗'
+    + '<h2>Você ganhou um baú!</h2><p>'+(tapsNeeded>1?'Toque <b>3 vezes</b> para abrir.':'Toque <b>1 vez</b> para abrir — sem enrolação.')+' Pode sair dinheiro, Pistões, XP, moedas… ou um <b>carro</b> 🚗'
     + '<br><small style="color:var(--faint);font-weight:800">Chance de carro: '+String(Math.round(c.carChance*1000)/10).replace(".",",")+'% · garantia (pity) em até '+Math.max(1,c.pity-pity)+' abertura(s)</small></p>'
     + '<button class="gift-box chest-'+tier+'" id="giftBox" data-action="tap-box" aria-label="Tocar para abrir o '+c.name+'">'+c.icon+'</button>'
-    + '<div class="tap-dots" id="tapDots"><i></i><i></i><i></i></div>'
-    + '<p style="margin:0" id="boxHint">Toque no baú…</p></div>');
+    + '<div class="tap-dots" id="tapDots">'+(tapsNeeded>1?'<i></i><i></i><i></i>':'<i></i>')+'</div>'
+    + '<p style="margin:0" id="boxHint">'+(tapsNeeded>1?'Toque no baú…':'Um toque e abre!')+'</p></div>');
 }
 function openSurpriseBox(fromTutorial, after){
   openChestFlow("comum",{free:true,fromTutorial:fromTutorial,after:after});
@@ -5863,7 +6239,7 @@ function tapBox(){
   var hint = document.getElementById("boxHint");
   if(boxState.taps===1 && hint) hint.textContent = "Está mexendo… mais um toque!";
   if(boxState.taps===2 && hint) hint.textContent = "Quase lá… suspense!";
-  if(boxState.taps>=3){
+  if(boxState.taps>=(boxState.need||3)){
     var b = boxState; boxState = null;
     var c=CHESTS[b.tier], roll=b.roll;
     state.stats.boxesOpened=(state.stats.boxesOpened||0)+1;
@@ -5886,6 +6262,7 @@ function tapBox(){
     save(); render(); animateHUD();
     sfx("box"); vibrate([60,40,90]); confetti(roll.type==="car"?130:70);
     burst(window.innerWidth/2, window.innerHeight*0.4);
+    var bundle=(b.after||b.fromTutorial) ? null : collectCelebrations();
     var remaining=(state.chests&&state.chests[b.tier])||0;
     var pityLeft=Math.max(1,c.pity-(state.chestPity[b.tier]||0));
     openSheet('<div class="celebrate"><span class="big-ico">'+(roll.type==="car"?"🚗":"🎉")+'</span>'
@@ -5896,16 +6273,26 @@ function tapBox(){
       + '<div class="reward-num" style="font-size:clamp(24px,5.5vw,38px)">'+esc(roll.label)+'</div>'
       + '<p>'+esc(roll.sub)+(roll.type==="car"?" Ele foi pra sua <b>Coleção</b> — mova pro estoque pra negociar ou guarde de troféu ⭐":"")
       + '<br><small style="color:var(--faint);font-weight:800">Próxima garantia de carro no '+c.name+': em até '+pityLeft+' abertura(s) · próximo baú grátis na venda '+state.nextBoxAt+'</small></p>'
+      + (bundle?bundle.html:"")
       + (remaining>0 && !b.after && !b.fromTutorial
           ? '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px;margin-bottom:11px;width:100%" data-action="open-chest-inv" data-tier="'+b.tier+'">Abrir outro '+c.name+' ('+remaining+' guardado(s)) 🧰</button>' : "")
       + '<button class="btn btn-lime" style="padding:15px 32px;font-size:16.5px" data-action="'+(b.after?"invite-box-done":b.fromTutorial?"tutorial-box-done":"queue-next")+'" data-next="'+esc(b.after||"")+'">Continuar vendendo →</button>'
       + (b.after||b.fromTutorial?"":'<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="nav" data-view="convite">📲 Compartilhar e ganhar +100 🔩 +15 XP</button>')
       + '</div>');
+    runBundleCallbacks(bundle);
     checkAchievements(false);
   }
 }
+function maybeQueueChatUnlock(){
+  if(state.stats.sold!==25 || effTier()>=2 || (state.unlocks&&state.unlocks.chat)) return;
+  var waiting=activeChats().length;
+  queueModal('<div class="celebrate"><span class="big-ico">💬</span><h2>Chat de Recuperação liberado!</h2>'
+    + '<p>25 vendas fechadas 🏁 '+(waiting?('Tem <b>'+waiting+' cliente(s)</b> esperando na fila, com o interesse congelado — chama no chat e fecha no Pix, cartão ou financiamento!'):'Quem recusar sua proposta agora vai pro chat, e você recupera no Pix, cartão ou financiamento.')+'</p>'
+    + '<button class="btn btn-lime" style="padding:15px 32px;font-size:16.5px" data-action="nav" data-view="chat">Abrir o Chat 💬</button></div>',
+    function(){ sfx("level"); vibrate([70,40,70,40,120]); confetti(110); },"celebrate");
+}
 function queueLevelModal(level, rewardLabel){
-  var chatUnlock = level===5 && effTier()<2 && !(state.unlocks&&state.unlocks.chat);
+  var chatUnlock = level===4 && effTier()<2 && !(state.unlocks&&state.unlocks.chat) && state.stats.sold<25;
   var waiting = (state.chats||[]).filter(function(c){return c.status==="active";}).length;
   queueModal('<div class="celebrate"><span class="big-ico">'+(chatUnlock?"💬":"⭐")+'</span><h2>Sua loja subiu para o nível '+level+'!</h2>'
     + '<p>Recompensa desbloqueada</p><div class="reward-num" style="font-size:clamp(24px,5.5vw,36px)">'+esc(rewardLabel)+'</div>'
@@ -5915,7 +6302,7 @@ function queueLevelModal(level, rewardLabel){
         : '<p>Clientes melhores, ofertas maiores e o ranking cada vez mais perto. Só mais um carro?</p>'
           + '<button class="btn btn-lime" style="padding:15px 32px;font-size:16.5px" data-action="queue-next">Bora vender →</button>')
     + '</div>',
-    function(){ sfx("level"); vibrate([70,40,70,40,120]); confetti(chatUnlock?110:80); });
+    function(){ sfx("level"); vibrate([70,40,70,40,120]); confetti(chatUnlock?110:80); },"celebrate");
 }
 function queueOfferModal(){
   var rows=["apoio","essencial","completo","magnata"].map(function(id){
@@ -5932,8 +6319,8 @@ function queueOfferModal(){
     + '<div class="pick-list">'+rows+'</div>'
     + '<button class="btn btn-lime" style="width:100%;padding:16px;font-size:16.5px" data-action="nav" data-view="premium">Ver pacotes, moedas e baús →</button>'
     + '<button class="btn btn-ghost" style="width:100%;margin-top:10px" data-action="offer-snooze">Continuar no grátis por enquanto</button>'
-    + '<p style="text-align:center;color:var(--faint);font-size:12.5px;font-weight:600;margin:12px 0 0">Seu progresso continua salvo, com ou sem pacote. O grátis segue divertido.</p>',
-    function(){ sfx("pop"); });
+    + '<p style="text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;margin:12px 0 0">Seu progresso continua salvo, com ou sem pacote. O grátis segue divertido.</p>',
+    function(){ sfx("pop"); },"offer");
 }
 /* Recompensa diaria: fluxo direto e idempotente.
    Antes ela entrava na fila de modais e podia ficar escondida atras de
@@ -6016,7 +6403,7 @@ function checkDaily(){
   if(document.getElementById("overlay").classList.contains("open")){
     if(dailyQueuedFor!==todayStr()){
       dailyQueuedFor=todayStr();
-      queueModal(dailySheetHTML(),function(){ sfx("coin"); });
+      queueModal(dailySheetHTML(),function(){ sfx("coin"); },"daily");
     }
     return;
   }
@@ -6054,7 +6441,7 @@ function propose(){
     state.inventory = state.inventory.filter(function(i){return i.uid!==item.uid;});
     var received = d.received;
     var calote = !guaranteed && Math.random()*100 < caloteChance(c);
-    if(calote) received = round100(received*(c.type==="suspect"?0.65:0.75));
+    if(calote) received = round100(received*(c.type==="suspect"?0.60:0.75));
     var profit = received - item.cost;
     state.cash += received;
     var trophies = c.type==="golden" ? 3 : 1;
@@ -6091,6 +6478,7 @@ function propose(){
     }
     state.lastRankPos = rankAfter;
     checkRanking({});
+    maybeAutoPayBill();
     if(state.stats.sold===50 && !state.challengeClaimed)
       toast("Desafio das 50 vendas completo! 🏁","Resgate 6.000 Pistões na aba Prêmios.","gold");
     if(tutorial.active && tutorial.step===2){
@@ -6102,11 +6490,13 @@ function propose(){
       queueModal("",null); modalQueue.pop();
       setTimeout(function(){ openSurpriseBox(false); },650);
       gained.forEach(function(g){ queueLevelModal(g.level,g.label); });
+      maybeQueueChatUnlock();
       maybeQueueOffer();
       queueReturnCodeModal();
       return;
     }
     gained.forEach(function(g){ queueLevelModal(g.level,g.label); });
+    maybeQueueChatUnlock();
     maybeQueueOffer();
     queueReturnCodeModal();
     setTimeout(processQueue,650);
@@ -6120,13 +6510,13 @@ function propose(){
       toast("Rafa, seu sócio: ele recusou, mas não perdeu! 💬",
         chatUnlocked()
           ? c.name.split(" ")[0]+" foi pro Chat. Chama lá e fecha no Pix, cartão ou financiamento!"
-          : c.name.split(" ")[0]+" ficou guardado na fila do Chat. No nível 5 você recupera todo mundo (Essencial, Completo ou 10 moedas liberam na hora).",
+          : c.name.split(" ")[0]+" ficou guardado na fila do Chat, com o interesse congelado. No nível 4 ou com 25 vendas você recupera todo mundo (Essencial, Completo ou 10 moedas liberam na hora).",
         "gold","nav","chat");
       sfx("msg");
     }else{
       toast("Cliente recusou 😞",
         c.name+" achou "+money(d.price)+" caro demais."+(usedIpva?" O boost IPVA foi consumido.":"")
-        +(chatUnlocked()?" Mas foi pro Chat — recupera lá! 💬":" Ficou na fila do Chat (nível 5 libera)."),
+        +(chatUnlocked()?" Mas foi pro Chat — recupera lá! 💬":" Ficou na fila do Chat (nível 4/25 vendas libera, interesse congelado)."),
         "bad","nav","chat");
     }
     advanceClient();
@@ -6151,24 +6541,38 @@ function dismissClient(){
     render();
     return;
   }
+  var dismissedClient=state.client;
+  var wasSuspect=dismissedClient.type==="suspect";
   state.stats.dismissed++;
-  state.combo=0;
-  state.dismissChain=(state.dismissChain||0)+1;
+  if(!wasSuspect){
+    state.combo=0;
+    state.dismissChain=(state.dismissChain||0)+1;
+  }
   sfx("click");
-  addToChat(state.client,"dismissed");
-  toast("Cliente dispensado","Combo zerado. O dispensado ficou no Chat"+(chatUnlocked()?" pra você recuperar depois 💬":" (libera no nível 5).")+(state.dismissChain>=2?" Dispensar demais espanta cliente dourado ⭐":""),"","nav","chat");
+  addToChat(dismissedClient,"dismissed");
+  toast(wasSuspect?"⚠️ Suspeito dispensado — combo preservado!":"Cliente dispensado",
+    (wasSuspect
+      ? "Jogar seguro não é punido: combo x"+state.combo+" continua vivo. Ele ficou no Chat"+(chatUnlocked()?" se mudar de ideia 💬":", com o interesse congelado até o chat liberar.")
+      : "Combo zerado. O dispensado ficou no Chat"+(chatUnlocked()?" pra você recuperar depois 💬":" (libera no nível 4/25 vendas, interesse congelado).")+(state.dismissChain>=2?" Dispensar demais espanta cliente dourado ⭐":"")),
+    wasSuspect?"gold":"","nav","chat");
   checkAchievements(false);
   advanceClient();
 }
 function advanceClient(){
+  rememberClient(state.client);
   state.clientsToday++;
   if(state.clientsToday>=10){
     state.clientsToday = 0;
     state.day++;
     state.swapsToday=0; state.swapsDay=state.day;
+    maybeAutoPayBill();
     if(state.bill.paid){
       state.bill = {amount:billAmount(),dueDay:state.day,paid:false};
-      toast("☀️ Dia "+state.day+" na loja!","Chegaram as contas do dia: "+money(state.bill.amount)+". Pague na aba Loja para não atrasar.","gold");
+      if(maybeAutoPayBill()){
+        toast("☀️ Dia "+state.day+" na loja!","Contas do dia já pagas automaticamente 🧾 Bora vender!","gold");
+      }else{
+        toast("☀️ Dia "+state.day+" na loja!","Chegaram as contas do dia: "+money(state.bill.amount)+". Pague na aba Loja para não atrasar — ou ligue o pagamento automático.","gold");
+      }
     }else{
       state.billsStreak=0;
       toast("☀️ Dia "+state.day+" na loja!","As contas de "+money(state.bill.amount)+" estão atrasadas: lucro das vendas pela metade até pagar.","bad");
@@ -6185,6 +6589,8 @@ function advanceClient(){
   return gained;
 }
 function afterChange(msg, sub, kind){
+  syncChatInterest();
+  maybeAutoPayBill();
   checkRanking({});
   checkAchievements(false);
   var gained = checkLevel();
@@ -6233,7 +6639,7 @@ function openWrapped(){
     ["Tempo de loja ⏱️",fmtPlaytime(state.playSeconds),clamp(state.playSeconds/36000*100,4,100)],
     ["Conquistas 🏅",Object.keys(state.achClaimed||{}).length+"/"+ACHIEVEMENTS.length,clamp(Object.keys(state.achClaimed||{}).length/ACHIEVEMENTS.length*100,4,100)],
     ["Amigos convidados 👥",num((state.invite&&state.invite.friends)||0),clamp(((state.invite&&state.invite.friends)||0)/10*100,4,100)],
-    ["Moedas Turbo 🪙",num(state.coins||0),clamp((state.coins||0)/60*100,4,100)],
+    ["Moedas Turbo 🪙",num(state.coins||0),clamp((state.coins||0)/80*100,4,100)],
     ["Baús abertos 🧰",num(state.stats.boxesOpened||0),clamp((state.stats.boxesOpened||0)/30*100,4,100)],
     ["Compartilhamentos 📲",num(state.stats.shares||0),clamp((state.stats.shares||0)/10*100,4,100)],
     ["Álbum de modelos 🖼️",Object.keys(state.ownedEver||{}).length+"/"+CARS.length,clamp(Object.keys(state.ownedEver||{}).length/CARS.length*100,4,100)]
@@ -6287,6 +6693,7 @@ function openSettings(){
   openSheet('<div class="sheet-head"><div><h2>⚙️ Configurações</h2><p>Do seu jeito, sem perder o ritmo</p></div>'
     + '<button class="sheet-close" data-action="close-sheet" aria-label="Fechar">✕</button></div>'
     + '<div class="toggles" style="grid-template-columns:1fr">'
+    +   '<button class="toggle'+(state.autoPayBills?" on":"")+'" data-action="toggle-autopay"><span class="sw"></span><span><b>🧾 Pagar contas automaticamente</b><small>Com caixa suficiente, as contas do dia se pagam sozinhas</small></span></button>'
     +   '<button class="toggle'+(!state.muted?" on":"")+'" data-action="toggle-sound"><span class="sw"></span><span><b>🔊 Efeitos sonoros</b><small>Moeda, venda fechada, baú da sorte e cliques</small></span></button>'
     +   '<button class="toggle'+(state.musicOn?" on":"")+'" data-action="toggle-music"><span class="sw"></span><span><b>🎵 Música da loja</b><small>Groove de showroom de fundo — pause aqui ou no botão 🎵 da barra de cima</small></span></button>'
     + '</div>'
@@ -6315,11 +6722,11 @@ var tutorial = {active:false, step:0};
 var GUIDE_STEPS = [
   {text:"E aí, sócio! Eu sou o <b>Rafa</b>. Olha seu caixa e patrimônio ali em cima — você já começa ganhando. Bora vender o primeiro carro?", btn:"Bora! 🚀"},
   {text:"Esse cliente é <b>generoso e garantido</b>. Arrasta o card pra direita (ou toca em <b>Aceitar e negociar</b>) pra começar.", btn:"Aceitar →"},
-  {text:"Agora a mágica: arrasta o <b>slider</b> pra pedir mais que a oferta. Vê o lucro subindo? Liguei o <b>Super Lucro</b> pra você. Toca em <b>Propor negócio</b>!", btn:"Propor negócio 🤝"},
+  {text:"Agora a mágica: arrasta o <b>slider</b> pra pedir mais que a oferta, de olho na <b>faixa do combo</b> 🔥. Liguei o <b>Super Lucro</b> pra você nessa primeira. Toca em <b>Propor negócio</b>!", btn:"Propor negócio 🤝"},
   {text:"<b>VENDA FECHADA! 🎉</b> Lucro no caixa, troféu no HUD e combo ativado. É assim que se prende um cliente. Agora vamos repor o estoque.", btn:"Repor estoque →"},
   {text:"No Mercado, esse carro está em <b>promoção relâmpago</b> ⚡. Compra ele antes que a cotação volte — comprar na baixa é metade do lucro.", btn:null},
   {text:"E tem presente: seu <b>primeiro baú da sorte</b> 🧰. Toca 3 vezes pra abrir e resgatar o prêmio.", btn:"Abrir baú 🧰"},
-  {text:"Olha você subindo no <b>ranking</b>! 🏆 Daqui pra frente: meta ativa, <b>patentes</b> pra subir, conquistas por tempo e feitos… e no <b>nível 5</b> libera o <b>Chat</b> pra recuperar quem recusar. <b>Venda só mais um carro</b>.", btn:"Jogar agora 🏁"}
+  {text:"Olha você subindo no <b>ranking</b>! 🏆 Daqui pra frente: meta ativa, <b>patentes</b> pra subir, conquistas por tempo e feitos… e no <b>nível 4 ou com 25 vendas</b> libera o <b>Chat</b> pra recuperar quem recusar. <b>Venda só mais um carro</b>.", btn:"Jogar agora 🏁"}
 ];
 function showSplash(){
   var splash = document.getElementById("splash");
@@ -6523,7 +6930,7 @@ document.addEventListener("click",function(e){
   else if(action==="queue-next"){ closeSheet(); setTimeout(processQueue,120); }
   else if(action==="pick-car"){ nego.selectedUid = Number(btn.getAttribute("data-uid")); sfx("click"); renderNego(); }
   else if(action==="toggle-ipva"){ nego.useIpva = !nego.useIpva; sfx("pop"); renderNego(); }
-  else if(action==="toggle-super"){ nego.useSuper = !nego.useSuper; sfx("pop"); renderNego(); }
+  else if(action==="toggle-super"){ nego.useSuper = !nego.useSuper; state.lastUseSuper = nego.useSuper; save(); sfx("pop"); renderNego(); }
   else if(action==="propose"){ propose(); }
   else if(action==="filter-body"){ marketFilter.body = btn.getAttribute("data-body"); sfx("click"); render(); }
   else if(action==="clear-filters"){ marketFilter = {q:"",body:"Todos",rarity:"todas",sort:"relevancia"}; render(); }
@@ -6548,12 +6955,13 @@ document.addEventListener("click",function(e){
       sfx("error"); return;
     }
     var wasFlash = flashActive() && state.flash.carId===car.id;
-    var useCoupon = !car.coinCost && state.coupon5;
-    if(useCoupon) price = round100(price*0.95);
+    var useCoupon = !car.coinCost && (state.couponPct||0)>0;
+    var couponPctUsed=useCoupon?state.couponPct:0;
+    if(useCoupon) price = round100(price*(1-couponPctUsed/100));
     var returnToClient = !!marketFocus && carFitsClient(car) && !tutorial.active;
     var waitingName = state.client.name;
     if(car.coinCost) state.coins -= car.coinCost; else state.cash -= price;
-    if(useCoupon) state.coupon5=false;
+    if(useCoupon){ state.couponPct=0; state.coupon5=false; }
     var newUid = uidSeq;
     state.inventory.push({uid:uidSeq++,carId:car.id,cost:price,collection:false});
     state.stats.bought++;
@@ -6577,7 +6985,7 @@ document.addEventListener("click",function(e){
       currentView = "vendas";
       var gainedLevels = checkLevel();
       save(); render(); animateHUD();
-      nego = {selectedUid:newUid, slider:12, useIpva:false, useSuper:state.superLucro>0};
+      nego = {selectedUid:newUid, slider:clamp(state.lastSlider==null?14:state.lastSlider,0,30), useIpva:false, useSuper:!!state.lastUseSuper && state.superLucro>0};
       renderNego();
       confetti(30);
       toast("🚗 Carro comprado! "+waitingName+" já está na mesa",
@@ -6683,30 +7091,33 @@ document.addEventListener("click",function(e){
   else if(action==="swap-client"){
     if(tutorial.active){ toast("Rafa, seu sócio:","Esse cliente é garantido — fecha com ele primeiro! 👉","gold"); return; }
     if(state.swapsDay!==state.day){ state.swapsDay=state.day; state.swapsToday=0; }
-    if((state.swapsToday||0)>=5){ toast("🔄 Trocas de hoje acabaram","Foram 5 trocas hoje. Dispensar é grátis, mas zera o combo.","bad"); sfx("error"); return; }
-    if(state.pistons<350){ toast("Pistões insuficientes","Trocar cliente custa 350 🔩 e você tem "+num(state.pistons)+".","bad","nav","premium"); sfx("error"); return; }
-    state.pistons-=350; state.swapsToday=(state.swapsToday||0)+1;
+    var costSwap=swapCost();
+    if(state.pistons<costSwap){ toast("Pistões insuficientes","Trocar cliente agora custa "+num(costSwap)+" 🔩 (dobra a cada troca no dia) e você tem "+num(state.pistons)+".","bad","nav","premium"); sfx("error"); return; }
+    state.pistons-=costSwap; state.swapsToday=(state.swapsToday||0)+1;
     sfx("pop"); confetti(18);
-    toast("🔄 Cliente trocado!","Combo preservado (x"+state.combo+"). Restam "+(5-state.swapsToday)+" troca(s) hoje.","gold");
+    toast("🔄 Cliente trocado! (−"+num(costSwap)+" 🔩)","Combo preservado (x"+state.combo+"). Próxima troca hoje: "+num(swapCost())+" 🔩.","gold");
     advanceClient();
   }
   else if(action==="buy-coupon"){
-    if(state.coupon5){ toast("🏷️ Cupom já ativo","Usa ele numa compra no Mercado antes de pegar outro.","gold"); return; }
-    if(state.pistons<600){ toast("Pistões insuficientes","O cupom custa 600 🔩 e você tem "+num(state.pistons)+".","bad"); sfx("error"); return; }
-    state.pistons-=600; state.coupon5=true;
+    var nxCoupon=couponNext();
+    if(!nxCoupon){ toast("🏷️ Cupom máximo","Você já tem o cupom de −15% ativo. Usa ele no Mercado!","gold","nav","mercado"); return; }
+    if(state.pistons<nxCoupon.cost){ toast("Pistões insuficientes","O cupom de −"+nxCoupon.pct+"% custa "+num(nxCoupon.cost)+" 🔩 e você tem "+num(state.pistons)+".","bad"); sfx("error"); return; }
+    state.pistons-=nxCoupon.cost; state.couponPct=nxCoupon.pct; state.coupon5=true;
     save(); render(); animateHUD(); sfx("coin"); confetti(30);
-    toast("🏷️ Cupom de −5% ativo!","Vale na próxima compra de carro com caixa no Mercado.","gold","nav","mercado");
+    toast("🏷️ Cupom de −"+nxCoupon.pct+"% ativo!","Vale na próxima compra de carro com caixa no Mercado.","gold","nav","mercado");
   }
   else if(action==="emp-boost"){
     if(benefits().employees<=0){ toast("👥 Sem funcionários ainda","Completo tem 2, Magnata tem 4 — ou contrate 1 extra com Moedas Turbo.","gold","nav","premium"); return; }
-    if(state.empBoostDate===todayStr()){ toast("⏩ Turno extra já usado hoje","A equipe merece descansar. Amanhã tem mais.","gold"); return; }
-    if(state.pistons<800){ toast("Pistões insuficientes","O turno extra custa 800 🔩 e você tem "+num(state.pistons)+".","bad"); sfx("error"); return; }
-    state.pistons-=800; state.empBoostDate=todayStr();
+    if(state.empBoostDate!==todayStr()){ state.empBoostDate=todayStr(); state.empBoostCount=0; }
+    var costEmp=empBoostCost();
+    if(state.pistons<costEmp){ toast("Pistões insuficientes","O turno extra agora custa "+num(costEmp)+" 🔩 (dobra a cada turno no dia) e você tem "+num(state.pistons)+".","bad"); sfx("error"); return; }
+    state.pistons-=costEmp; state.empBoostCount=(state.empBoostCount||0)+1;
     var empEarned=round100(employeesRate()*2);
     state.cash+=empEarned;
+    maybeAutoPayBill();
     save(); render(); animateHUD(); sfx("coin"); confetti(44);
     floatMoney("+"+money(empEarned),window.innerWidth/2,window.innerHeight*0.4,36,false);
-    toast("⏩ Turno extra da equipe!","+"+money(empEarned)+" de vendas da equipe (2h aceleradas).","gold");
+    toast("⏩ Turno extra da equipe! (−"+num(costEmp)+" 🔩)","+"+money(empEarned)+" de vendas da equipe (2h aceleradas). Próximo turno hoje: "+num(empBoostCost())+" 🔩.","gold");
   }
   else if(action==="buy-chest-pistons"){
     var chestTier=btn.getAttribute("data-tier");
@@ -6721,15 +7132,16 @@ document.addEventListener("click",function(e){
   else if(action==="chat-boost-interest"){
     var convB=convById(openChatId);
     if(!convB) return;
-    if(convB.boostedAt && Date.now()-convB.boostedAt<30*60000){
-      toast("🔥 Interesse já reacendido","Espera um pouco pra reacender de novo nessa conversa.","gold"); return;
+    if(convB.boostedAt && Date.now()-convB.boostedAt<10*60000){
+      toast("🔥 Interesse já reacendido","Espera uns minutinhos pra reacender de novo nessa conversa.","gold"); return;
     }
-    if(state.pistons<300){ toast("Pistões insuficientes","Reacender interesse custa 300 🔩 e você tem "+num(state.pistons)+".","bad","nav","premium"); sfx("error"); return; }
-    state.pistons-=300; convB.boostedAt=Date.now();
-    convB.interestBase=clamp(convInterest(convB)+25,0,100); convB.interestAt=Date.now();
+    var costBoost=chatBoostCost(convB);
+    if(state.pistons<costBoost){ toast("Pistões insuficientes","Reacender interesse agora custa "+num(costBoost)+" 🔩 (dobra a cada vez na conversa) e você tem "+num(state.pistons)+".","bad","nav","premium"); sfx("error"); return; }
+    state.pistons-=costBoost; convB.boostedAt=Date.now(); convB.boostCount=(convB.boostCount||0)+1;
+    convB.interestBase=clamp(convInterest(convB)+25,0,100); convB.interestAt=Date.now(); convB.interestFrozen=false;
     chatMsg(convB,"me","Separei uma condição especial pra você fechar hoje 🔥 Olha a proposta:");
     save(); render(); animateHUD(); sfx("coin"); confetti(24);
-    toast("🔥 Interesse reacendido!","Agora está em "+convInterest(convB)+"%. Aproveita e manda a proposta!","gold");
+    toast("🔥 Interesse reacendido! (−"+num(costBoost)+" 🔩)","Agora está em "+convInterest(convB)+"%. Aproveita e manda a proposta!","gold");
   }
   else if(action==="nav-consorcio"){
     chatTab="consorcio"; go("chat");
@@ -6895,12 +7307,12 @@ document.addEventListener("click",function(e){
   else if(action==="offer-accept"){ acceptOffer(Number(btn.getAttribute("data-id"))); }
   else if(action==="offer-refuse"){ refuseOffer(Number(btn.getAttribute("data-id"))); }
   else if(action==="offer-negotiate"){
-    offerNego={offerId:Number(btn.getAttribute("data-id")),slider:8,useIpva:false,useSuper:state.superLucro>0,method:"vista"};
+    offerNego={offerId:Number(btn.getAttribute("data-id")),slider:clamp(state.lastOfferSlider==null?5:state.lastOfferSlider,-20,10),useIpva:false,useSuper:!!state.lastUseSuper && state.superLucro>0,method:"vista"};
     sfx("click"); renderOfferNego();
   }
   else if(action==="offer-method"){ offerNego.method=btn.getAttribute("data-method"); sfx("click"); renderOfferNego(); }
   else if(action==="offer-toggle-ipva"){ offerNego.useIpva=!offerNego.useIpva; sfx("click"); renderOfferNego(); }
-  else if(action==="offer-toggle-super"){ offerNego.useSuper=!offerNego.useSuper; sfx("click"); renderOfferNego(); }
+  else if(action==="offer-toggle-super"){ offerNego.useSuper=!offerNego.useSuper; state.lastUseSuper=offerNego.useSuper; save(); sfx("click"); renderOfferNego(); }
   else if(action==="offer-propose"){ proposeOffer(); }
   else if(action==="nav-tab"){ achTab=btn.getAttribute("data-tab"); closeSheet(); go("conquistas"); }
   else if(action==="claim-ach"){
@@ -6938,11 +7350,23 @@ document.addEventListener("click",function(e){
     sfx("pop");
   }
   else if(action==="chat-pick-car"){
-    if(chatProposal) chatProposal.uid=Number(btn.getAttribute("data-uid"));
+    if(chatProposal){
+      chatProposal.uid=Number(btn.getAttribute("data-uid"));
+      var convPick=convById(openChatId);
+      var itemPick=state.inventory.filter(function(i){return i.uid===chatProposal.uid;})[0];
+      if(convPick && itemPick && chatProposal.method!=="consorcio")
+        chatProposal.slider=clamp(Math.max(chatProposal.slider,chatNoLossSlider(convPick,itemPick,chatProposal.method)),-20,10);
+    }
     sfx("click"); render();
   }
   else if(action==="chat-method"){
-    if(chatProposal) chatProposal.method=btn.getAttribute("data-method");
+    if(chatProposal){
+      chatProposal.method=btn.getAttribute("data-method");
+      var convMeth=convById(openChatId);
+      var itemMeth=state.inventory.filter(function(i){return i.uid===chatProposal.uid;})[0];
+      if(convMeth && itemMeth && chatProposal.method!=="consorcio")
+        chatProposal.slider=clamp(Math.max(chatProposal.slider,chatNoLossSlider(convMeth,itemMeth,chatProposal.method)),-20,10);
+    }
     sfx("pop"); render();
   }
   else if(action==="chat-goto-market"){
@@ -7008,7 +7432,7 @@ document.addEventListener("click",function(e){
       return;
     }
     var itemP=state.inventory.filter(function(i){return i.uid===chatProposal.uid;})[0];
-    if(!itemP){ toast("Escolha um carro","Você precisa de um carro compatível no estoque pra propor.","bad"); return; }
+    if(!itemP){ toast("👆 Falta selecionar o carro","Toca num carro compatível em \"Carro da proposta\" — sem carro selecionado não tem proposta pra enviar.","bad"); sfx("error"); return; }
     var calcP=chatCalc(convP,itemP,chatProposal.slider,chatProposal.method);
     var methodLabel={pix:"no Pix ⚡",cartao:"em 12x no cartão 💳",fin:"financiado (30% de entrada) 🏦",vista:"à vista 💵"}[chatProposal.method];
     chatMsg(convP,"me","Proposta: "+calcP.car.name+" por "+money(calcP.price)+" "+methodLabel+". Fecha comigo? 🤝");
@@ -7050,7 +7474,7 @@ document.addEventListener("click",function(e){
     setTimeout(function(){
       var success=Math.random()*100 < 45+rec.reliability/2.5;
       if(success){
-        rec.late=false; rec.paidCount++; rec.nextAt=Date.now()+3600000;
+        rec.late=false; rec.paidCount++; rec.nextAt=Date.now()+PARCEL_INTERVAL_MS; rec.fastSchedule=true;
         state.cash+=rec.installment;
         state.stats.cobrancas=(state.stats.cobrancas||0)+1;
         state.stats.parcelasRecebidas=(state.stats.parcelasRecebidas||0)+1;
@@ -7075,12 +7499,12 @@ document.addEventListener("click",function(e){
     var recA=state.receivables.filter(function(r){return r.id===Number(btn.getAttribute("data-id"));})[0];
     if(!recA) return;
     var remainingA=recA.installment*(recA.count-recA.paidCount);
-    var receivedA=round100(remainingA*0.85);
+    var receivedA=round100(remainingA*0.90);
     state.cash+=receivedA;
     state.receivables=state.receivables.filter(function(r){return r.id!==recA.id;});
     sfx("coin"); confetti(26);
     floatMoney("+"+money(receivedA),window.innerWidth/2,window.innerHeight*0.4,32,false);
-    toast("💰 Parcelas antecipadas!","Você recebeu "+money(receivedA)+" agora (−15% de antecipação) em vez de esperar.","gold");
+    toast("💰 Parcelas antecipadas!","Você recebeu "+money(receivedA)+" agora (−10% de antecipação) em vez de esperar as parcelas de 5 em 5 min.","gold");
     save(); render(); animateHUD();
   }
   else if(action==="lance"){
@@ -7149,6 +7573,20 @@ document.addEventListener("click",function(e){
     if(inviteNext==="tutorial") startTutorial();
     else if(inviteNext==="skip") endTutorial(true);
     else setTimeout(processQueue,150);
+  }
+  else if(action==="claim-all"){ claimAllRewards(); }
+  else if(action==="claim-all-ach"){ claimAllAchievements(); }
+  else if(action==="desire-snooze"){
+    state.desireSnoozePat=patrimony()+1000000; save(); render(); sfx("pop");
+    toast("🏁 Beleza, segue no grátis!","O card volta quando seu patrimônio crescer mais R$ 1 milhão — ou passa na Loja Turbo quando quiser.","gold");
+  }
+  else if(action==="toggle-autopay"){
+    state.autoPayBills=!state.autoPayBills;
+    if(state.autoPayBills) maybeAutoPayBill();
+    save(); render(); animateHUD(); sfx("pop");
+    toast(state.autoPayBills?"🧾 Pagamento automático ligado":"🧾 Pagamento automático desligado",
+      state.autoPayBills?"Com caixa suficiente, as contas do dia se pagam sozinhas.":"Você volta a pagar as contas manualmente na aba Loja.","gold");
+    if(document.getElementById("overlay").classList.contains("open")) openSettings();
   }
   else if(action==="ask-reset"){
     openSheet('<div class="sheet-head"><div><h2>Reiniciar o jogo?</h2>'
@@ -7291,7 +7729,7 @@ if(!state.tutorialDone){
           + '<div class="reward-num" id="awayNum">R$ 0</div>'
           + '<p>Caixa reforçado sem você levantar um dedo. É a sua equipe trabalhando.</p>'
           + '<button class="btn btn-gold" style="padding:15px 32px;font-size:16.5px" data-action="queue-next">Coletar e vender →</button></div>',
-          function(){ sfx("coin"); confetti(60); animateNum(document.getElementById("awayNum"),0,earned,money,1100); });
+          function(){ sfx("coin"); confetti(60); animateNum(document.getElementById("awayNum"),0,earned,money,1100); },"celebrate");
       }
     }
     if(state.retroPending){
