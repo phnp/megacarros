@@ -989,6 +989,573 @@ body.theme-magnata .pass-btn{background:linear-gradient(90deg,#581c87,#b45309);c
   .combo-band span{font-size:11px}
   .client-actions .btn{padding:15px 8px;font-size:15.5px}
 }
+
+/* ============ MOBILE COMPACTO (celular: negociar sem rolar) ============ */
+@media(max-width:760px){
+  :root{--radius:16px}
+  body{font-size:14px}
+  button{min-height:40px}
+  input,select{font-size:16px}
+
+  /* ---- topo fixo enxuto: 1 linha fina + HUD + patente fina ---- */
+  .topbar{padding:5px 10px 6px;gap:5px 7px}
+  .search-wrap{order:1;flex:0 0 38px;min-width:0;transition:flex-basis .25s ease}
+  .search-wrap:focus-within{flex:1 1 140px}
+  .search-box{padding:0 4px 0 11px;border-radius:999px}
+  .search-box svg{width:17px;height:17px}
+  .search-box input{min-height:36px;font-size:16px}
+  .search-box .kbd{display:none}
+  .search-results button{padding:6px;gap:9px;font-size:13.5px}
+  .search-results img{width:52px;height:30px}
+  .pass-btn{order:2;margin-left:auto;padding:0 13px;min-height:38px;height:38px;font-size:13px;white-space:nowrap}
+  .icon-btn{order:3;width:38px;height:38px;min-height:38px;font-size:16px}
+  .music-btn{order:3;width:38px;height:38px;padding:0}
+  .music-btn .eq{display:none}
+  #soundBtn{order:4}
+  .hud{order:5;width:100%;margin:0;padding:3px 2px;border-radius:13px}
+  .hud .stat{flex:1;padding:1px 3px;text-align:center}
+  .hud .stat:nth-child(2){flex:1.3}
+  .hud .stat:last-child{flex:1.45}
+  .hud small{justify-content:center;font-size:8px;letter-spacing:.02em;line-height:1.15}
+  .hud b{font-size:12.5px;line-height:1.2}
+  #hudRank{font-size:11.5px;letter-spacing:-.02em}
+  .rank-strip{order:6;flex-basis:100%;padding:4px 10px 7px 7px;gap:8px;border-radius:13px;min-height:0;position:relative}
+  .rank-strip .rs-ins svg{width:25px;height:25px}
+  .rank-strip .rs-top{gap:6px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+  .rank-strip .rs-name{font-size:13.5px}
+  .rank-strip .rs-next{font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+  .rank-strip .progress{position:absolute;left:0;right:0;bottom:0;height:4px;margin:0;border-radius:0 0 13px 13px}
+  .rank-strip .rs-xp b{font-size:14px}
+  .rank-strip .rs-xp small{font-size:8px}
+  .rank-strip .rs-flame{font-size:12px}
+  .test-chip{font-size:10.5px;padding:3px 8px}
+
+  /* ---- barra inferior fina ---- */
+  .bottom-nav{padding:4px 2px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav button{min-height:46px;font-size:8.5px;gap:2px;padding:5px 0 3px;border-radius:10px}
+  .bottom-nav button svg{width:19px;height:19px}
+  .bottom-nav .dot{top:3px;right:calc(50% - 14px);width:8px;height:8px}
+  .toasts{bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(430px,calc(100vw - 20px));gap:7px}
+  .toast{padding:9px 12px;font-size:13px;border-radius:13px;border-left-width:5px}
+  .toast small{font-size:11.5px}
+
+  /* ---- estrutura / textos ---- */
+  .view{padding:9px 10px calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .view-head{margin-bottom:9px}
+  .view-head h1{font-size:21px}
+  .view-head p{font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .section-title{font-size:18px;margin-bottom:2px}
+  .section-sub{font-size:12.5px;margin-bottom:10px;line-height:1.45}
+  .mini-card{padding:13px}
+  .mini-card h3{font-size:16px;margin-bottom:8px}
+  .grid-2{gap:10px}
+  .btn{padding:10px 14px;font-size:14px;border-radius:12px}
+  .chip{font-size:10.5px;padding:3px 8px}
+  .kv{padding:4px 0;font-size:13px}
+  .progress{height:9px}
+  .empty{padding:26px 16px}
+  .empty .big{font-size:34px;margin-bottom:6px}
+  .empty h3{font-size:18px}
+  .empty p{font-size:13px;margin-bottom:12px}
+  .alert{gap:8px;padding:8px 11px;border-radius:13px;margin-bottom:8px;font-size:12.5px;line-height:1.4}
+  .alert .btn{padding:7px 12px;min-height:36px;font-size:12.5px}
+  .focus-banner{gap:10px;padding:10px 12px;border-radius:15px;margin-bottom:9px}
+  .focus-banner img{width:40px;height:40px;border-radius:12px}
+  .focus-banner .fb-text{min-width:0}
+  .focus-banner .fb-text>b{font-size:14px}
+  .focus-banner .fb-text span{font-size:12px;line-height:1.4}
+  .fb-actions .btn{padding:8px 12px;min-height:38px;font-size:13px}
+
+  /* ---- faixas finas: desafio / meta / sorte ---- */
+  .challenge-bar{padding:7px 12px 9px;border-radius:14px;margin-bottom:8px}
+  .challenge-bar .cb-head{margin-bottom:0}
+  .challenge-bar b{font-size:13px}
+  .challenge-bar .cb-count{font-size:13px}
+  .challenge-bar .progress{position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:0}
+  .challenge-bar .cb-sub{display:none}
+  .goal-pill{gap:8px;padding:7px 11px;border-radius:13px;margin-bottom:8px;font-size:12.5px;line-height:1.35;flex-wrap:nowrap}
+  .goal-pill .g-ico{font-size:16px;flex:none}
+  .goal-pill>span:nth-child(2){flex:1 1 auto;min-width:0}
+  .goal-pill .progress{flex:0 0 64px;min-width:0;height:8px}
+  .goal-pill .g-reward{font-size:11.5px}
+
+  /* ---- VENDAS: cliente + negociar sem rolar ---- */
+  .sales-grid{gap:10px}
+  .side-stack{gap:10px}
+  .client-card{padding:12px;border-radius:20px;border-width:2px}
+  .client-head{gap:10px;margin-bottom:10px}
+  .avatar{width:50px;height:50px;border-radius:15px;border-width:2px}
+  .client-head .c-label{display:none}
+  .client-head h2{font-size:21px}
+  .client-head p{font-size:11.5px;margin-top:2px;line-height:1.35}
+  .client-head p[style]{margin-top:5px!important}
+  .back-btn{width:42px;height:42px;min-height:42px;font-size:9px}
+  .back-btn span{font-size:16px}
+  .req-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+  .req-panel{padding:10px;border-radius:14px}
+  .req-panel h4,.bonus-panel h4{font-size:9.5px;letter-spacing:.1em;margin-bottom:6px}
+  .req-item{gap:7px;padding:5px 0;font-size:12.5px;line-height:1.3}
+  .req-item .r-ico{width:24px;height:24px;border-radius:8px;font-size:13px}
+  button.bonus-panel{padding:10px;border-radius:14px;min-height:0}
+  .bonus-panel{min-height:0}
+  .bonus-panel .pct{font-size:12px;padding:3px 9px;margin-bottom:5px}
+  .bonus-panel .want-name{font-size:15px;max-width:56%}
+  .bonus-panel .want-sub{font-size:11px;max-width:56%;margin-top:3px;line-height:1.35}
+  .bonus-panel img{width:46%;height:66%;right:-8px;bottom:-4px}
+  .bonus-cta{position:static;display:inline-block;margin-top:7px;font-size:11px;padding:5px 9px}
+  .client-card .alert{font-size:11.5px;padding:7px 10px;margin-bottom:8px!important}
+  .client-chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:9px}
+  .info-chip{padding:8px 9px;border-radius:12px}
+  .info-chip b{font-size:12px;line-height:1.25;gap:4px}
+  .info-chip span{font-size:10.5px;margin-top:2px;line-height:1.3}
+  .client-actions{grid-template-columns:1fr 1fr 1.45fr;gap:8px}
+  .client-actions .accept-main{grid-column:auto}
+  .client-actions .btn{padding:10px 5px;font-size:13px;border-radius:13px;min-height:50px;line-height:1.2}
+  .swipe-hint{display:none}
+  .stamp{top:56px;font-size:22px}
+  .boost-row{gap:9px;padding:7px 0}
+  .boost-ico{width:36px;height:36px;border-radius:11px;font-size:17px}
+  .boost-row .count{font-size:19px}
+  .boost-row small{font-size:11.5px}
+  .streak-dots{gap:5px;margin:7px 0}
+  .streak-dots i{height:27px;font-size:13px;border-radius:8px}
+  .desire-card .d-body{padding:13px}
+  .desire-card h3{font-size:18px}
+  .desire-card p{font-size:13px;margin-bottom:9px}
+  .desire-card img{aspect-ratio:16/6.5}
+  .desire-card .d-nums{grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+  .desire-card .d-num{padding:9px}
+  .desire-card .d-num b{font-size:17px}
+
+  /* ---- sheets / negociação sem rolar ---- */
+  .sheet{padding:14px 13px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-radius:22px 22px 0 0;max-height:96dvh}
+  .sheet-head{gap:10px;margin-bottom:10px}
+  .sheet-head h2{font-size:19px;line-height:1.15}
+  .sheet-head p{font-size:12px;margin-top:2px;line-height:1.35}
+  .sheet-head .avatar{width:44px!important;height:44px!important;border-radius:13px!important}
+  .sheet-close{width:38px;height:38px;min-height:38px}
+  .sheet>p{font-size:13.5px!important}
+  .pick-list{gap:7px;margin-bottom:10px;max-height:138px;overflow-y:auto}
+  .pick{grid-template-columns:68px minmax(0,1fr) auto;gap:9px;padding:7px;border-radius:14px;border-width:2px;min-height:0}
+  .pick .car-visual{aspect-ratio:16/10.5;border-radius:10px}
+  .pick b{font-size:14px;line-height:1.2}
+  .pick small{font-size:11px;margin-top:1px;line-height:1.35}
+  .pick .nums{grid-column:auto;text-align:right;font-size:11px;line-height:1.4;display:block}
+  .pick .nums span{display:block}
+  .pick .nums b{display:inline;font-size:11.5px}
+  .slider-box{padding:11px 12px;border-radius:14px;margin-bottom:9px}
+  .slider-box label{font-size:13.5px;margin-bottom:5px}
+  .slider-box output{font-size:21px}
+  input[type=range]{height:13px}
+  input[type=range]::-webkit-slider-thumb{width:30px;height:30px;border-width:3.5px}
+  .combo-band{height:24px;margin-top:5px}
+  .combo-band span{top:12px;font-size:10.5px}
+  .slider-scale{font-size:10.5px;margin-top:5px}
+  .slider-advice{display:none}
+  .toggles{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+  .toggle{gap:8px;padding:9px 10px;border-radius:13px;border-width:2px;min-height:0}
+  .toggle .sw{width:42px;height:24px}
+  .toggle .sw::after{width:18px;height:18px}
+  .toggle.on .sw::after{left:21px}
+  .toggle b{font-size:12.5px;line-height:1.25}
+  .toggle small{font-size:10.5px;line-height:1.3}
+  .deal-summary{padding:11px 13px;border-radius:14px;margin-bottom:10px}
+  .chance-row{gap:11px;margin-bottom:7px}
+  .chance-num{font-size:31px;min-width:82px}
+  .chance-bar small{font-size:11.5px;margin-bottom:5px}
+  .deal-summary .kv,.math-box .kv{padding:2.5px 0;font-size:12.5px}
+  .deal-actions{gap:9px;position:sticky;bottom:0;padding:6px 0 2px;background:linear-gradient(180deg,rgba(244,248,239,0),#f4f8ef 32%)}
+  .deal-actions .btn{padding:12px 8px;font-size:15px;border-radius:13px;min-height:50px}
+  .detail-photo{border-radius:14px;margin-bottom:11px}
+  .detail-photo img{aspect-ratio:16/9}
+  .math-box{padding:13px;border-radius:14px;margin-bottom:11px}
+  .math-box .profit-big{font-size:24px}
+  .req-check{gap:6px;margin-bottom:10px}
+  .req-check div{font-size:13px;padding:8px 11px;border-radius:11px}
+  .celebrate{padding:2px}
+  .celebrate .big-ico{font-size:52px}
+  .celebrate h2{font-size:24px;margin:8px 0 4px}
+  .celebrate p{font-size:13.5px;margin-bottom:12px;line-height:1.45}
+  .celebrate .reward-num{font-size:34px;margin:5px 0 11px}
+  .gift-box{font-size:84px}
+  .bundle-item{padding:12px;margin:9px 0;border-radius:15px}
+  .bundle-item .big-ico{font-size:40px}
+  .bundle-item h2{font-size:20px}
+  .bundle-head h2{font-size:23px}
+
+  /* ---- mercado / estoque: 2 carros por linha ---- */
+  .toolbar{gap:8px;margin-bottom:11px}
+  .toolbar .row1{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .toolbar .search{grid-column:1/-1;min-width:0;padding:9px 13px;border-radius:12px;min-height:42px}
+  .select{padding:8px 10px;border-radius:12px;min-height:42px;width:100%}
+  .filter-chips{gap:6px}
+  .filter-chips button{padding:7px 12px;font-size:12.5px;min-height:36px}
+  .toolbar p{font-size:12px!important;line-height:1.45}
+  .tabs{gap:6px;margin-bottom:11px}
+  .tabs button{padding:8px 13px;font-size:13px;min-height:40px}
+  .car-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .car-card{padding:8px;gap:6px;border-radius:15px}
+  .car-card:hover{transform:none}
+  .car-visual{border-radius:11px;aspect-ratio:16/10}
+  .rarity{top:6px;left:6px;font-size:8.5px;padding:2px 7px}
+  .heart{top:5px;right:5px;width:30px;height:30px;min-height:30px;border-radius:9px;font-size:15px}
+  .lock-veil .lock{font-size:10.5px;padding:6px 10px;text-align:center;max-width:92%}
+  .flash-tag{bottom:6px;left:6px;font-size:10px;padding:3px 8px}
+  .waiting-tag{top:-10px;left:8px;font-size:10px;padding:3px 9px}
+  .car-card h3{font-size:14.5px;margin:0;line-height:1.15}
+  .car-specs{font-size:11px;line-height:1.35}
+  .compat-tag{font-size:9.5px;padding:1px 7px;margin-left:3px}
+  .price-row{gap:6px}
+  .price{font-size:16.5px}
+  .coin-price{font-size:15px}
+  .price-old{font-size:12px}
+  .change{font-size:11px}
+  .car-card .kv{padding:2px 0;font-size:11.5px;gap:6px}
+  .car-card .kv span{line-height:1.25}
+  .car-card .actions{gap:6px}
+  .car-card .actions.two{grid-template-columns:1fr 1fr}
+  .car-card .btn{padding:8px 4px;font-size:12px;border-radius:10px;min-height:42px;line-height:1.2}
+  .car-card>p{display:none}
+  .owned-tag{font-size:11px}
+  .offer-grid{gap:10px;margin-bottom:14px}
+  .offer-card{border-radius:16px}
+  .offer-card .o-photo img{aspect-ratio:16/6.5}
+  .offer-card .o-timer{top:7px;right:7px;font-size:11px;padding:4px 9px}
+  .offer-card .o-body{padding:11px 13px}
+  .offer-card .o-buyer{gap:9px;margin-bottom:7px}
+  .offer-card .o-buyer img{width:38px;height:38px;border-radius:11px}
+  .offer-card .o-buyer b{font-size:14px}
+  .offer-card .o-buyer small{font-size:11.5px}
+  .offer-card .o-value{font-size:22px}
+  .offer-card .o-actions{gap:7px;margin-top:10px}
+  .offer-card .o-actions .btn{min-height:44px;padding:9px 6px;font-size:13px}
+  .method-pills{gap:6px;margin:9px 0}
+  .method-pills button{padding:8px 12px;font-size:12.5px;min-height:40px}
+  .album-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .album-item{border-radius:12px}
+  .album-item .a-name{padding:6px 8px;font-size:11px}
+  .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 16px}
+  .collection-card{padding:12px}
+  .collection-card h3{font-size:14px}
+  .collection-card p{font-size:11.5px;margin-bottom:8px;line-height:1.4}
+  .collection-card .btn{margin-top:8px;padding:8px 4px;font-size:12px;min-height:42px}
+
+  /* ---- minha loja ---- */
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stat-tile{padding:11px 12px}
+  .stat-tile small{font-size:9.5px;margin-bottom:3px}
+  .stat-tile b{font-size:17px}
+  .level-badge{gap:12px;margin-bottom:11px}
+  .level-num{width:56px;height:56px;border-radius:16px;font-size:10.5px}
+  .level-num b{font-size:24px}
+  .goal{margin-bottom:9px}
+  .goal .g-head{font-size:12px;margin-bottom:4px}
+  .bill-amount{font-size:24px}
+  .hero-rank{padding:14px;gap:11px;margin-bottom:11px;border-radius:17px}
+  .hero-rank .hr-main{min-width:0}
+  .hero-rank h2{font-size:22px}
+  .hero-rank p{font-size:12.5px;line-height:1.45}
+  .hero-rank .progress{height:10px;margin-top:9px}
+  .hero-rank .hr-stats{gap:7px;margin-top:10px}
+  .hero-rank .hr-stat{min-width:82px;padding:7px 10px;border-radius:11px}
+  .hero-rank .hr-stat b{font-size:16px}
+  .fin-grid{gap:10px}
+  .fin-card{padding:13px}
+  .fin-card h3{font-size:16px}
+  .fin-row{gap:9px;padding:8px 0}
+  .fin-row img{width:36px;height:36px;border-radius:10px}
+  .fin-row b{font-size:13px}
+  .fin-row small{font-size:11.5px}
+  .fin-row .f-val b{font-size:15px}
+  .fin-row .btn{padding:8px 11px;min-height:40px;font-size:12.5px}
+  .draw-count{font-size:26px}
+
+  /* ---- loja turbo ---- */
+  .premium-hero{border-radius:18px;margin-bottom:12px}
+  .premium-hero .ph-in{padding:17px}
+  .premium-hero h2{font-size:25px}
+  .premium-hero p{font-size:13px;line-height:1.45}
+  .shop-shortcuts{gap:6px;margin-top:10px}
+  .shop-shortcuts button{padding:7px 12px;font-size:12.5px;min-height:38px}
+  .plan-grid{gap:10px;margin-bottom:14px}
+  .plan-card{padding:16px 15px}
+  .plan-card .p-ico{font-size:30px}
+  .plan-card h3{font-size:19px;margin:4px 0 2px}
+  .plan-card .p-tag{font-size:12.5px;margin-bottom:9px}
+  .plan-card ul{font-size:12.8px;line-height:1.55;margin-bottom:11px}
+  .plan-card .p-price{font-size:27px}
+  .plan-card .btn{padding:12px;font-size:14.5px;min-height:48px}
+  .premium-card{padding:15px}
+  .premium-card h3{font-size:18px}
+  .premium-card p,.premium-card ul{font-size:13px;line-height:1.5}
+  .pack-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .pack{padding:13px 10px}
+  .pack .pistons{font-size:27px}
+  .pack b{font-size:16px;margin:4px 0 1px}
+  .pack span{font-size:12px;margin-bottom:9px}
+  .pack .btn{width:100%;padding:9px 4px;font-size:12.5px;min-height:42px}
+  .chest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}
+  .chest-card{padding:14px 11px}
+  .chest-card .chest-ico{font-size:44px}
+  .chest-card h3{font-size:16px;margin:4px 0 3px}
+  .chest-card p{font-size:12px;line-height:1.45;margin-bottom:9px}
+  .chest-card .btn{padding:9px 4px;font-size:12.5px;min-height:42px}
+  .spend-grid{gap:9px;margin-bottom:14px}
+  .spend-card{padding:13px;gap:5px}
+  .spend-card h3{font-size:15.5px}
+  .spend-card p{font-size:12.5px}
+  .boost-shop{gap:10px;margin-bottom:12px}
+  .matrix{padding:4px 13px 10px;margin-bottom:14px}
+  .matrix-row{padding:7px 0;font-size:12.5px}
+
+  /* ---- chat ---- */
+  .chat-layout{gap:10px}
+  .conv-list{gap:7px}
+  .conv-item{gap:10px;padding:9px 11px;border-radius:14px;min-height:0}
+  .conv-item img{width:42px;height:42px;border-radius:12px}
+  .conv-item b{font-size:14px}
+  .conv-item .c-last{font-size:11.5px}
+  .chat-head{gap:10px;padding:11px 13px}
+  .chat-head img{width:44px;height:44px;border-radius:13px}
+  .chat-head h3{font-size:16.5px}
+  .chat-head p{font-size:11.5px}
+  .chat-msgs{padding:12px;gap:8px;max-height:42dvh}
+  .msg .bubble{padding:8px 11px;font-size:13.5px}
+  .msg img{width:29px;height:29px;border-radius:9px}
+  .chat-tools{padding:11px 12px;gap:10px}
+  .pay-methods{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .pay-method{padding:8px 9px;border-radius:12px;min-height:0}
+  .pay-method b{font-size:12.5px}
+  .pay-method small{font-size:10.5px}
+  .car-pick{padding:5px 10px 5px 5px;font-size:12.5px;min-height:0}
+  .car-pick img{width:50px;height:29px}
+  .quick-replies{gap:6px}
+  .quick-replies button{padding:8px 12px;font-size:12.5px;min-height:40px}
+  .chat-list{gap:8px;max-height:40dvh}
+  .chat-msg .bubble{padding:8px 11px;font-size:13.5px}
+  .chat-locked-hero{padding:19px 15px}
+  .chat-queue-note{font-size:12.5px;padding:8px 11px}
+
+  /* ---- ranking / prêmios / conquistas / jornada ---- */
+  .league-hero{padding:15px;gap:13px;margin-bottom:11px;border-radius:17px}
+  .league-hero .shield{font-size:40px}
+  .league-hero h2{font-size:23px}
+  .league-hero p{font-size:12.5px}
+  .season-card{padding:13px 15px;margin-bottom:11px}
+  .season-card h3{font-size:17px}
+  .season-card p{font-size:12.5px;line-height:1.45}
+  .podium{gap:7px;margin-bottom:11px}
+  .podium-card{padding:11px 5px 9px;border-radius:15px}
+  .podium-card.p1{padding-top:16px;padding-bottom:14px}
+  .rank-row{gap:8px;padding:9px 9px}
+  .rank-pos{min-width:42px;font-size:15px}
+  .rank-name{font-size:13.5px}
+  .rank-name small{font-size:11px}
+  .rank-money{font-size:13px}
+  .my-pos-bar{bottom:calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:10px 13px;gap:10px;border-radius:15px;margin-top:10px}
+  .my-pos-bar .mp-pos{font-size:21px}
+  .my-pos-bar small{font-size:11px}
+  .ladder{gap:7px}
+  .ladder-row{gap:9px;padding:9px 12px;border-radius:13px;font-size:13px}
+  .feed-list{gap:7px}
+  .feed-item{padding:8px 11px;font-size:12.5px;border-radius:12px}
+  .locked-global{padding:18px 15px;margin-bottom:11px}
+  .locked-global h3{font-size:19px}
+  .locked-global p{font-size:13px;line-height:1.5}
+  .track{gap:9px}
+  .track-step{gap:11px;padding:11px 12px}
+  .track-step .medal{width:44px;height:44px;border-radius:13px;font-size:21px}
+  .track-step h3{font-size:15.5px}
+  .track-step p{font-size:12.5px}
+  .track-step .btn{margin-left:auto;padding:9px 13px;min-height:42px;font-size:13px}
+  .claim-all{padding:13px;margin-bottom:11px;gap:10px}
+  .claim-all h3{font-size:17px}
+  .claim-all p{font-size:12.5px}
+  .ach-grid{gap:9px;margin-bottom:16px}
+  .ach-card{padding:12px;gap:11px}
+  .ach-card .a-ico{width:44px;height:44px;border-radius:13px;font-size:21px}
+  .ach-card h3{font-size:15px}
+  .ach-card .a-desc{font-size:12px;margin:2px 0 7px;line-height:1.4}
+  .ach-card .a-reward{font-size:12px;margin-top:7px}
+  .ach-card .btn{margin-top:9px;padding:9px;min-height:42px}
+  .daily-cal{gap:4px;margin:10px 0}
+  .daily-day{padding:7px 1px 6px;border-radius:10px}
+  .daily-day .d-ico{font-size:18px;margin:3px 0 2px}
+  .daily-day b{font-size:10px}
+  .daily-day small{font-size:8.5px}
+  .journey{padding:4px 0 2px}
+  .j-node{grid-template-columns:56px minmax(0,1fr);margin-bottom:11px}
+  .journey::before,.journey::after{left:27px}
+  .j-node .j-dot{width:46px;height:46px;font-size:21px;border-width:3px}
+  .j-node.left .j-card,.j-node.right .j-card{margin-left:6px;padding:11px 13px}
+  .j-node h3{font-size:15.5px}
+  .j-node p{font-size:12px;line-height:1.4}
+  .j-node .j-reward{font-size:12px;margin-top:5px}
+  .rank-ladder{gap:9px}
+  .rank-row-card{gap:11px;padding:12px}
+  .rank-row-card h3{font-size:16.5px}
+  .rank-row-card p{font-size:12.5px;line-height:1.45}
+  .rank-row-card .r-xp{margin-left:auto;text-align:right}
+  .rank-row-card .r-xp b{font-size:16px}
+  .perk-list{gap:6px;margin-top:8px}
+  .compare-grid{gap:10px;margin-bottom:13px}
+  .compare-col{padding:14px}
+  .compare-col h3{font-size:16.5px;margin-bottom:8px}
+  .compare-col ul{font-size:12.8px;line-height:1.6}
+
+  /* ---- convite ---- */
+  .invite-hero{padding:16px;border-radius:18px;margin-bottom:11px}
+  .invite-hero h2{font-size:24px;margin:5px 0 4px}
+  .invite-hero p{font-size:13px;line-height:1.45}
+  .invite-bonus-row{gap:8px;margin:12px 0}
+  .invite-bonus{padding:11px 13px;border-radius:13px}
+  .invite-bonus b{font-size:14px}
+  .link-row{gap:8px}
+  .link-row input{min-height:46px;padding:10px 13px;font-size:16px}
+  .share-grid{gap:8px;margin-top:10px}
+  .share-grid .btn{padding:12px 7px;font-size:13.5px;min-height:46px}
+  .share-bonus{padding:10px 13px;margin-top:10px;font-size:13px;border-radius:13px}
+  .invite-steps{gap:9px;margin-bottom:11px}
+  .invite-step{padding:13px;gap:10px}
+  .invite-step .n{width:32px;height:32px;font-size:15px}
+  .invite-step b{font-size:14px}
+  .invite-step span{font-size:12.5px}
+  .mile-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .mile-card{padding:13px 10px}
+  .mile-card .m-ico{font-size:30px}
+  .mile-card h3{font-size:16px}
+  .mile-card p{font-size:12px;margin-bottom:9px}
+  .code-big{font-size:19px;padding:11px 9px;margin:9px 0}
+  .redeem-row input{min-height:48px;padding:10px 13px}
+  .redeem-row .btn{padding:11px 18px;font-size:14.5px}
+  .invite-card-hub .link-row input{min-height:44px}
+
+  /* ---- splash / guia / tutorial ---- */
+  .splash .s-in{padding:18px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .splash .brand-mark{width:46px;height:46px;border-radius:14px}
+  .splash .brand-mark svg{width:29px;height:29px}
+  .splash h1{font-size:40px}
+  .splash .tag{font-size:14.5px;margin:9px 0 14px}
+  .splash-nums{gap:8px;margin-bottom:16px;width:100%}
+  .splash-nums .sn{flex:1 1 42%;min-width:0;padding:8px 10px;border-radius:14px}
+  .splash-nums b{font-size:18px}
+  .splash .start-btn{padding:15px 34px;font-size:17px}
+  .splash .skip-btn{margin-top:10px;font-size:13.5px}
+  .guide{left:9px;right:9px;max-width:none;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:9px}
+  .guide img{width:46px;height:46px;border-radius:14px}
+  .guide .bubble{padding:10px 12px;border-radius:15px 15px 15px 5px}
+  .guide .bubble p{font-size:13.5px;margin:3px 0 8px;line-height:1.4}
+  body.tutorial .sheet{padding-bottom:calc(190px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.tutorial .view{padding-bottom:calc(240px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* telas baixas (iPhone com barra do Safari): negociar continua sem rolar */
+@media(max-width:760px) and (max-height:720px){
+  .challenge-bar{display:none}
+  .goal-pill{padding:5px 10px;font-size:11.5px;margin-bottom:7px}
+  .client-head{margin-bottom:8px}
+  .avatar{width:44px;height:44px}
+  .client-head h2{font-size:19px}
+  .req-item{padding:4px 0;font-size:12px}
+  .info-chip span{display:none}
+  .client-actions .btn{min-height:46px}
+  .sheet-head .avatar{width:38px!important;height:38px!important}
+  .pick-list{max-height:104px}
+  .toggles .toggle small{display:none}
+  .deal-summary .kv{padding:1.8px 0;font-size:12px}
+  .chance-num{font-size:27px;min-width:72px}
+}
+
+
+/* ============ MOBILE COMPACTO: ajustes medidos em 390px ============ */
+@media(max-width:760px){
+  .topbar{padding:4px 9px 5px;gap:4px 7px}
+  .search-wrap{flex-basis:36px}
+  .search-box input{min-height:34px}
+  .pass-btn{min-height:36px;height:36px}
+  .icon-btn,.music-btn{width:36px;height:36px;min-height:36px}
+  .hud{padding:2px}
+  .hud .stat{flex:1.12;padding:1px 2px;overflow:hidden}
+  .hud .stat:nth-child(2){flex:1.38}
+  .hud .stat:nth-child(3){flex:.82}
+  .hud .stat:nth-child(4){flex:.78}
+  .hud .stat:last-child{flex:1.3}
+  .hud small{font-size:7.5px;line-height:1.1}
+  .hud b{font-size:11.5px;line-height:1.15;letter-spacing:-.03em}
+  #hudRank{font-size:11px}
+  .rank-strip{padding:3px 10px 7px 7px;min-height:0}
+  .rank-strip .rs-ins svg{width:19px;height:19px}
+  .rank-strip .rs-main{position:static}
+  .rank-strip .rs-name{font-size:12.5px}
+  .rank-strip .rs-next{font-size:10px}
+  .rank-strip .rs-xp{display:flex;align-items:baseline;gap:4px}
+  .rank-strip .rs-xp b{font-size:13px}
+  .rank-strip .rs-xp small{font-size:7.5px}
+  .alert{flex-wrap:nowrap}
+  .alert>span{flex:1;min-width:0}
+  .alert .btn{flex:none}
+  .client-head{gap:9px;margin-bottom:9px}
+  .avatar{width:46px;height:46px}
+  .client-head>div{min-width:0;flex:1}
+  .client-head h2{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .client-head p{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .req-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .req-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;padding:9px 11px}
+  .req-panel h4{grid-column:1/-1;margin-bottom:2px}
+  .req-item{flex-direction:column;align-items:flex-start;gap:4px;padding:2px 0;border-bottom:none;font-size:11.5px;line-height:1.3}
+  .req-item .r-ico{width:22px;height:22px;font-size:12px;border-radius:7px}
+  button.bonus-panel{padding:9px 11px 36px;min-height:82px;text-align:left}
+  .bonus-panel h4{display:inline-block;margin:0 7px 0 0;vertical-align:middle}
+  .bonus-panel .pct{margin:0;vertical-align:middle}
+  .bonus-panel .want-name{font-size:16px;max-width:63%;margin-top:5px}
+  .bonus-panel .want-sub{font-size:11px;max-width:63%}
+  .bonus-panel img{width:37%;height:100%;top:0;right:0;bottom:0;border-radius:0}
+  .bonus-cta{position:absolute;left:11px;bottom:8px;margin:0}
+  .info-chip span{display:none}
+  .info-chip{padding:8px 9px;display:flex;align-items:center}
+  .client-actions .btn{min-height:48px}
+}
+@media(max-width:760px) and (max-height:720px){
+  .alert{padding:6px 10px;font-size:11.5px;margin-bottom:7px}
+  .alert .btn{min-height:34px;padding:6px 10px}
+  .client-card{padding:11px}
+  .avatar{width:42px;height:42px}
+  .client-head h2{font-size:18.5px}
+  .req-panel{padding:8px 10px}
+  button.bonus-panel{min-height:76px;padding-bottom:33px}
+  .client-chips{margin-bottom:8px}
+  .client-actions .btn{min-height:46px}
+}
+
+
+/* ============ MOBILE COMPACTO: margem real p/ negociar sem rolar ============ */
+@media(max-width:760px){
+  .hud small{line-height:1}
+  .hud b{line-height:1.08}
+  .alert{padding:7px 10px;font-size:12px}
+  .alert .btn{min-height:34px;padding:6px 11px}
+  .req-item{font-size:11.5px}
+  .req-item .r-ico{width:20px;height:20px;font-size:11px}
+  button.bonus-panel{padding-bottom:31px;min-height:78px}
+  .bonus-panel .want-name{margin-top:3px}
+  .bonus-cta{bottom:6px}
+  .info-chip{padding:7px 9px}
+  .client-chips{margin-bottom:8px}
+}
+/* altura útil curta (~660px, iPhone com barra do Safari):
+   secundário sai da primeira dobra, negociar manda no espaço */
+@media(max-width:760px) and (max-height:720px){
+  .alert.flash{display:none}
+  .goal-pill{display:none}
+  .client-chips{display:none}
+  .req-panel h4{display:none}
+  .req-item{font-size:11px;gap:3px}
+  button.bonus-panel{min-height:66px;padding:8px 11px 29px}
+  .bonus-panel .want-sub{display:none}
+  .bonus-panel .want-name{font-size:15px}
+  .client-head{margin-bottom:7px}
+  .req-grid{margin-bottom:7px}
+}
+
 </style>
 </head>
 <body>
