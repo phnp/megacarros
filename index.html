@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Revenda Turbo — Jogo de Revenda de Carros</title>
@@ -471,6 +471,49 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .pack b{font-family:"Bricolage Grotesque";font-size:19px;display:block;margin:6px 0 2px}
 .pack span{color:var(--muted);font-weight:700;font-size:13px;display:block;margin-bottom:12px}
 .boost-shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;margin-bottom:16px}
+/* comprar pistões: escada de valor (cada degrau custa pouco a mais e entrega muito mais) */
+.piston-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.piston-pack{grid-column:span 3;padding:18px 15px 15px;text-align:center;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.piston-pack.big{grid-column:span 4}
+.piston-pack:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.piston-pack .pp-ico{display:block;line-height:1.15;animation:floaty 2.8s ease-in-out infinite}
+.piston-pack .pp-name{font-weight:900;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.piston-pack .pp-total{font-family:"Bricolage Grotesque";font-weight:800;font-size:31px;line-height:1.05;color:var(--deep);font-variant-numeric:tabular-nums;margin-top:2px}
+.piston-pack .pp-total small{display:block;font-family:"Archivo";font-size:11.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#b45309}
+.piston-pack .pp-break{color:var(--muted);font-weight:700;font-size:12.5px;line-height:1.45;margin-top:5px}
+.piston-pack .pp-break b{color:#15803d}
+.piston-pack .pp-extras{background:var(--mint);border:1px solid #bfe3b4;color:var(--deep);font-weight:800;font-size:12.5px;line-height:1.45;border-radius:11px;padding:7px 9px;margin-top:9px}
+.piston-pack .pp-compare{background:#fffbeb;border:1px dashed #fcd34d;color:#92400e;font-weight:800;font-size:12px;line-height:1.45;border-radius:11px;padding:7px 9px;margin-top:8px}
+.piston-pack .pp-value{margin-top:auto;padding-top:11px;text-align:left}
+.piston-pack .pp-value small{display:flex;justify-content:space-between;gap:8px;color:var(--faint);font-weight:800;font-size:11px;margin-bottom:4px}
+.piston-pack .pp-value small b{color:#b45309;font-variant-numeric:tabular-nums}
+.piston-pack .pp-bar{height:7px;border-radius:99px;background:#e7eee1;overflow:hidden}
+.piston-pack .pp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lime2),var(--gold))}
+.piston-pack .pp-price{font-family:"Bricolage Grotesque";font-size:27px;font-weight:800;color:#b45309;margin:11px 0 9px;line-height:1}
+.piston-pack .btn{width:100%;padding:13px 8px;font-size:15px}
+.piston-pack.hot{border:2.5px solid var(--gold);background:linear-gradient(160deg,#fffbeb,#fff 60%);box-shadow:0 18px 42px rgba(245,179,1,.34);transform:translateY(-6px)}
+.piston-pack.hot:hover{transform:translateY(-10px)}
+.piston-pack.hot .pp-total{font-size:38px}
+.piston-pack.anchor{border:2.5px solid #a855f7;background:linear-gradient(155deg,#17102b,#0b2417 70%);color:#fff;box-shadow:0 18px 42px rgba(88,28,135,.38)}
+.piston-pack.anchor .pp-name{color:#d8b4fe}
+.piston-pack.anchor .pp-total{color:#fff}
+.piston-pack.anchor .pp-total small{color:#ffd94d}
+.piston-pack.anchor .pp-break{color:#cfe6d2}
+.piston-pack.anchor .pp-break b{color:var(--lime)}
+.piston-pack.anchor .pp-extras{background:rgba(168,217,46,.16);border-color:rgba(168,217,46,.5);color:#eaffea}
+.piston-pack.anchor .pp-compare{background:rgba(245,179,1,.14);border-color:rgba(252,211,77,.65);color:#fde68a}
+.piston-pack.anchor .pp-value small{color:#a9cbb4}
+.piston-pack.anchor .pp-value small b{color:#ffd94d}
+.piston-pack.anchor .pp-bar{background:rgba(255,255,255,.16)}
+.piston-pack.anchor .pp-price{color:#ffd94d}
+.pp-flag{position:absolute;top:13px;right:-36px;transform:rotate(32deg);background:linear-gradient(90deg,var(--gold),#ffd94d);color:#451a03;font-weight:900;font-size:10.5px;letter-spacing:.05em;padding:5px 42px;box-shadow:var(--shadow-sm);text-transform:uppercase;white-space:nowrap}
+.pp-flag.purple{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff}
+@media(max-width:980px){
+  .piston-pack,.piston-pack.big{grid-column:span 6}
+  .piston-pack.hot,.piston-pack.anchor{grid-column:span 12}
+  .piston-pack.hot{transform:none}
+  .piston-pack.hot:hover{transform:translateY(-4px)}
+}
 .anchor-flash{animation:anchorFlash 1.6s ease both;border-radius:22px}
 @keyframes anchorFlash{0%,100%{box-shadow:none}25%,60%{box-shadow:0 0 0 4px var(--lime2),0 18px 44px rgba(168,217,46,.45)}}
 .shop-shortcuts{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 0}
@@ -1294,6 +1337,18 @@ body.theme-magnata .pass-btn{background:linear-gradient(90deg,#581c87,#b45309);c
   .pack b{font-size:16px;margin:4px 0 1px}
   .pack span{font-size:12px;margin-bottom:9px}
   .pack .btn{width:100%;padding:9px 4px;font-size:12.5px;min-height:42px}
+  .piston-grid{gap:9px;margin-bottom:14px}
+  .piston-pack{padding:13px 10px 11px}
+  .piston-pack .pp-name{font-size:11px;margin-top:3px}
+  .piston-pack .pp-total{font-size:23px}
+  .piston-pack.hot .pp-total{font-size:34px}
+  .piston-pack .pp-total small{font-size:10px}
+  .piston-pack .pp-break{font-size:11.5px}
+  .piston-pack .pp-extras,.piston-pack .pp-compare{font-size:11.5px;padding:6px 7px}
+  .piston-pack .pp-value{padding-top:9px}
+  .piston-pack .pp-price{font-size:22px;margin:9px 0 7px}
+  .piston-pack .btn{padding:11px 4px;font-size:13.5px;min-height:46px}
+  .pp-flag{font-size:9.5px;top:11px;right:-38px}
   .chest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}
   .chest-card{padding:14px 11px}
   .chest-card .chest-ico{font-size:44px}
@@ -1554,6 +1609,316 @@ body.theme-magnata .pass-btn{background:linear-gradient(90deg,#581c87,#b45309);c
   .bonus-panel .want-name{font-size:15px}
   .client-head{margin-bottom:7px}
   .req-grid{margin-bottom:7px}
+}
+
+/* ============ MOBILE 2ª PASSADA + anti-zoom de toque duplo ============
+   touch-action:manipulation mata o zoom de double-tap do Safari mantendo
+   rolagem (pan) e pinça; o card do cliente segue pan-y (swipe) e o slider
+   pan-y (arrasto horizontal é dele, vertical rola a página). */
+html,body,button,a,input,select,textarea,label,[data-action],.gift-box,.car-card,.pick,.conv-item,.album-item,.toast{touch-action:manipulation}
+input[type=range]{touch-action:pan-y}
+.client-card{touch-action:pan-y}
+button,.gift-box{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+  /* iOS dá zoom ao focar campo com fonte <16px: nenhum campo abaixo disso */
+  input,select,textarea{font-size:16px!important}
+
+  /* ---- estrutura comum (fora de Vendas, que o Pedro aprovou) ---- */
+  body:not([data-view="vendas"]) .view-head{display:flex;align-items:baseline;gap:9px;margin-bottom:8px}
+  body:not([data-view="vendas"]) .view-head h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+  body:not([data-view="vendas"]) .view-head p{flex:1 1 0;min-width:0;font-size:11px;margin:0}
+  body:not([data-view="vendas"]) .section-title{font-size:17px}
+  body:not([data-view="vendas"]) .section-sub{font-size:12px;line-height:1.4;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  body:not([data-view="vendas"]) .mini-card{padding:12px}
+  body:not([data-view="vendas"]) .mini-card h3{font-size:15.5px;margin-bottom:6px}
+  body:not([data-view="vendas"]) .grid-2{gap:9px}
+  .tabs{flex-wrap:nowrap;gap:5px;margin-bottom:9px}
+  .tabs button{flex:1 1 0;min-width:0;padding:7px 4px;font-size:12px;min-height:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs button .chip{font-size:9.5px;padding:1px 6px}
+  body:not([data-view="vendas"]) .goal-pill{padding:6px 10px;font-size:12px;margin-bottom:8px}
+  .claim-all{padding:11px 12px;margin-bottom:10px;gap:8px}
+  .claim-all h3{font-size:16px}
+  .claim-all p{font-size:12px}
+  .claim-all .btn{width:auto;margin-left:auto;padding:10px 16px!important;min-height:44px}
+
+  /* ---- mercado / estoque: card de carro mais baixo, comprar na 1ª tela ---- */
+  .toolbar{gap:7px;margin-bottom:9px}
+  .toolbar .row1{gap:7px}
+  .toolbar .search{min-height:38px;padding:7px 12px}
+  .toolbar .select{min-height:38px;padding:6px 9px}
+  .filter-chips{gap:5px}
+  .filter-chips button{padding:5px 10px;font-size:12px;min-height:32px}
+  .toolbar p{font-size:11.5px!important;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .car-grid{gap:8px}
+  .car-card{padding:7px;gap:5px}
+  .car-visual{aspect-ratio:16/9}
+  .car-card h3{font-size:14px}
+  .car-specs{font-size:10.5px}
+  .price{font-size:15.5px}
+  .car-card .kv{font-size:11px;padding:1.5px 0}
+  .car-card .btn{min-height:40px;font-size:11.5px;padding:7px 3px}
+  .offer-grid{gap:9px;margin-bottom:12px}
+  .offer-card .o-photo img{aspect-ratio:16/5}
+  .offer-card .o-body{padding:10px 12px}
+  .offer-card .o-buyer{gap:8px;margin-bottom:5px}
+  .offer-card .o-buyer img{width:34px;height:34px;border-radius:10px}
+  .offer-card .o-value{font-size:20px}
+  .offer-card .kv{font-size:12px;padding:2px 0}
+  .offer-card .o-actions{gap:6px;margin-top:8px}
+  .offer-card .o-actions .btn{min-height:42px;padding:8px 5px;font-size:12.5px}
+  .album-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .album-item img{aspect-ratio:16/10}
+  .album-item .a-name{padding:5px 7px;font-size:10px;line-height:1.2}
+  .album-item .a-name small{font-size:9.5px}
+  .collection-card{padding:10px}
+  .collection-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .collection-card .btn{min-height:40px}
+
+  /* ---- minha loja ---- */
+  .stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .stat-tile{padding:8px 7px}
+  .stat-tile small{font-size:8.5px;line-height:1.15;margin-bottom:2px}
+  .stat-tile b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .level-badge{gap:10px;margin-bottom:9px}
+  .level-num{width:48px;height:48px;border-radius:14px;font-size:9.5px}
+  .level-num b{font-size:20px}
+  .goal{margin-bottom:7px}
+  .bill-amount{font-size:21px}
+  .fin-grid{gap:9px}
+  .fin-card{padding:11px}
+  .fin-card h3{font-size:15px}
+  .fin-row{padding:6px 0}
+  .fin-row img{width:32px;height:32px}
+  .draw-count{font-size:22px}
+
+  /* ---- hero de patente (loja + medalhas): de ~380px p/ ~200px ---- */
+  .hero-rank{padding:12px;gap:10px;margin-bottom:10px;flex-wrap:nowrap;align-items:flex-start}
+  .hero-rank .insignia svg{width:52px;height:52px}
+  .hero-rank .hr-main{min-width:0;flex:1}
+  .hero-rank h2{font-size:20px}
+  .hero-rank p{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .hero-rank .progress{height:8px;margin-top:7px}
+  .hero-rank .hr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+  .hero-rank .hr-stat{min-width:0;padding:6px 7px;border-radius:10px}
+  .hero-rank .hr-stat small{font-size:8px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-rank .hr-stat b{font-size:13.5px;white-space:nowrap}
+
+  /* ---- loja turbo ---- */
+  .premium-hero{margin-bottom:10px}
+  .premium-hero .ph-in{padding:13px 14px}
+  .premium-hero h2{font-size:22px;margin:4px 0}
+  .premium-hero p{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .shop-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .shop-shortcuts button{padding:7px 8px;font-size:11.5px;min-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .boost-shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  .boost-shop .premium-card{padding:11px}
+  .boost-shop .premium-card h3{font-size:15px}
+  .boost-shop .premium-card p{font-size:11.5px;line-height:1.4;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .boost-shop .premium-price{font-size:19px}
+  .boost-shop .btn{width:100%;padding:8px 4px;font-size:11.5px;min-height:42px;line-height:1.2}
+  .piston-pack{padding:11px 9px 10px}
+  .piston-pack .pp-ico{font-size:21px!important}
+  .piston-pack.hot .pp-ico{font-size:25px!important}
+  .piston-pack .pp-total{font-size:21px}
+  .piston-pack.hot .pp-total{font-size:30px}
+  .piston-pack .pp-break{font-size:11px;margin-top:3px}
+  .piston-pack .pp-extras,.piston-pack .pp-compare{font-size:11px;padding:5px 6px;margin-top:6px}
+  .piston-pack .pp-value{padding-top:8px}
+  .piston-pack .pp-price{font-size:20px;margin:8px 0 6px}
+  .piston-pack .btn{min-height:44px;font-size:13px;padding:9px 4px}
+  .plan-grid{gap:9px;margin-bottom:12px}
+  .plan-card{padding:13px 14px}
+  .plan-card .p-ico{font-size:24px}
+  .plan-card h3{font-size:17px;margin:2px 0 1px}
+  .plan-card .p-tag{font-size:12px;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .plan-card ul{font-size:12px;line-height:1.45;margin-bottom:8px;padding-left:16px}
+  .plan-card .p-price{font-size:24px}
+  .plan-card .p-old{font-size:11.5px;margin:3px 0 8px}
+  .plan-card .btn{padding:11px;font-size:14px;min-height:46px}
+  .matrix{padding:2px 11px 8px;margin-bottom:12px}
+  .matrix-row{padding:6px 0;font-size:11.5px;gap:5px}
+  .pack{padding:11px 9px}
+  .pack .pistons{font-size:22px}
+  .pack b{font-size:15px}
+  .pack span{font-size:11.5px;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pack .premium-price{font-size:20px}
+  .spend-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .spend-card{padding:11px;gap:4px}
+  .spend-card h3{font-size:13.5px;line-height:1.25}
+  .spend-card p{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .spend-card .btn{padding:8px 4px;font-size:11.5px;min-height:42px;line-height:1.2}
+  .chest-grid{gap:8px;margin-bottom:12px}
+  .chest-card{padding:11px 9px}
+  .chest-card .chest-ico{font-size:36px}
+  .chest-card h3{font-size:15px}
+  .chest-card p{font-size:11.5px;line-height:1.4;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .chest-card .kv{font-size:11.5px;padding:2px 0}
+  .chest-card .btn{padding:8px 4px;font-size:11.5px;min-height:40px;margin-top:6px;line-height:1.2}
+  .chest-card .chest-count{top:8px;right:8px;font-size:11px;padding:3px 9px}
+
+  /* ---- chat / a receber / consórcio ---- */
+  .conv-list{gap:6px}
+  .conv-item{gap:9px;padding:8px 10px}
+  .conv-item img{width:38px;height:38px;border-radius:11px}
+  .conv-item b{font-size:13.5px}
+  .chat-head{gap:9px;padding:9px 11px}
+  .chat-head img{width:38px;height:38px;border-radius:11px}
+  .chat-head h3{font-size:15.5px}
+  .chat-head p{font-size:11px}
+  .chat-msgs{padding:10px;gap:7px;max-height:38dvh}
+  .chat-tools{padding:9px 10px;gap:8px}
+  .pay-method{padding:7px 8px}
+  .quick-replies button{min-height:38px;padding:7px 11px;font-size:12px}
+  .chat-locked-hero{padding:15px 13px}
+  .chat-locked-hero>span{font-size:40px!important}
+  .chat-locked-hero h2{font-size:21px!important;margin:6px 0 4px!important}
+  .chat-locked-hero p{font-size:12.5px;line-height:1.45}
+  .chat-locked-hero .btn{padding:11px 16px!important;min-height:46px}
+  .chat-queue-note{padding:7px 10px;font-size:12px}
+
+  /* ---- ranking ---- */
+  .league-hero{padding:12px;gap:10px;margin-bottom:9px;flex-wrap:nowrap;align-items:flex-start}
+  .league-hero .shield{font-size:34px}
+  .league-hero h2{font-size:20px}
+  .league-hero p{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .season-card{padding:11px 13px;margin-bottom:9px}
+  .season-card h3{font-size:16px}
+  .season-card p{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .podium{gap:7px;margin-bottom:9px}
+  .podium-card{padding:9px 5px 8px}
+  .podium-card.p1{padding-top:11px;padding-bottom:9px}
+  .podium-card .p-medal{font-size:28px}
+  .podium-card.p1 .p-medal{font-size:36px}
+  .podium-card h3{font-size:13px;margin:4px 0 1px}
+  .podium-card .p-pat{font-size:15px}
+  .podium-card.p1 .p-pat{font-size:17px}
+  .podium-card small{font-size:10px;line-height:1.3}
+  .rank-row{gap:8px;padding:7px 9px}
+  .rank-pos{min-width:38px;font-size:14px}
+  .rank-name{font-size:13px}
+  .rank-name small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+  .rank-money{font-size:12.5px}
+  .rank-growth{font-size:10.5px}
+  .wall-divider{margin:10px 2px 4px;font-size:11px}
+  .ladder{gap:6px}
+  .ladder-row{gap:8px;padding:8px 10px;font-size:12.5px}
+  .feed-item{padding:7px 10px;font-size:12px}
+  .locked-global{padding:14px 13px;margin-bottom:9px}
+  .locked-global h3{font-size:17px}
+  .locked-global p{font-size:12.5px;line-height:1.45}
+
+  /* ---- prêmios / conquistas / jornada / patentes / diária ---- */
+  .track{gap:7px}
+  .track-step{gap:10px;padding:9px 11px}
+  .track-step .medal{width:38px;height:38px;border-radius:11px;font-size:19px}
+  .track-step h3{font-size:14.5px}
+  .track-step p{font-size:12px}
+  .track-step .btn{min-height:40px;padding:8px 12px;font-size:12.5px}
+  .ach-grid{gap:7px;margin-bottom:13px}
+  .ach-card{padding:10px;gap:10px}
+  .ach-card .a-ico{width:38px;height:38px;border-radius:11px;font-size:19px}
+  .ach-card h3{font-size:14.5px}
+  .ach-card .a-desc{font-size:11.5px;line-height:1.35;margin:1px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ach-card .a-reward{font-size:11.5px;margin-top:5px}
+  .ach-card .btn{margin-top:7px;min-height:40px;padding:8px}
+  body:not([data-view="vendas"]) .daily-cal,.sheet .daily-cal{gap:4px;margin:8px 0}
+  body:not([data-view="vendas"]) .daily-day,.sheet .daily-day{padding:6px 1px 5px}
+  body:not([data-view="vendas"]) .daily-day .d-ico,.sheet .daily-day .d-ico{font-size:16px;margin:2px 0 1px}
+  body:not([data-view="vendas"]) .daily-day b,.sheet .daily-day b{font-size:9.5px;line-height:1.2}
+  .j-node{grid-template-columns:44px minmax(0,1fr);margin-bottom:8px}
+  .journey::before,.journey::after{left:21px}
+  .j-node .j-dot{width:38px;height:38px;font-size:18px;border-width:2.5px}
+  .j-node.left .j-card,.j-node.right .j-card{margin-left:5px;padding:9px 11px}
+  .j-node h3{font-size:14.5px}
+  .j-node p{font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .j-node .j-reward{font-size:11.5px;margin-top:4px}
+  .rank-ladder{gap:7px}
+  .rank-row-card{gap:10px;padding:10px}
+  .rank-row-card .insignia svg{width:44px;height:44px}
+  .rank-row-card h3{font-size:15.5px}
+  .rank-row-card p{font-size:12px;line-height:1.4}
+  .rank-row-card .r-xp b{font-size:14.5px}
+  .compare-col{padding:12px}
+  .compare-col ul{font-size:12px;line-height:1.5}
+
+  /* ---- convite ---- */
+  .invite-hero{padding:13px;margin-bottom:9px}
+  .invite-hero h2{font-size:21px}
+  .invite-hero p{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .invite-bonus-row{grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+  .invite-bonus{padding:9px 11px}
+  .invite-bonus b{font-size:12.5px;line-height:1.35}
+  .invite-steps{gap:7px;margin-bottom:9px}
+  .invite-step{padding:10px 12px;gap:9px}
+  .invite-step .n{width:28px;height:28px;font-size:14px}
+  .invite-step b{font-size:13.5px}
+  .invite-step span{font-size:12px;line-height:1.4}
+  .mile-track{gap:7px}
+  .mile-card{padding:11px 9px}
+  .mile-card .m-ico{font-size:26px}
+  .mile-card h3{font-size:15px}
+  .mile-card p{font-size:11.5px;margin-bottom:7px}
+  .mile-card .btn{min-height:42px;padding:9px 6px;font-size:12.5px}
+  .share-bonus{padding:9px 11px;font-size:12.5px}
+
+  /* ---- modais (checkout, diária, baú, detalhe do carro) ---- */
+  .celebrate .big-ico{font-size:44px}
+  .celebrate h2{font-size:22px;margin:6px 0 3px}
+  .celebrate p{font-size:13px;line-height:1.4;margin-bottom:10px}
+  .celebrate .reward-num{font-size:30px;margin:4px 0 9px}
+  .celebrate .btn{padding:12px 20px!important;font-size:15px!important;min-height:48px}
+  .gift-box{font-size:72px;margin:2px auto}
+  .tap-dots{margin:5px 0 10px}
+  .bundle-item{padding:10px;margin:8px 0}
+  .bundle-item .big-ico{font-size:34px}
+  .bundle-item h2{font-size:18px}
+  .detail-photo{margin-bottom:9px}
+  .detail-photo img{aspect-ratio:16/7}
+  .math-box{padding:11px;margin-bottom:9px}
+  .math-box .profit-big{font-size:21px}
+  body:not([data-view="vendas"]) .pick{grid-template-columns:60px minmax(0,1fr) auto;gap:8px;padding:6px}
+  body:not([data-view="vendas"]) .pick b{font-size:13.5px}
+}
+
+@media(max-width:760px){
+  /* título curto no celular (desktop mantém o título completo) */
+  body:not([data-view="vendas"]) .view-head h1{font-size:0}
+  body:not([data-view="vendas"]) .view-head h1::after{content:attr(data-short);font-size:20px;line-height:1.02}
+  .tabs button{font-size:11px;letter-spacing:-.02em;padding:7px 1px}
+  .shop-shortcuts button:first-child{grid-column:1/-1}
+  .hero-rank .hr-stat small{white-space:normal;line-height:1.15;min-height:17px}
+  body[data-view="premios"] .mini-card{margin-bottom:9px!important}
+  body[data-view="premios"] .mini-card h3{font-size:16px!important}
+  body[data-view="premios"] .mini-card p{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  body[data-view="premios"] .mini-card .btn{min-height:42px;padding:9px 14px}
+  body[data-view="conquistas"] .mini-card{margin-bottom:10px!important}
+  body[data-view="conquistas"] .mini-card h3{font-size:16px!important}
+  body[data-view="conquistas"] .mini-card>p{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+
+@media(max-width:980px){
+  /* escada em pares no celular: 10k×30k, 50k×100k (destaque), 300k×500k, 1M âncora */
+  .piston-pack.hot{grid-column:span 6}
+}
+@media(max-width:760px){
+  .piston-pack.hot .pp-total{font-size:26px}
+  .piston-pack .pp-value small{font-size:10px;flex-wrap:nowrap}
+  .piston-pack .pp-value small span,.piston-pack .pp-value small b{white-space:nowrap}
+  .piston-pack .pp-extras,.piston-pack .pp-compare{line-height:1.35}
+}
+
+/* slogan da monetização: "Quem é Premium, manda no pátio." */
+.slogan-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(120deg,var(--deep2),var(--deep) 60%,#0e5a36);border:2px solid var(--gold);border-radius:18px;padding:14px 18px;margin-bottom:14px;color:#fff;box-shadow:0 14px 32px rgba(11,61,39,.28)}
+.slogan-strip b{font-family:"Bricolage Grotesque";font-size:clamp(21px,3.4vw,29px);line-height:1.05;letter-spacing:-.01em}
+.slogan-strip b em{color:var(--lime);font-style:normal}
+.slogan-strip span{color:#cfe6d2;font-weight:700;font-size:13.5px;line-height:1.4}
+.plan-card .p-slogan{font-family:"Bricolage Grotesque";font-weight:800;font-size:16.5px;line-height:1.15;color:#92400e;margin:0 0 10px}
+.plan-card.magnata .p-slogan{color:#7c3aed}
+@media(max-width:760px){
+  .slogan-strip{padding:11px 13px;margin-bottom:10px;border-radius:15px;gap:4px 10px}
+  .slogan-strip b{font-size:20px}
+  .slogan-strip span{font-size:12px}
+  .plan-card .p-slogan{font-size:15px;margin-bottom:7px}
 }
 
 </style>
@@ -2035,7 +2400,7 @@ var VIEWS = [
  {id:"conquistas",label:"Conquistas",short:"Medalhas",title:"Conquistas e Jornada",sub:"Patentes, conquistas por tempo e feitos, e sua estrada até a Lenda"},
  {id:"ranking",label:"Ranking",short:"Ranking",title:"Ranking",sub:"87.432 revendedores · top 21 trilionário · quem para, cai"},
  {id:"convite",label:"Convidar amigos",short:"Convite",title:"Convidar amigos",sub:"Convide amigos, ganhem os dois — bônus dos dois lados"},
- {id:"premium",label:"Loja Turbo",short:"Turbo",title:"Loja Turbo — Boosts, Pacotes, Moedas e Baús",sub:"Boosts com Pistões logo no topo · Apoio, Essencial, Completo e Completão Magnata"}
+ {id:"premium",label:"Loja Turbo",short:"Turbo",title:"Loja Turbo — Pistões, Boosts, Pacotes, Moedas e Baús",sub:"Comprar Pistões a partir de R$ 2,90 · boosts logo no topo · Apoio, Essencial, Completo e Completão Magnata"}
 ];
 
 
@@ -2806,6 +3171,42 @@ var COIN_PACKS = [
   {coins:130,price:"R$ 19,90",label:"Super Luxo de entrada (80) + folga",flag:"Popular"},
   {coins:320,price:"R$ 39,90",label:"Hiper de 210 moedas com 110 de folga",flag:"Melhor valor"}
 ];
+/* Comprar Pistões — escada estilo McDonald's: o preço sobe devagar
+   (R$ 2,90 → 4,90 → 6,90 → 9,90 → 19,90 → 27,90 → 39,90) e a entrega
+   sobe rápido (bônus 0% → 7% → 10% → 20% → 25% → 30% → 35%, mais boosts
+   e baú nos degraus altos). Pistões por real: ~3,4k → 6,5k → 8k → 12,1k
+   → 18,8k → 23,3k → 33,8k — cada degrau faz o anterior parecer mau negócio
+   e o próximo, óbvio. Boost de brinde = mistura IPVA + Super Lucro. */
+var PISTON_PACKS = [
+  {name:"Pra começar",icon:"🔩",icoSize:30,base:10000,bonus:0,ipva:0,super:0,price:2.9},
+  {name:"Reforço",icon:"🔩🔩",icoSize:27,base:30000,bonus:2000,ipva:0,super:0,price:4.9},
+  {name:"Quase lá",icon:"🔩🔩🔩",icoSize:24,base:50000,bonus:5000,ipva:1,super:0,price:6.9},
+  {name:"Combo Turbo",icon:"🔩⚙️🔩",icoSize:30,base:100000,bonus:20000,ipva:2,super:1,price:9.9,flag:"🔥 Mais vendido",hot:true},
+  {name:"Caixa Forte",icon:"🧰🔩",icoSize:34,base:300000,bonus:75000,ipva:5,super:3,chest:"raro",price:19.9,big:true},
+  {name:"Arsenal",icon:"🏭🔩",icoSize:36,base:500000,bonus:150000,ipva:9,super:6,chest:"epico",price:27.9,big:true,flag:"💪 Pra jogar sério"},
+  {name:"Montanha de Pistões",icon:"👑🏭🔩",icoSize:34,base:1000000,bonus:350000,ipva:18,super:12,chest:"lendario",price:39.9,big:true,anchor:true,flag:"👑 Melhor valor/real"}
+];
+function pistonPackTotal(p){ return p.base+(p.bonus||0); }
+function pistonPackBoosts(p){ return (p.ipva||0)+(p.super||0); }
+function pistonExtrasLabel(p){
+  var parts=[];
+  var boosts=pistonPackBoosts(p);
+  if(boosts) parts.push(boosts+" boost"+(boosts>1?"s":"")+" grátis ("+(p.ipva?p.ipva+" IPVA 🧾":"")+(p.ipva&&p.super?" + ":"")+(p.super?p.super+" Super Lucro 🚀":"")+")");
+  if(p.chest) parts.push("1× "+CHESTS[p.chest].name+" "+CHESTS[p.chest].icon);
+  return parts.join(" · ");
+}
+function pistonCompareLabel(i){
+  var p=PISTON_PACKS[i];
+  if(i===0) return "Sem bônus, sem brinde — é só o gostinho. Olha o próximo 👀";
+  var prev=PISTON_PACKS[i-1];
+  var txt="↑ Por +"+brl(Math.round((p.price-prev.price)*100)/100)+" a mais que o anterior: +"
+    +num(pistonPackTotal(p)-pistonPackTotal(prev))+" Pistões";
+  var dBoosts=pistonPackBoosts(p)-pistonPackBoosts(prev);
+  if(dBoosts>0) txt+=" e +"+dBoosts+" boost"+(dBoosts>1?"s":"");
+  if(p.chest && !prev.chest) txt+=" + "+CHESTS[p.chest].name;
+  else if(p.chest && prev.chest && p.chest!==prev.chest) txt+=" · baú sobe pra "+CHESTS[p.chest].name;
+  return txt;
+}
 var CHESTS = {
   comum:   {id:"comum",name:"Baú Comum",icon:"📦",coinPrice:3,pistonPrice:4000,carChance:0.015,pity:12,carRarities:["comum","incomum"],
             desc:"O baú do dia a dia: dinheiro, Pistões, boosts, XP e uma chancezinha de carro."},
@@ -2957,6 +3358,8 @@ function billAmount(){
    usa o mesmo custo de boost que carro de 40 mil. */
 function boostPriceMult(){
   var pat=patrimony();
+  if(pat>=100000000000) return 9;
+  if(pat>=10000000000) return 7;
   if(pat>=1000000000) return 5.5;
   if(pat>=100000000) return 4;
   if(pat>=10000000) return 2.75;
@@ -3007,14 +3410,14 @@ function comboBandHTML(band,min,max,label){
 }
 function swapCost(){
   if(state.swapsDay!==state.day) return 350;
-  return Math.min(11200, 350*Math.pow(2,state.swapsToday||0));
+  return Math.min(44800, 350*Math.pow(2,state.swapsToday||0));
 }
 function empBoostCost(){
   if(state.empBoostDate!==todayStr()) return 800;
-  return Math.min(12800, 800*Math.pow(2,state.empBoostCount||0));
+  return Math.min(51200, 800*Math.pow(2,state.empBoostCount||0));
 }
 function chatBoostCost(conv){
-  return Math.min(4800, 300*Math.pow(2,(conv&&conv.boostCount)||0));
+  return Math.min(19200, 300*Math.pow(2,(conv&&conv.boostCount)||0));
 }
 function couponNext(){
   var pct=state.couponPct||0;
@@ -3717,7 +4120,7 @@ function goalPillHTML(){
 }
 function viewHead(id){
   var v = VIEWS.filter(function(x){return x.id===id;})[0];
-  return '<div class="view-head"><h1>'+v.title+'</h1><p>'+v.sub+' · Dia '+state.day+' da loja · Liga '+leagueOf(patrimony()).icon+' '+leagueOf(patrimony()).name+'</p></div>';
+  return '<div class="view-head"><h1 data-short="'+esc(v.label)+'">'+v.title+'</h1><p>'+v.sub+' · Dia '+state.day+' da loja · Liga '+leagueOf(patrimony()).icon+' '+leagueOf(patrimony()).name+'</p></div>';
 }
 
 
@@ -4162,7 +4565,7 @@ function desireCardHTML(){
   var freeSales=Math.max(5,Math.round(remaining/freePerSale*0.8));
   var paidSales=Math.max(3,Math.round(remaining/paidPerSale*0.8));
   return '<section class="card desire-card"><img src="'+epic.photo+'" alt="'+esc(epic.name)+'" class="'+(epic.hueCls||"")+'">'
-    + '<div class="d-body"><span class="chip gold">👑 O próximo salto</span>'
+    + '<div class="d-body"><span class="chip gold">👑 Quem é Premium, manda no pátio.</span>'
     + '<h3>Seu maior ticket hoje: '+moneyShort(biggestFree.base)+' × Épico de '+moneyShort(epic.base)+' no Completo</h3>'
     + '<p>Você bateu <b style="color:#fff">'+moneyShort(pat)+'</b> no grátis. Daqui pra frente o teto é o tamanho do carro: no grátis o maior que você compra é o <b style="color:#fff">'+esc(biggestFree.name)+'</b> ('+RARITY[biggestFree.rarity]+'). No Acesso Completo, Épicos como o <b style="color:#fff">'+esc(epic.name)+'</b> entram no pátio — e cada venda rende bem mais.</p>'
     + '<div class="d-nums">'
@@ -4223,7 +4626,7 @@ function viewVendas(){
         : '<button type="button" class="info-chip chip-btn" data-action="goto-desired"><b>🛒 Nenhum compatível no estoque</b><span>Toque para abrir o Mercado já no '+esc(desired.name)+' →</span></button>')
   +   '</div>'
   +   '<div class="client-actions"><button class="btn btn-danger" data-action="dismiss">✕ Dispensar</button>'
-  +   '<button class="btn btn-ghost" data-action="swap-client" title="Troca o cliente sem perder o combo. Cada troca no mesmo dia custa o dobro.">🔄 Trocar · '+num(swapCost())+' 🔩</button>'
+  +   '<button class="btn btn-ghost" data-action="swap-client" title="Troca o cliente sem perder o combo. Cada troca no mesmo dia custa o dobro.">🔄 Trocar · '+num(swapCost())+' 🔩'+(state.pistons<swapCost()?' · comprar':'')+'</button>'
   +   (compat.length
       ? '<button class="btn btn-lime accept-main" data-action="accept">Aceitar e negociar →</button>'
       : '<button class="btn btn-lime accept-main" data-action="goto-desired" style="font-size:15.5px;line-height:1.25">🛒 Ver o '+esc(desired.name)+' no Mercado →</button>')
@@ -4947,8 +5350,8 @@ function viewPremios(){
         : '<button class="btn '+(reached?"btn-lime":"btn-ghost")+'" data-action="claim-trophy" data-at="'+t.at+'" '+(reached?"":"disabled")+'>'+(reached?"Resgatar":"Faltam "+(t.at-state.trophies))+'</button>')
       + '</article>';
   }).join("");
-  var premiumTrack = '<section class="card premium-card" style="margin-top:18px"><span class="soon">Loja Turbo</span><h3>🛍️ Pacotes, Moedas e Baús</h3>'
-    + '<p>Apoio R$ 5,00 · Essencial R$ 9,90 · Completo R$ 19,90 · Completão Magnata R$ 27,90. Moedas Turbo a partir de R$ 4,90 e baús com chance de carro.</p>'
+  var premiumTrack = '<section class="card premium-card" style="margin-top:18px"><span class="soon">Loja Turbo</span><h3>🛍️ Pistões, Pacotes, Moedas e Baús</h3>'
+    + '<p>Pistões a partir de R$ 2,90 (o Combo Turbo de R$ 9,90 entrega 120.000 + 3 boosts). Apoio R$ 5,00 · Essencial R$ 9,90 · Completo R$ 19,90 · Completão Magnata R$ 27,90. Moedas Turbo a partir de R$ 4,90 e baús com chance de carro.</p>'
     + '<button class="btn btn-deep" data-action="nav" data-view="premium">Abrir a Loja Turbo →</button></section>';
   var achBanner='<section class="card mini-card" style="margin-bottom:16px;border:2px solid #bfe3b4;background:linear-gradient(120deg,#f0fdf4,#fff)"><h3 style="font-size:20px">🏅 Conquistas, Jornada e Patentes</h3>'
     + '<p style="color:var(--muted);font-weight:600;margin:0 0 12px">Você é <b style="color:var(--ink)">'+esc(myRank().name)+'</b> ('+num(state.xp||0)+' XP) · '+Object.keys(state.achClaimed||{}).length+'/'+ACHIEVEMENTS.length+' conquistas resgatadas'
@@ -5187,6 +5590,7 @@ function planCardHTML(id,idx){
     + (plan.flag?'<span class="plan-flag'+(id==="magnata"?" purple":"")+'">'+plan.flag+'</span>':"")
     + '<span class="p-ico">'+plan.icon+'</span><h3>'+plan.name+'</h3>'
     + '<p class="p-tag">'+plan.tag+'</p>'
+    + ((id==="completo"||id==="magnata")?'<p class="p-slogan">“Quem é Premium, manda no pátio.” '+(id==="magnata"?"🌌":"👑")+'</p>':"")
     + '<ul>'+planBenefits(id).map(function(b){return '<li>'+b+'</li>';}).join("")+'</ul>'
     + '<div class="p-price">'+(owned?"✓ ativo":brl(pay))+' <small>'+(owned?"":isUpgrade?"upgrade · só a diferença":"pagamento único")+'</small></div>'
     + '<div class="p-old">'+(isUpgrade?"Preço cheio "+plan.priceLabel+" · você já pagou "+brl(state.planPaid):"Sem mensalidade · benefícios permanentes")+'</div>'
@@ -5268,54 +5672,99 @@ function spendGridHTML(){
       + '</article>';
   }).join("")+'</div>';
 }
+function pistonSectionHTML(){
+  var maxPerReal=Math.max.apply(null,PISTON_PACKS.map(function(p){return pistonPackTotal(p)/p.price;}));
+  var cards=PISTON_PACKS.map(function(p,i){
+    var total=pistonPackTotal(p), perReal=Math.round(total/p.price);
+    var extras=pistonExtrasLabel(p);
+    return '<article class="card piston-pack'+(p.hot?" hot":"")+(p.big?" big":"")+(p.anchor?" anchor":"")+'">'
+      + (p.flag?'<span class="pp-flag'+(p.anchor?" purple":"")+'">'+p.flag+'</span>':"")
+      + '<span class="pp-ico" style="font-size:'+p.icoSize+'px" aria-hidden="true">'+p.icon+'</span>'
+      + '<div class="pp-name">'+p.name+'</div>'
+      + '<div class="pp-total">'+num(total)+'<small>Pistões no total 🔩</small></div>'
+      + '<div class="pp-break">'+(p.bonus
+          ? num(p.base)+' + <b>'+num(p.bonus)+' de bônus (+'+Math.round(p.bonus/p.base*100)+'%)</b>'
+          : num(p.base)+' Pistões, sem bônus')
+      + '</div>'
+      + (extras?'<div class="pp-extras">🎁 '+extras+'</div>':"")
+      + '<div class="pp-compare">'+pistonCompareLabel(i)+'</div>'
+      + '<div class="pp-value"><small><span>por R$ 1</span><b>≈ '+num(perReal)+' 🔩</b></small>'
+      + '<div class="pp-bar"><i style="width:'+Math.max(6,Math.round(perReal/maxPerReal*100))+'%"></i></div></div>'
+      + '<div class="pp-price">'+brl(p.price)+'</div>'
+      + '<button class="btn btn-gold" data-action="buy-pistons" data-idx="'+i+'">Comprar por '+brl(p.price)+' 🔩</button>'
+      + '</article>';
+  }).join("");
+  return '<div id="pistonsSection">'
+    + '<h2 class="section-title">🔩 Comprar Pistões</h2>'
+    + '<p class="section-sub">Faltou Pistão pro boost, pra trocar de cliente ou pro baú? Resolve na hora. E repara na escada: <b>o preço sobe devagar, a entrega sobe rápido</b> — por <b>R$ 7,00 a mais</b> que o pacotinho de R$ 2,90, o <b>Combo Turbo de R$ 9,90 entrega 12× mais Pistões (120.000) + 3 boosts grátis</b>. Seu saldo: <b style="color:#b45309">'+num(state.pistons)+' 🔩</b>.</p>'
+    + '<div class="piston-grid">'+cards+'</div></div>';
+}
 function boostSectionHTML(){
   var ipvaPrice=boostPackPrice("ipva"), superPrice=boostPackPrice("super");
   var scaled=boostPriceMult()>1;
   return '<div id="boostsSection">'
   + '<h2 class="section-title">🔩 Boosts com Pistões</h2>'
-  + '<p class="section-sub">🔩 <b>Pistão</b> você ganha jogando (diária, metas, conquistas, baús, compartilhar) e gasta em boosts e atalhos · 🪙 <b>Moeda Turbo</b> é premium e libera carros Super Luxo/Hiper, consórcio e chat. Saldo: <b style="color:#b45309">'+num(state.pistons)+' 🔩 Pistões</b>'+(scaled?' · preço dos boosts sobe com o tamanho da loja (×'+String(boostPriceMult()).replace(".",",")+')':"")+'.</p>'
+  + '<p class="section-sub">🔩 <b>Pistão</b> você ganha jogando (diária, metas, conquistas, baús, compartilhar) e gasta em boosts e atalhos · 🪙 <b>Moeda Turbo</b> é premium e libera carros Super Luxo/Hiper, consórcio e chat. Saldo: <b style="color:#b45309">'+num(state.pistons)+' 🔩 Pistões</b> · faltou? <b>Comprar Pistões logo abaixo, a partir de R$ 2,90</b>'+(scaled?' · preço dos boosts sobe com o tamanho da loja (×'+String(boostPriceMult()).replace(".",",")+')':"")+'.</p>'
   + '<div class="boost-shop">'
   + '<section class="card premium-card"><h3>🧾 Pacote IPVA</h3>'
   +   '<p>10 boosts IPVA. Cada um soma <b>+12 pontos</b> na chance de fechar (consumido mesmo se o cliente recusar). Você tem <b style="color:#15803d">'+state.ipva+'</b>. Guarda pra venda grande!</p>'
   +   '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="premium-price">'+num(ipvaPrice)+' 🔩</span>'
-  +   '<button class="btn '+(state.pistons>=ipvaPrice?"btn-gold":"btn-ghost")+'" data-action="buy-boost" data-kind="ipva" '+(state.pistons>=ipvaPrice?"":"disabled")+'>Comprar com Pistões</button></div></section>'
+  +   (state.pistons>=ipvaPrice
+        ? '<button class="btn btn-gold" data-action="buy-boost" data-kind="ipva">Comprar com Pistões</button>'
+        : '<button class="btn btn-ghost" data-action="nav-pistons">Faltam '+num(ipvaPrice-state.pistons)+' 🔩 · Comprar Pistões</button>')
+  +   '</div></section>'
   + '<section class="card premium-card"><h3>🚀 Pacote Super Lucro</h3>'
   +   '<p>10 boosts Super Lucro. Cada venda fechada com o boost ativo rende <b>+25% de lucro extra</b>. Você tem <b style="color:#15803d">'+state.superLucro+'</b>.</p>'
   +   '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="premium-price">'+num(superPrice)+' 🔩</span>'
-  +   '<button class="btn '+(state.pistons>=superPrice?"btn-gold":"btn-ghost")+'" data-action="buy-boost" data-kind="super" '+(state.pistons>=superPrice?"":"disabled")+'>Comprar com Pistões</button></div></section>'
+  +   (state.pistons>=superPrice
+        ? '<button class="btn btn-gold" data-action="buy-boost" data-kind="super">Comprar com Pistões</button>'
+        : '<button class="btn btn-ghost" data-action="nav-pistons">Faltam '+num(superPrice-state.pistons)+' 🔩 · Comprar Pistões</button>')
+  +   '</div></section>'
   + '</div>'
+  + pistonSectionHTML()
   + '<h2 class="section-title">Usar Pistões no jogo</h2>'
   + '<p class="section-sub">Outros jeitos de gastar Pistão sem sair do ritmo:</p>'
   + '<div class="spend-grid">'
   + '<article class="card spend-card"><h3>🔄 Trocar cliente</h3><p>Na tela de Vendas: troca o cliente sem perder o combo e sem mandar ele pro chat. Sem limite diário — mas cada troca no mesmo dia custa o dobro da anterior.</p><button class="btn btn-ghost" data-action="nav" data-view="vendas">'+num(swapCost())+' 🔩 · ir pra Vendas</button></article>'
-  + '<article class="card spend-card"><h3>📦 Baús com Pistões</h3><p>Todos os baús abrem com Pistões: Comum '+num(CHESTS.comum.pistonPrice)+' · Raro '+num(CHESTS.raro.pistonPrice)+' · Épico '+num(CHESTS.epico.pistonPrice)+' · Lendário '+num(CHESTS.lendario.pistonPrice)+' 🔩. Chance de carro com pity garantido.</p><button class="btn '+(state.pistons>=CHESTS.comum.pistonPrice?"btn-gold":"btn-ghost")+'" data-action="buy-chest-pistons" data-tier="comum" '+(state.pistons>=CHESTS.comum.pistonPrice?"":"disabled")+'>'+num(CHESTS.comum.pistonPrice)+' 🔩 · abrir o Comum</button></article>'
+  + '<article class="card spend-card"><h3>📦 Baús com Pistões</h3><p>Todos os baús abrem com Pistões: Comum '+num(CHESTS.comum.pistonPrice)+' · Raro '+num(CHESTS.raro.pistonPrice)+' · Épico '+num(CHESTS.epico.pistonPrice)+' · Lendário '+num(CHESTS.lendario.pistonPrice)+' 🔩. Chance de carro com pity garantido.</p>'+(state.pistons>=CHESTS.comum.pistonPrice
+        ? '<button class="btn btn-gold" data-action="buy-chest-pistons" data-tier="comum">'+num(CHESTS.comum.pistonPrice)+' 🔩 · abrir o Comum</button>'
+        : '<button class="btn btn-ghost" data-action="nav-pistons">Faltam '+num(CHESTS.comum.pistonPrice-state.pistons)+' 🔩 · Comprar Pistões</button>')+'</article>'
   + (function(){ var nx=couponNext(), pct=state.couponPct||0;
       return '<article class="card spend-card"><h3>🏷️ Cupom do Mercado'+(pct?' −'+pct+'% ativo':'')+'</h3><p>'
         + (pct?'<b style="color:#15803d">Cupom de −'+pct+'% ativo</b> pra próxima compra com caixa. ':"Desconto extra na próxima compra de carro com caixa. ")
         + (nx?'Suba o cupom pra <b>−'+nx.pct+'%</b> por '+num(nx.cost)+' 🔩.':'Cupom máximo alcançado 👑')
-        + '</p><button class="btn '+(nx&&state.pistons>=nx.cost?"btn-gold":"btn-ghost")+'" data-action="buy-coupon" '+((!nx||state.pistons<nx.cost)?"disabled":"")+'>'
-        + (nx?num(nx.cost)+' 🔩 · cupom −'+nx.pct+'%':"✓ Cupom máximo")+'</button></article>'; })()
-  + '<article class="card spend-card"><h3>⏩ Turno extra da equipe</h3><p>'+(benefits().employees>0?"Sua equipe rende +2h de vendas na hora. Pode repetir — cada turno no mesmo dia custa o dobro.":"Com funcionários (Completo/Magnata ou moeda), pague turnos extras de +2h de renda.")+'</p><button class="btn '+(benefits().employees>0&&state.pistons>=empBoostCost()?"btn-gold":"btn-ghost")+'" data-action="emp-boost" '+((benefits().employees>0&&state.pistons>=empBoostCost())?"":"disabled")+'>'+num(empBoostCost())+' 🔩 · acelerar equipe</button></article>'
+        + '</p>'
+        + (!nx ? '<button class="btn btn-ghost" disabled>✓ Cupom máximo</button>'
+          : state.pistons>=nx.cost ? '<button class="btn btn-gold" data-action="buy-coupon">'+num(nx.cost)+' 🔩 · cupom −'+nx.pct+'%</button>'
+          : '<button class="btn btn-ghost" data-action="nav-pistons">Faltam '+num(nx.cost-state.pistons)+' 🔩 · Comprar Pistões</button>')
+        + '</article>'; })()
+  + '<article class="card spend-card"><h3>⏩ Turno extra da equipe</h3><p>'+(benefits().employees>0?"Sua equipe rende +2h de vendas na hora. Pode repetir — cada turno no mesmo dia custa o dobro.":"Com funcionários (Completo/Magnata ou moeda), pague turnos extras de +2h de renda.")+'</p>'+(benefits().employees<=0
+        ? '<button class="btn btn-ghost" disabled>'+num(empBoostCost())+' 🔩 · acelerar equipe</button>'
+        : state.pistons>=empBoostCost()
+          ? '<button class="btn btn-gold" data-action="emp-boost">'+num(empBoostCost())+' 🔩 · acelerar equipe</button>'
+          : '<button class="btn btn-ghost" data-action="nav-pistons">Faltam '+num(empBoostCost()-state.pistons)+' 🔩 · Comprar Pistões</button>')+'</article>'
   + '<article class="card spend-card"><h3>🔥 Reacender interesse no chat</h3><p>No chat, devolve +25 de interesse pra um cliente esfriando. Repetir na mesma conversa custa o dobro a cada vez.</p><button class="btn btn-ghost" data-action="nav" data-view="chat">a partir de 300 🔩 · ir pro Chat</button></article>'
   + '<article class="card spend-card"><h3>🎯 Lance no consórcio</h3><p>Na aba Consórcio, um lance aumenta a chance de contemplação da carta no próximo sorteio.</p><button class="btn btn-ghost" data-action="chat-tab-goto" data-tab="consorcio">400 🔩 · ver consórcio</button></article>'
   + '</div></div>';
 }
 function viewPremium(){
   var hero = '<section class="premium-hero"><img src="'+PHOTO_OURO+'" alt="Carro de luxo dourado em showroom">'
-    + '<div class="ph-in"><span class="chip gold">🛍️ Loja Turbo · Boosts, Pacotes, Moedas e Baús</span>'
-    + '<h2>Quem paga,<br><em>manda no pátio.</em></h2>'
+    + '<div class="ph-in"><span class="chip gold">🛍️ Loja Turbo · Pistões, Boosts, Pacotes, Moedas e Baús</span>'
+    + '<h2>Quem é Premium,<br><em>manda no pátio.</em></h2>'
     + '<p>Você já vendeu '+num(state.stats.sold)+' carros, é <b>'+esc(myRank().name)+'</b> e está na liga '+leagueOf(patrimony()).name+'. O grátis é divertido e completo — os pacotes são poder, velocidade e status. Seu plano atual: <b>'+esc(planLabel())+'</b>'+(state.supporter?' · 💙 Apoiador':"")+'.</p>'
     + '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px">'
     +   '<span class="coin-price" style="color:#ffd94d"><span class="coin-ico">T</span> '+num(state.coins||0)+' Moedas Turbo</span>'
     +   '<span style="color:#cfe6d2;font-weight:700">· '+num(state.pistons)+' 🔩 Pistões · '+state.ipva+' IPVA · '+state.superLucro+' Super Lucro · '+chestTotal()+' baú(s)</span>'
     +   (testActive()?'<span class="test-chip">⏱️ Teste Completo ativo · <span data-test-countdown>'+fmtCountdown(state.testUntil-Date.now())+'</span></span>':"")
     + '</div>'
-    + '<div class="shop-shortcuts"><button data-action="goto-anchor" data-anchor="boostsSection">🔩 Boosts com Pistões</button>'
+    + '<div class="shop-shortcuts"><button data-action="goto-anchor" data-anchor="pistonsSection">🔩 Comprar Pistões · a partir de R$ 2,90</button>'
+    + '<button data-action="goto-anchor" data-anchor="boostsSection">🧾 Boosts com Pistões</button>'
     + '<button data-action="goto-anchor" data-anchor="plansSection">👑 Pacotes</button>'
     + '<button data-action="goto-anchor" data-anchor="coinsSection">🪙 Moedas Turbo</button>'
     + '<button data-action="goto-anchor" data-anchor="chestsSection">🧰 Baús</button></div>'
     + '</div></section>';
-  var plans = '<div id="plansSection"><h2 class="section-title">Pacotes</h2>'
+  var plans = '<div id="plansSection"><h2 class="section-title">Pacotes Premium</h2>'
+    + '<div class="slogan-strip"><b>Quem é Premium, <em>manda no pátio.</em></b><span>👑 Completo e Completão Magnata: o jogo inteiro sem cadeados, pagamento único.</span></div>'
     + '<p class="section-sub">Pagamento único, benefícios permanentes. Upgrade cobra <b>só a diferença de preço</b> e entrega <b>só a diferença da recompensa</b> — subir degrau a degrau rende o mesmo que ir direto. Raridade também pede patente: o pacote reduz a exigência da sua raridade em uma patente.</p>'
     + '<div class="plan-grid">'+["apoio","essencial","completo","magnata"].map(planCardHTML).join("")+'</div></div>';
   var coinPacks = COIN_PACKS.map(function(p,i){
@@ -5347,7 +5796,7 @@ function viewPremium(){
     + '</section>';
   return viewHead("premium") + billAlertHTML() + hero + boostSectionHTML() + plans + ofertasCard
   + '<h2 class="section-title">Grátis × Pacotes</h2>'
-  + '<p class="section-sub">O grátis desbloqueia jogando e progride num ritmo bom. Quem paga tem tudo na hora — e mais forte. <small>*Entrega única cumulativa: no upgrade cai só a diferença.</small></p>'
+  + '<p class="section-sub">O grátis desbloqueia jogando e progride num ritmo bom. Quem é Premium tem tudo na hora — e mais forte. <small>*Entrega única cumulativa: no upgrade cai só a diferença.</small></p>'
   + matrixHTML() + coins + '<div id="chestsSection">'+chestSectionHTML()+'</div>';
 }
 /* checkout simulado (placeholder ate conectar a Cakto) */
@@ -5360,6 +5809,13 @@ function openCheckout(kind,id){
   }else if(kind==="ofertas"){
     title="💌 Ofertas no Estoque"; price="R$ 5,00";
     desc="Cada carro do seu estoque recebe ofertas de compradores com prazo: aceite, recuse ou negocie no slider (Pix, cartão, financiamento e consórcio conforme seu acesso). Pra sempre, sem mensalidade.";
+  }else if(kind==="pistons"){
+    var pp=PISTON_PACKS[id];
+    title="🔩 "+num(pistonPackTotal(pp))+" Pistões · "+pp.name; price=brl(pp.price);
+    desc=num(pp.base)+" Pistões"
+      +(pp.bonus?" + "+num(pp.bonus)+" de bônus (+"+Math.round(pp.bonus/pp.base*100)+"%)":"")
+      +(pistonExtrasLabel(pp)?" + "+pistonExtrasLabel(pp):"")
+      +". Cai na conta na hora, pra boosts, troca de cliente, cupons, turnos extras e baús.";
   }else{
     var pack=COIN_PACKS[id]; title="🪙 "+pack.coins+" Moedas Turbo"; price=pack.price; desc=pack.label+".";
   }
@@ -5415,7 +5871,7 @@ function grantPlan(id){
   burst(window.innerWidth/2,window.innerHeight*0.38);
   openSheet('<div class="celebrate"><span class="big-ico">'+plan.icon+'</span>'
     + '<span class="chip gold">'+esc(plan.name)+' liberado!</span>'
-    + '<h2>Agora você manda no pátio 😎</h2>'
+    + '<h2>Quem é Premium, manda no pátio. 😎</h2>'
     + (Object.keys(reward).length
         ? '<p>Entrega única já caiu na conta'+(plan.tier>1?" (no upgrade, só a diferença)":"")+':</p>'
           + '<div class="reward-num" style="font-size:clamp(22px,5.2vw,34px)">'+esc(rewardLabel(reward))+'</div>'
@@ -6156,6 +6612,7 @@ function viewChat(){
 /* ================= render principal ================= */
 var RENDERERS = {vendas:viewVendas,chat:viewChat,mercado:viewMercado,estoque:viewEstoque,loja:viewLoja,premios:viewPremios,conquistas:viewConquistas,ranking:viewRanking,convite:viewConvite,premium:viewPremium};
 function render(){
+  document.body.setAttribute("data-view",currentView);
   syncChatInterest();
   renderChrome();
   document.getElementById("view").innerHTML =
@@ -6347,8 +6804,12 @@ function renderNego(){
     + '</div>'
     + ((state.ipva<=0||state.superLucro<=0)
         ? '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px">'
-          + (state.ipva<=0?'<button class="btn btn-gold" data-action="buy-boost-single" data-kind="ipva" '+(state.pistons>=boostSinglePrice("ipva")?"":"disabled")+'>🧾 Comprar 1 IPVA · '+num(boostSinglePrice("ipva"))+' 🔩</button>':"")
-          + (state.superLucro<=0?'<button class="btn btn-gold" data-action="buy-boost-single" data-kind="super" '+(state.pistons>=boostSinglePrice("super")?"":"disabled")+'>🚀 Comprar 1 Super Lucro · '+num(boostSinglePrice("super"))+' 🔩</button>':"")
+          + (state.ipva<=0?(state.pistons>=boostSinglePrice("ipva")
+              ? '<button class="btn btn-gold" data-action="buy-boost-single" data-kind="ipva">🧾 Comprar 1 IPVA · '+num(boostSinglePrice("ipva"))+' 🔩</button>'
+              : '<button class="btn btn-ghost" data-action="nav-pistons">🧾 Faltam '+num(boostSinglePrice("ipva")-state.pistons)+' 🔩 pro IPVA · Comprar Pistões</button>'):"")
+          + (state.superLucro<=0?(state.pistons>=boostSinglePrice("super")
+              ? '<button class="btn btn-gold" data-action="buy-boost-single" data-kind="super">🚀 Comprar 1 Super Lucro · '+num(boostSinglePrice("super"))+' 🔩</button>'
+              : '<button class="btn btn-ghost" data-action="nav-pistons">🚀 Faltam '+num(boostSinglePrice("super")-state.pistons)+' 🔩 pro Super Lucro · Comprar Pistões</button>'):"")
           + '<span style="align-self:center;color:var(--muted);font-weight:700;font-size:13px">Saldo: '+num(state.pistons)+' 🔩 · pacote com 10 sai mais barato na Loja Turbo</span></div>'
         : "")
     + '<div class="deal-summary" id="dealSummary"></div>'
@@ -6555,8 +7016,8 @@ function collectCelebrations(){
   var sections=taken.map(function(item){
     if(item.kind==="offer"){
       return '<section class="bundle-item bundle-paywall"><div class="celebrate"><span class="big-ico">👑</span>'
-        + '<span class="chip gold">Loja Turbo</span><h2>Você está voando. Imagina sem cadeados?</h2>'
-        + '<p>Épicos, consórcio, chat ilimitado, ofertas no estoque e funcionários — a partir de <b>R$ 5,00</b>, pagamento único.</p>'
+        + '<span class="chip gold">Loja Turbo</span><h2>Quem é Premium, manda no pátio. 👑</h2>'
+        + '<p>Você está voando — imagina sem cadeados? Épicos, consórcio, chat ilimitado, ofertas no estoque e funcionários — a partir de <b>R$ 5,00</b>, pagamento único.</p>'
         + '<button class="btn btn-gold" style="padding:14px 28px" data-action="nav" data-view="premium">Ver pacotes, moedas e baús →</button>'
         + '<button class="btn btn-ghost" style="width:100%;margin-top:10px" data-action="offer-snooze">Continuar no grátis por enquanto</button></div></section>';
     }
@@ -6882,7 +7343,7 @@ function queueOfferModal(){
   queueModal('<div style="position:relative;overflow:hidden;border-radius:20px;margin:-6px -6px 16px">'
     + '<img src="'+PHOTO_OURO+'" alt="Carro de luxo dourado em showroom" style="width:100%;height:190px;object-fit:cover;display:block">'
     + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(7,20,13,.88));display:flex;align-items:flex-end;padding:18px">'
-    + '<div><span class="chip gold">🛍️ Loja Turbo · Pacotes a partir de R$ 5,00</span><h2 style="color:#fff;margin:8px 0 0;font-size:29px;line-height:1.05">Você está voando.<br>Imagina sem cadeados?</h2></div></div></div>'
+    + '<div><span class="chip gold">🛍️ Loja Turbo · Pacotes a partir de R$ 5,00</span><h2 style="color:#fff;margin:8px 0 0;font-size:29px;line-height:1.05">Quem é Premium,<br><span style="color:var(--lime)">manda no pátio.</span></h2><p style="color:#d9f2dc;font-weight:700;margin:7px 0 0;font-size:14px">Você está voando — imagina sem cadeados?</p></div></div></div>'
     + '<div class="pick-list">'+rows+'</div>'
     + '<button class="btn btn-lime" style="width:100%;padding:16px;font-size:16.5px" data-action="nav" data-view="premium">Ver pacotes, moedas e baús →</button>'
     + '<button class="btn btn-ghost" style="width:100%;margin-top:10px" data-action="offer-snooze">Continuar no grátis por enquanto</button>'
@@ -7624,7 +8085,7 @@ document.addEventListener("click",function(e){
   else if(action==="buy-boost"){
     var kind = btn.getAttribute("data-kind");
     var cost = boostPackPrice(kind);
-    if(state.pistons < cost){ toast("Pistões insuficientes","Você tem "+num(state.pistons)+" 🔩 e precisa de "+num(cost)+".","bad"); sfx("error"); return; }
+    if(state.pistons < cost){ toast("Pistões insuficientes 🔩","Você tem "+num(state.pistons)+" e precisa de "+num(cost)+". Toque pra comprar Pistões a partir de R$ 2,90.","bad","nav-pistons"); sfx("error"); return; }
     state.pistons -= cost;
     if(kind==="ipva") state.ipva += 10; else state.superLucro += 10;
     sfx("coin"); confetti(24);
@@ -7647,7 +8108,7 @@ document.addEventListener("click",function(e){
   else if(action==="buy-boost-single"){
     var kindS=btn.getAttribute("data-kind");
     var costS=boostSinglePrice(kindS);
-    if(state.pistons<costS){ toast("Pistões insuficientes","Você tem "+num(state.pistons)+" 🔩 e precisa de "+num(costS)+". Diária, metas e compartilhar rendem Pistões todo dia.","bad"); sfx("error"); return; }
+    if(state.pistons<costS){ toast("Pistões insuficientes 🔩","Você tem "+num(state.pistons)+" e precisa de "+num(costS)+". Toque pra comprar Pistões a partir de R$ 2,90.","bad","nav-pistons"); sfx("error"); return; }
     state.pistons-=costS;
     if(kindS==="ipva"){ state.ipva+=1; if(nego) nego.useIpva=true; }
     else { state.superLucro+=1; if(nego) nego.useSuper=true; }
@@ -7659,7 +8120,7 @@ document.addEventListener("click",function(e){
     if(tutorial.active){ toast("Rafa, seu sócio:","Esse cliente é garantido — fecha com ele primeiro! 👉","gold"); return; }
     if(state.swapsDay!==state.day){ state.swapsDay=state.day; state.swapsToday=0; }
     var costSwap=swapCost();
-    if(state.pistons<costSwap){ toast("Pistões insuficientes","Trocar cliente agora custa "+num(costSwap)+" 🔩 (dobra a cada troca no dia) e você tem "+num(state.pistons)+".","bad","nav","premium"); sfx("error"); return; }
+    if(state.pistons<costSwap){ toast("Pistões insuficientes 🔩","Trocar cliente agora custa "+num(costSwap)+" 🔩 (dobra a cada troca no dia) e você tem "+num(state.pistons)+". Toque pra comprar Pistões.","bad","nav-pistons"); sfx("error"); return; }
     state.pistons-=costSwap; state.swapsToday=(state.swapsToday||0)+1;
     sfx("pop"); confetti(18);
     toast("🔄 Cliente trocado! (−"+num(costSwap)+" 🔩)","Combo preservado (x"+state.combo+"). Próxima troca hoje: "+num(swapCost())+" 🔩.","gold");
@@ -7668,7 +8129,7 @@ document.addEventListener("click",function(e){
   else if(action==="buy-coupon"){
     var nxCoupon=couponNext();
     if(!nxCoupon){ toast("🏷️ Cupom máximo","Você já tem o cupom de −15% ativo. Usa ele no Mercado!","gold","nav","mercado"); return; }
-    if(state.pistons<nxCoupon.cost){ toast("Pistões insuficientes","O cupom de −"+nxCoupon.pct+"% custa "+num(nxCoupon.cost)+" 🔩 e você tem "+num(state.pistons)+".","bad"); sfx("error"); return; }
+    if(state.pistons<nxCoupon.cost){ toast("Pistões insuficientes 🔩","O cupom de −"+nxCoupon.pct+"% custa "+num(nxCoupon.cost)+" 🔩 e você tem "+num(state.pistons)+". Toque pra comprar Pistões.","bad","nav-pistons"); sfx("error"); return; }
     state.pistons-=nxCoupon.cost; state.couponPct=nxCoupon.pct; state.coupon5=true;
     save(); render(); animateHUD(); sfx("coin"); confetti(30);
     toast("🏷️ Cupom de −"+nxCoupon.pct+"% ativo!","Vale na próxima compra de carro com caixa no Mercado.","gold","nav","mercado");
@@ -7677,7 +8138,7 @@ document.addEventListener("click",function(e){
     if(benefits().employees<=0){ toast("👥 Sem funcionários ainda","Completo tem 2, Magnata tem 4 — ou contrate 1 extra com Moedas Turbo.","gold","nav","premium"); return; }
     if(state.empBoostDate!==todayStr()){ state.empBoostDate=todayStr(); state.empBoostCount=0; }
     var costEmp=empBoostCost();
-    if(state.pistons<costEmp){ toast("Pistões insuficientes","O turno extra agora custa "+num(costEmp)+" 🔩 (dobra a cada turno no dia) e você tem "+num(state.pistons)+".","bad"); sfx("error"); return; }
+    if(state.pistons<costEmp){ toast("Pistões insuficientes 🔩","O turno extra agora custa "+num(costEmp)+" 🔩 (dobra a cada turno no dia) e você tem "+num(state.pistons)+". Toque pra comprar Pistões.","bad","nav-pistons"); sfx("error"); return; }
     state.pistons-=costEmp; state.empBoostCount=(state.empBoostCount||0)+1;
     var empEarned=round100(employeesRate()*2);
     state.cash+=empEarned;
@@ -7690,7 +8151,7 @@ document.addEventListener("click",function(e){
     var chestTier=btn.getAttribute("data-tier");
     var chestDef=CHESTS[chestTier];
     if(!chestDef || !chestDef.pistonPrice) return;
-    if(state.pistons<chestDef.pistonPrice){ toast("Pistões insuficientes","O "+chestDef.name+" custa "+num(chestDef.pistonPrice)+" 🔩 e você tem "+num(state.pistons)+".","bad"); sfx("error"); return; }
+    if(state.pistons<chestDef.pistonPrice){ toast("Pistões insuficientes 🔩","O "+chestDef.name+" custa "+num(chestDef.pistonPrice)+" 🔩 e você tem "+num(state.pistons)+". Toque pra comprar Pistões.","bad","nav-pistons"); sfx("error"); return; }
     state.pistons-=chestDef.pistonPrice;
     grantChest(chestTier,1,true);
     save(); render(); animateHUD(); sfx("coin"); confetti(36);
@@ -7703,7 +8164,7 @@ document.addEventListener("click",function(e){
       toast("🔥 Interesse já reacendido","Espera uns minutinhos pra reacender de novo nessa conversa.","gold"); return;
     }
     var costBoost=chatBoostCost(convB);
-    if(state.pistons<costBoost){ toast("Pistões insuficientes","Reacender interesse agora custa "+num(costBoost)+" 🔩 (dobra a cada vez na conversa) e você tem "+num(state.pistons)+".","bad","nav","premium"); sfx("error"); return; }
+    if(state.pistons<costBoost){ toast("Pistões insuficientes 🔩","Reacender interesse agora custa "+num(costBoost)+" 🔩 (dobra a cada vez na conversa) e você tem "+num(state.pistons)+". Toque pra comprar Pistões.","bad","nav-pistons"); sfx("error"); return; }
     state.pistons-=costBoost; convB.boostedAt=Date.now(); convB.boostCount=(convB.boostCount||0)+1;
     convB.interestBase=clamp(convInterest(convB)+25,0,100); convB.interestAt=Date.now(); convB.interestFrozen=false;
     chatMsg(convB,"me","Separei uma condição especial pra você fechar hoje 🔥 Olha a proposta:");
@@ -7728,6 +8189,15 @@ document.addEventListener("click",function(e){
     openCheckout("plan",planId);
   }
   else if(action==="buy-coins"){ openCheckout("coins",Number(btn.getAttribute("data-idx"))); }
+  else if(action==="buy-pistons"){ openCheckout("pistons",Number(btn.getAttribute("data-idx"))); }
+  else if(action==="nav-pistons"){
+    closeSheet(); go("premium");
+    setTimeout(function(){
+      var el=document.getElementById("pistonsSection");
+      if(el){ el.scrollIntoView({block:"start",behavior:reducedMotion()?"auto":"smooth"});
+        el.classList.remove("anchor-flash"); void el.offsetWidth; el.classList.add("anchor-flash"); }
+    },90);
+  }
   else if(action==="checkout-confirm"){
     if(!checkoutState){ closeSheet(); return; }
     var cs=checkoutState; checkoutState=null;
@@ -7740,6 +8210,27 @@ document.addEventListener("click",function(e){
         + '<span class="chip gold">Ofertas no Estoque liberadas!</span><h2>Compradores a caminho 😎</h2>'
         + '<p>Suas <b>'+activeOffers().length+' oferta(s)</b> já estão visíveis no estoque, com valor, lucro e prazo. Aceite, negocie no slider ou recuse — novas ofertas chegam com o tempo, mesmo com o jogo fechado.</p>'
         + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="estoque">Ver minhas ofertas 💌</button>'
+        + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="queue-next">Continuar na Loja</button></div>');
+      checkAchievements(false);
+    }
+    else if(cs.kind==="pistons"){
+      var pp=PISTON_PACKS[cs.id];
+      var reward={pistons:pistonPackTotal(pp)};
+      if(pp.ipva) reward.ipva=pp.ipva;
+      if(pp.super) reward.super=pp.super;
+      if(pp.chest){ reward.chest=pp.chest; reward.chestCount=1; }
+      applyReward(reward);
+      state.stats.pistonsBought=(state.stats.pistonsBought||0)+pistonPackTotal(pp);
+      save(); render(); animateHUD();
+      sfx("rankup"); confetti(110); vibrate([60,40,100]);
+      burst(window.innerWidth/2,window.innerHeight*0.38);
+      openSheet('<div class="celebrate"><span class="big-ico">🔩</span>'
+        + '<span class="chip gold">'+esc(pp.name)+' na conta!</span><h2>+'+num(pistonPackTotal(pp))+' Pistões</h2>'
+        + '<p>'+num(pp.base)+(pp.bonus?' + <b>'+num(pp.bonus)+' de bônus</b>':"")
+        + (pistonExtrasLabel(pp)?'<br>🎁 Brinde: <b>'+pistonExtrasLabel(pp)+'</b>':"")
+        + '<br>Saldo agora: <b>'+num(state.pistons)+' 🔩 Pistões</b> · '+state.ipva+' IPVA 🧾 · '+state.superLucro+' Super Lucro 🚀'
+        + (pp.chest?'<br>O '+CHESTS[pp.chest].name+' ficou guardado nos Baús da Loja 🧰':"")+'</p>'
+        + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="vendas">Usar nos boosts e vender 🚗</button>'
         + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="queue-next">Continuar na Loja</button></div>');
       checkAchievements(false);
     }
@@ -8077,7 +8568,7 @@ document.addEventListener("click",function(e){
   else if(action==="lance"){
     var carta=state.consorcios.filter(function(c){return c.id===Number(btn.getAttribute("data-id"));})[0];
     if(!carta || carta.lance) return;
-    if(state.pistons<400){ toast("Pistões insuficientes","O lance custa 400 🔩 e você tem "+num(state.pistons)+".","bad","nav","premium"); sfx("error"); return; }
+    if(state.pistons<400){ toast("Pistões insuficientes 🔩","O lance custa 400 🔩 e você tem "+num(state.pistons)+". Toque pra comprar Pistões.","bad","nav-pistons"); sfx("error"); return; }
     state.pistons-=400;
     carta.lance=true;
     var convL=convById(carta.convId);
