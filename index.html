@@ -3218,6 +3218,7 @@ function defaultState(){
     lastDaily:"", streak:0, tutorialDone:false, accountClaimed:false,
     fullAccess:false, offerSnoozeUntilSold:0, lastSeenAt:0,
     plan:"free", planPaid:0, supporter:false, testUntil:0, rankFloor:0,
+    payCodes:{}, pendingOrder:null, lastReceipt:null,
     unlocks:{consorcio:false,chat:false,ofertas:false,extraEmployees:0,themes:[]}, theme:"padrao",
     chests:{comum:0,raro:0,epico:0,lendario:0}, chestPity:{comum:0,raro:0,epico:0,lendario:0},
     collectionsClaimed:{}, shareBonusDate:"",
@@ -3466,6 +3467,13 @@ function normalizeState(s){
       }
     }
   })();
+  /* --- migracao: checkout real (codigos de resgate e pedido pendente) --- */
+  if(!s.payCodes||typeof s.payCodes!=="object"||Array.isArray(s.payCodes)) s.payCodes={};
+  Object.keys(s.payCodes).forEach(function(k){ if(typeof s.payCodes[k]!=="string") delete s.payCodes[k]; });
+  if(!s.pendingOrder||typeof s.pendingOrder!=="object"
+      ||typeof s.pendingOrder.order_id!=="string"||typeof s.pendingOrder.status_token!=="string")
+    s.pendingOrder=null;
+  if(!s.lastReceipt||typeof s.lastReceipt!=="object") s.lastReceipt=null;
   /* cliente salvo antigo: carro dos sonhos precisa atender os próprios requisitos */
   var dc = carById(s.client.desiredCarId);
   if(dc && (dc.body!==s.client.body || dc.hp<s.client.minHp || dc.year<s.client.minYear)){
@@ -3496,8 +3504,8 @@ function loadState(){
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} }
 
 /* ================= pacotes / moedas turbo / baus =================
-   Checkout ainda placeholder (aguardando links da Cakto): a compra e
-   simulada dentro do jogo, sem pagamento real. */
+   Checkout real via InfinitePay + backend (ver modulo de pagamento
+   mais abaixo): preco e liberacao sao confirmados no servidor. */
 var PLANS = {
   apoio:    {id:"apoio",tier:1,name:"Apoio ao Jogo",icon:"💙",price:5,priceLabel:"R$ 5,00",
              tag:"Pra quem quer fortalecer o jogo e sair com o pátio cheio"},
@@ -3711,6 +3719,7 @@ function scheduleNextEvent(delaySec,excludeId){
   ev.nextId=pickEventId(excludeId||null,ev.lastId);
   ev.startsAt=Date.now()+delaySec*1000;
   save(); renderEventStrip(true);
+setTimeout(checkPaymentOnBoot,700);
 }
 function eventSummaryLine(def,run){
   var parts=[];
@@ -6733,40 +6742,408 @@ function viewPremium(){
         ? '<button class="btn btn-gold" data-action="nav" data-view="estoque">Ver minhas ofertas 💌</button>'
         : '<button class="btn btn-gold" data-action="buy-ofertas">Desbloquear por R$ 5,00 →</button>')
     + '</section>';
-  return viewHead("premium") + billAlertHTML() + hero + boostSectionHTML() + plans + ofertasCard
+  return viewHead("premium") + billAlertHTML() + hero + boostSectionHTML() + plans + ofertasCard + redeemSectionHTML()
   + '<h2 class="section-title">Grátis × Pacotes</h2>'
   + '<p class="section-sub">O grátis desbloqueia jogando e progride num ritmo bom. Quem é Premium tem tudo na hora — e mais forte. <small>*Entrega única cumulativa: no upgrade cai só a diferença.</small></p>'
   + matrixHTML() + coins + '<div id="chestsSection">'+chestSectionHTML()+'</div>';
 }
-/* checkout simulado (placeholder ate conectar a Cakto) */
-var checkoutState=null;
+/* ================= checkout real (InfinitePay via backend) =================
+   Preco e liberacao sao do servidor: o jogo pede o pedido, guarda
+   order_id+status_token no save, manda pro checkout da InfinitePay e
+   confirma na volta. Nada libera por parametro de URL — so com
+   pagamento confirmado pelo backend e codigo resgatado (uso unico). */
+var PAY_API = "https://revenda-turbo-pagamentos.pedrohnp-79.workers.dev";
+var COIN_PRODUCT_IDS = ["moedas-20","moedas-55","moedas-130","moedas-320"];
+var PISTON_PRODUCT_IDS = ["pistoes-10k","pistoes-32k","pistoes-55k","pistoes-120k","pistoes-375k","pistoes-650k","pistoes-1350k"];
+var PAY_PRICES = {"pacote-apoio":500,"pacote-essencial":990,"pacote-completo":1990,"pacote-completao":2790,
+  "upgrade-apoio-essencial":490,"upgrade-apoio-completo":1490,"upgrade-apoio-magnata":2290,
+  "upgrade-essencial-completo":1000,"upgrade-essencial-magnata":1800,"upgrade-completo-magnata":800,
+  "moedas-20":490,"moedas-55":990,"moedas-130":1990,"moedas-320":3990,
+  "pistoes-10k":290,"pistoes-32k":490,"pistoes-55k":690,"pistoes-120k":990,"pistoes-375k":1990,
+  "pistoes-650k":2790,"pistoes-1350k":3990,"ofertas-estoque":500};
+var checkoutState=null, payBusy=false, payPollTimer=null, payPollCount=0;
+/* captura o retorno do checkout antes de qualquer limpeza de URL */
+var payReturn = (function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    var r={order_id:q.get("order_id")||"",order_nsu:q.get("order_nsu")||"",slug:q.get("slug")||"",
+      transaction_nsu:q.get("transaction_nsu")||"",capture_method:q.get("capture_method")||"",
+      receipt_url:q.get("receipt_url")||""};
+    return (r.order_id||r.order_nsu||r.transaction_nsu||r.slug)?r:null;
+  }catch(e){ return null; }
+})();
+function safeReceiptUrl(u){
+  try{
+    var url=new URL(String(u||""));
+    if(url.protocol!=="https:") return "";
+    var h=url.hostname.toLowerCase();
+    var ok=["infinitepay.io","infinitepay.com.br","infinitepay.com"].some(function(d){
+      return h===d||h.slice(-(d.length+1))==="."+d;
+    });
+    return ok?url.href:"";
+  }catch(e){ return ""; }
+}
+function cleanPayParams(){
+  try{
+    var q=new URLSearchParams(location.search);
+    ["order_id","order_nsu","slug","transaction_nsu","capture_method","receipt_url"].forEach(function(k){ q.delete(k); });
+    var qs=q.toString();
+    history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);
+  }catch(e){}
+}
+function payFetch(path,opts){
+  opts=opts||{};
+  var init={method:opts.method||"GET",headers:{}};
+  if(opts.body){ init.headers["Content-Type"]="application/json"; init.body=JSON.stringify(opts.body); }
+  if(opts.token) init.headers["x-status-token"]=opts.token;
+  return fetch(PAY_API+path,init).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      return {ok:res.ok,status:res.status,data:data||{}};
+    });
+  });
+}
+function payErrorText(data){
+  var code=data&&data.error;
+  if(code==="previous_code_required") return "Pra pagar só a diferença, informe o código de resgate (RT-) da compra anterior.";
+  if(code==="previous_code_invalid") return "Esse código não prova a compra anterior — confere se é o código RT- do seu pacote atual. Você também pode pagar o preço cheio.";
+  if(code==="previous_code_already_upgraded") return "Esse código já foi usado num upgrade. Use o código mais recente do seu pacote ou pague o preço cheio.";
+  if(code==="checkout_create_failed") return "A InfinitePay não respondeu agora. Tenta de novo em instantes — nenhum valor foi cobrado.";
+  if(code==="origin_not_allowed") return "Este endereço não está autorizado a vender. Abra o jogo pelo link oficial pra comprar.";
+  if(code==="invalid_code") return "Código incompleto — confere se digitou o código RT- inteiro.";
+  if(code==="code_not_found") return "Código não encontrado. Confere as letras e números e tenta de novo.";
+  if(code==="code_already_redeemed") return "Esse código já foi resgatado (uso único). Se foi você neste aparelho, o benefício já está liberado.";
+  if(code==="code_blocked") return "Esse código foi bloqueado (pagamento cancelado ou estornado).";
+  if(code==="order_not_paid") return "Pagamento ainda não confirmado. Se você acabou de pagar, espera uns instantes e tenta de novo.";
+  if(code==="order_not_found"||code==="invalid_status_token") return "Pedido não encontrado neste aparelho. Se você já pagou, insira o código de resgate nas Configurações ou na Loja Turbo.";
+  return "Sem conexão com o servidor de pagamentos. Confere sua internet e tenta de novo — seu pedido não se perde.";
+}
+function planCheckoutInfo(id){
+  var plan=PLANS[id], pay=planPriceToPay(id);
+  var fromId = PLANS[state.plan] ? state.plan : (state.supporter?"apoio":null);
+  var fullId = id==="magnata" ? "pacote-completao" : "pacote-"+id;
+  var isUpgrade = id!=="apoio" && pay<plan.price && !!fromId && PLANS[fromId].tier<plan.tier;
+  if(isUpgrade) return {productId:"upgrade-"+fromId+"-"+id, fullProductId:fullId,
+    price:pay, fullPrice:plan.price, isUpgrade:true, fromId:fromId,
+    previousCode:(state.payCodes&&state.payCodes[fromId])||""};
+  return {productId:fullId, fullProductId:fullId, price:plan.price, fullPrice:plan.price,
+    isUpgrade:false, fromId:fromId, previousCode:""};
+}
 function openCheckout(kind,id){
-  var title,price,desc;
+  var title,price,desc,info={kind:kind,id:id,productId:"",previousCode:"",isUpgrade:false,fullProductId:"",fullPrice:0};
   if(kind==="plan"){
-    var plan=PLANS[id]; title=plan.icon+" "+plan.name; price=brl(planPriceToPay(id));
+    var plan=PLANS[id], pc=planCheckoutInfo(id);
+    title=plan.icon+" "+plan.name; price=brl(pc.price);
     desc=plan.tag+". Benefícios permanentes + entrega única na liberação.";
+    info.productId=pc.productId; info.fullProductId=pc.fullProductId; info.fullPrice=pc.fullPrice;
+    info.isUpgrade=pc.isUpgrade; info.fromId=pc.fromId; info.previousCode=pc.previousCode;
   }else if(kind==="ofertas"){
-    title="💌 Ofertas no Estoque"; price="R$ 5,00";
+    title="💌 Ofertas no Estoque"; price="R$ 5,00"; info.productId="ofertas-estoque";
     desc="Cada carro do seu estoque recebe ofertas de compradores com prazo: aceite, recuse ou negocie no slider (Pix, cartão, financiamento e consórcio conforme seu acesso). Pra sempre, sem mensalidade.";
   }else if(kind==="pistons"){
     var pp=PISTON_PACKS[id];
     title="🔩 "+num(pistonPackTotal(pp))+" Pistões · "+pp.name; price=brl(pp.price);
+    info.productId=PISTON_PRODUCT_IDS[id];
     desc=num(pp.base)+" Pistões"
       +(pp.bonus?" + "+num(pp.bonus)+" de bônus (+"+Math.round(pp.bonus/pp.base*100)+"%)":"")
       +(pistonExtrasLabel(pp)?" + "+pistonExtrasLabel(pp):"")
-      +". Cai na conta na hora, pra boosts, troca de cliente, cupons, turnos extras e baús.";
+      +". Cai na conta assim que o pagamento confirmar, pra boosts, troca de cliente, cupons, turnos extras e baús.";
   }else{
-    var pack=COIN_PACKS[id]; title="🪙 "+pack.coins+" Moedas Turbo"; price=pack.price; desc=pack.label+".";
+    var pack=COIN_PACKS[id]; title="🪙 "+pack.coins+" Moedas Turbo"; price=pack.price;
+    info.productId=COIN_PRODUCT_IDS[id]; desc=pack.label+".";
   }
-  checkoutState={kind:kind,id:id};
+  info.title=title;
+  checkoutState=info;
+  var upgradeNoCode = info.isUpgrade && !info.previousCode;
   openSheet('<div class="celebrate"><span class="big-ico">🛍️</span>'
     + '<span class="chip gold">Checkout da Loja Turbo</span><h2>'+esc(title)+'</h2>'
     + '<p>'+esc(desc)+'</p>'
     + '<div class="reward-num">'+esc(price)+'</div>'
-    + '<p style="font-size:13.5px">Pagamento ainda não conectado (links da Cakto a caminho): por enquanto a compra é <b>simulada dentro do jogo</b>, sem nenhum pagamento real. Confirmando, os benefícios liberam na hora pra você testar tudo.</p>'
-    + '<button class="btn btn-gold" style="padding:16px 32px;font-size:16.5px" data-action="checkout-confirm">Confirmar simulação e liberar 🎉</button>'
+    + (info.isUpgrade
+        ? '<p style="font-size:13.5px">Upgrade pagando <b>só a diferença</b> pro seu pacote atual'
+          +(info.previousCode ? ' — usando o código da sua compra anterior guardado neste aparelho. ✓'
+            : '. Pra isso, informe o <b>código de resgate (RT-)</b> da compra anterior:')+'</p>'
+          +(upgradeNoCode
+            ? '<div class="redeem-row" style="margin:10px 0"><input class="prev-code-input" placeholder="RT-XXXX-XXXX-XXXX" aria-label="Código de resgate da compra anterior" autocomplete="off" autocapitalize="characters"></div>'
+            : '')
+        : '')
+    + '<p style="font-size:13.5px">Pagamento seguro via <b>InfinitePay</b> (Pix ou cartão). Você vai pra página de pagamento e volta pra cá — os benefícios liberam <b>automaticamente</b> quando o pagamento confirmar. Item virtual do jogo Revenda Turbo, entrega imediata após a confirmação.</p>'
+    + '<button class="btn btn-gold" style="padding:16px 32px;font-size:16.5px" data-action="checkout-pay" data-mode="main">Pagar '+esc(price)+' na InfinitePay →</button>'
+    + (upgradeNoCode
+        ? '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="checkout-pay" data-mode="full">Sem o código? Pagar preço cheio '+brl(info.fullPrice)+'</button>'
+        : '')
     + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Agora não</button></div>');
   sfx("pop");
+}
+function showPayError(msg,canRetry){
+  openSheet('<div class="celebrate"><span class="big-ico">⚠️</span><h2>Não rolou agora</h2>'
+    + '<p>'+esc(msg)+'</p>'
+    + (canRetry&&checkoutState?'<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="checkout-retry">Tentar de novo</button>':"")
+    + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Fechar</button></div>');
+  sfx("error");
+}
+function startCheckout(mode){
+  if(payBusy||!checkoutState) return;
+  var cs=checkoutState;
+  cs.lastMode=mode;
+  var productId=cs.productId, previousCode=cs.previousCode||"";
+  if(mode==="full"){ productId=cs.fullProductId; previousCode=""; }
+  if(cs.isUpgrade && mode!=="full" && !previousCode){
+    var inp=document.querySelector("#sheet .prev-code-input");
+    previousCode=inp?inp.value.trim().toUpperCase():"";
+    if(!previousCode){
+      toast("🎟️ Falta o código anterior","Informe o código RT- da compra anterior ou pague o preço cheio.","bad");
+      sfx("error"); return;
+    }
+  }
+  payBusy=true;
+  openSheet('<div class="celebrate"><span class="big-ico">⏳</span><h2>Criando seu pedido…</h2>'
+    + '<p>Um instante: estamos gerando seu link de pagamento na InfinitePay.</p></div>');
+  var body={product_id:productId};
+  if(previousCode) body.previous_code=previousCode;
+  payFetch("/orders",{method:"POST",body:body}).then(function(r){
+    payBusy=false;
+    if(!r.ok||!r.data.checkout_url){ showPayError(payErrorText(r.data),true); return; }
+    state.pendingOrder={order_id:r.data.order_id,status_token:r.data.status_token,product_id:productId,
+      label:cs.title,price_cents:r.data.price_cents,checkout_url:r.data.checkout_url,created_at:Date.now()};
+    save();
+    openSheet('<div class="celebrate"><span class="big-ico">💳</span><h2>Pedido criado!</h2>'
+      + '<p>Te levando pra página de pagamento da InfinitePay… Paga lá e volta pra cá que a gente libera na hora. 🎉</p></div>');
+    setTimeout(function(){ location.assign(r.data.checkout_url); },400);
+  }).catch(function(){
+    payBusy=false;
+    showPayError(payErrorText(null),true);
+  });
+}
+function receiptHTML(receipt){
+  if(!receipt||!receipt.code) return "";
+  return '<p style="font-size:13.5px;background:rgba(22,163,74,.10);border-radius:14px;padding:12px 14px;text-align:left">🧾 <b>Pagamento confirmado</b>'
+    +(receipt.price_cents?' · '+brl(receipt.price_cents/100):"")
+    +'<br>Seu código: <b style="letter-spacing:.5px">'+esc(receipt.code)+'</b>'
+    +'<br><small>Guarda esse código: ele prova sua compra e é ele que libera o upgrade pagando só a diferença no próximo pacote.</small>'
+    +(safeReceiptUrl(receipt.receipt_url)?'<br><a href="'+esc(safeReceiptUrl(receipt.receipt_url))+'" target="_blank" rel="noopener">Ver comprovante da InfinitePay ↗</a>':"")
+    +'</p>';
+}
+function applyGrant(grant,meta){
+  meta=meta||{};
+  var receipt={code:meta.code||"",product_name:meta.product_name||"",
+    price_cents:meta.price_cents||PAY_PRICES[meta.product_id]||0,
+    receipt_url:safeReceiptUrl(meta.receipt_url),order_id:meta.order_id||"",at:Date.now()};
+  state.lastReceipt=receipt;
+  if(grant.type==="package"){
+    if(!state.payCodes) state.payCodes={};
+    if(meta.code) state.payCodes[grant.package_id]=meta.code;
+    save();
+    if(grant.package_id!=="apoio" && PLANS[grant.package_id].tier<planTier()){
+      render(); animateHUD();
+      openSheet('<div class="celebrate"><span class="big-ico">🎟️</span>'
+        + '<span class="chip gold">Código registrado!</span><h2>Você já tem um pacote maior 😎</h2>'
+        + '<p>Seu <b>'+esc(planLabel())+'</b> continua ativo e o código do <b>'+esc(PLANS[grant.package_id].name)+'</b> ficou guardado neste aparelho.</p>'
+        + receiptHTML(receipt)
+        + '<button class="btn btn-gold" style="padding:15px 32px;font-size:16.5px" data-action="queue-next">Continuar jogando →</button></div>');
+      sfx("rankup"); confetti(60);
+      return;
+    }
+    grantPlan(grant.package_id,receiptHTML(receipt));
+    return;
+  }
+  if(grant.type==="unlock"&&grant.unlock_id==="ofertas_estoque"){
+    state.unlocks.ofertas=true;
+    save(); render(); animateHUD();
+    sfx("rankup"); confetti(100); vibrate([60,40,100]);
+    openSheet('<div class="celebrate"><span class="big-ico">💌</span>'
+      + '<span class="chip gold">Ofertas no Estoque liberadas!</span><h2>Compradores a caminho 😎</h2>'
+      + '<p>Suas <b>'+activeOffers().length+' oferta(s)</b> já estão visíveis no estoque, com valor, lucro e prazo. Aceite, negocie no slider ou recuse — novas ofertas chegam com o tempo, mesmo com o jogo fechado.</p>'
+      + receiptHTML(receipt)
+      + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="estoque">Ver minhas ofertas 💌</button>'
+      + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="queue-next">Continuar na Loja</button></div>');
+    checkAchievements(false);
+    return;
+  }
+  if(grant.type==="pistons"){
+    var reward={pistons:grant.amount};
+    if(grant.bonus_ipva) reward.ipva=grant.bonus_ipva;
+    if(grant.bonus_super) reward.super=grant.bonus_super;
+    if(grant.bonus_chest){ reward.chest=grant.bonus_chest; reward.chestCount=1; }
+    var packName="Pistões";
+    PISTON_PACKS.forEach(function(p){ if(pistonPackTotal(p)===grant.amount) packName=p.name; });
+    applyReward(reward,{noEventDouble:true});
+    state.stats.pistonsBought=(state.stats.pistonsBought||0)+grant.amount;
+    save(); render(); animateHUD();
+    sfx("rankup"); confetti(110); vibrate([60,40,100]);
+    burst(window.innerWidth/2,window.innerHeight*0.38);
+    openSheet('<div class="celebrate"><span class="big-ico">🔩</span>'
+      + '<span class="chip gold">'+esc(packName)+' na conta!</span><h2>+'+num(grant.amount)+' Pistões</h2>'
+      + '<p>Saldo agora: <b>'+num(state.pistons)+' 🔩 Pistões</b> · '+state.ipva+' IPVA 🧾 · '+state.superLucro+' Super Lucro 🚀'
+      +(grant.bonus_chest?'<br>O '+CHESTS[grant.bonus_chest].name+' ficou guardado nos Baús da Loja 🧰':"")+'</p>'
+      + receiptHTML(receipt)
+      + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="vendas">Usar nos boosts e vender 🚗</button>'
+      + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="queue-next">Continuar na Loja</button></div>');
+    checkAchievements(false);
+    return;
+  }
+  if(grant.type==="coins"){
+    state.coins=(state.coins||0)+grant.amount;
+    state.stats.coinsEarned=(state.stats.coinsEarned||0)+grant.amount;
+    save(); render(); animateHUD();
+    sfx("rankup"); confetti(90); vibrate([60,40,100]);
+    openSheet('<div class="celebrate"><span class="big-ico">🪙</span>'
+      + '<span class="chip gold">Moedas Turbo na conta!</span><h2>+'+grant.amount+' moedas</h2>'
+      + '<p>Saldo agora: <b>'+num(state.coins)+' Moedas Turbo</b>. Dá pra liberar Super Luxo no Mercado, consórcio, chat, baús e temas.</p>'
+      + receiptHTML(receipt)
+      + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="mercado">Ver carros Super Luxo 🚗</button>'
+      + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="queue-next">Continuar na Loja</button></div>');
+    checkAchievements(false);
+    return;
+  }
+  save(); render();
+  toast("🎉 Pagamento confirmado","Benefício liberado na sua conta.","gold");
+}
+function redeemCode(code,meta){
+  meta=meta||{};
+  return payFetch("/redeem",{method:"POST",body:{code:code}}).then(function(r){
+    if(!r.ok){ showPayError(payErrorText(r.data),false); return false; }
+    meta.code=code; meta.product_id=r.data.product_id;
+    meta.product_name=r.data.product_name; meta.order_id=r.data.order_id;
+    if(state.pendingOrder&&state.pendingOrder.order_id===r.data.order_id) state.pendingOrder=null;
+    applyGrant(r.data.grant,meta);
+    return true;
+  }).catch(function(){
+    showPayError(payErrorText(null),false);
+    return false;
+  });
+}
+function submitRedeemCode(){
+  var inp=document.querySelector("#sheet .pay-code-input")||document.querySelector(".pay-code-input");
+  var code=inp?inp.value.trim().toUpperCase():"";
+  if(!code){ toast("🎟️ Digite o código","É o código RT- que você recebeu ao pagar.","bad"); sfx("error"); return; }
+  if(payBusy) return;
+  payBusy=true;
+  openSheet('<div class="celebrate"><span class="big-ico">⏳</span><h2>Conferindo seu código…</h2>'
+    + '<p>Um instante: estamos validando o pagamento no servidor.</p></div>');
+  redeemCode(code,{}).then(function(){ payBusy=false; });
+}
+function redeemSectionHTML(){
+  var p=state.pendingOrder;
+  var last=state.lastReceipt;
+  return '<h2 class="section-title">🎟️ Já pagou? Inserir código</h2>'
+    + '<p class="section-sub">Pagou e fechou a tela, ou trocou de aparelho? Insere o <b>código de resgate (RT-)</b> da sua compra pra liberar o benefício aqui. Cada código vale <b>uma vez</b>.</p>'
+    + '<section class="card premium-card" style="margin-bottom:20px">'
+    + (p?'<p style="margin:0 0 12px">⏳ <b>Pedido aguardando pagamento:</b> '+esc(p.label||"Loja Turbo")
+        +(p.price_cents?' · '+brl(p.price_cents/100):"")
+        +'<br><button class="btn btn-gold" style="margin-top:10px" data-action="pay-pending">Já paguei, verificar ✓</button></p>':"")
+    + '<div class="redeem-row"><input class="pay-code-input" placeholder="RT-XXXX-XXXX-XXXX" aria-label="Código de resgate da compra" autocomplete="off" autocapitalize="characters">'
+    + '<button class="btn btn-gold" data-action="redeem-code">Resgatar código 🎟️</button></div>'
+    + (last&&last.code?'<p style="color:var(--muted);font-weight:600;font-size:13px;margin:12px 0 0">🧾 Última compra confirmada neste aparelho: <b>'+esc(last.code)+'</b>'
+        +(last.product_name?' · '+esc(last.product_name.replace("Revenda Turbo — ","")):"")+'</p>':"")
+    + '</section>';
+}
+function openPayWaitSheet(msg){
+  var p=state.pendingOrder;
+  if(!p) return;
+  openSheet('<div class="celebrate" id="payWaitSheet"><span class="big-ico">⏳</span>'
+    + '<span class="chip gold">Aguardando pagamento</span><h2>'+esc(p.label||"Seu pedido")+'</h2>'
+    + (p.price_cents?'<div class="reward-num">'+brl(p.price_cents/100)+'</div>':"")
+    + '<p>'+esc(msg||"Seu pedido está criado e guardado neste aparelho. Assim que o pagamento confirmar na InfinitePay, o benefício libera automaticamente aqui.")+'</p>'
+    + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="pay-verify">Já paguei, verificar ✓</button>'
+    + (p.checkout_url?'<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="pay-goto">Voltar pra página de pagamento 💳</button>':"")
+    + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Continuar jogando</button></div>');
+}
+function stopPayPoll(){
+  if(payPollTimer){ clearInterval(payPollTimer); payPollTimer=null; }
+  payPollCount=0;
+}
+function startPayPoll(){
+  if(payPollTimer) return;
+  payPollCount=0;
+  payPollTimer=setInterval(function(){
+    payPollCount++;
+    var sheetOpen=document.getElementById("overlay").classList.contains("open")
+      && document.getElementById("payWaitSheet");
+    if(payPollCount>36||!sheetOpen||!state.pendingOrder){ stopPayPoll(); return; }
+    verifyPendingOrder(true);
+  },5000);
+}
+function showPayWait(msg,force){
+  if(force){ openPayWaitSheet(msg); return; }
+  var p=state.pendingOrder;
+  toast("⏳ Pagamento aguardando",
+    "Seu pedido "+(p&&p.label?p.label:"")+" ainda não confirmou. Toque pra verificar.",
+    "gold","pay-pending");
+}
+function verifyPendingOrder(manual){
+  var p=state.pendingOrder;
+  if(!p||payBusy) return;
+  payBusy=true;
+  var req;
+  if(payReturn&&payReturn.transaction_nsu&&payReturn.slug
+      &&(!payReturn.order_id||payReturn.order_id===p.order_id)){
+    req=payFetch("/orders/"+encodeURIComponent(p.order_id)+"/confirm",
+      {method:"POST",token:p.status_token,
+       body:{transaction_nsu:payReturn.transaction_nsu,slug:payReturn.slug}});
+  }else{
+    req=payFetch("/orders/"+encodeURIComponent(p.order_id)+"/status",{token:p.status_token});
+  }
+  req.then(function(r){
+    payBusy=false;
+    if(!r.ok){
+      if(r.data.error==="order_not_found"||r.data.error==="invalid_status_token"){
+        stopPayPoll(); state.pendingOrder=null; save(); render();
+        showPayError(payErrorText(r.data),false);
+        return;
+      }
+      showPayWait(payErrorText(r.data),manual);
+      return;
+    }
+    var st=r.data.status;
+    if(st==="paid"&&r.data.redeem_code){
+      stopPayPoll();
+      redeemCode(r.data.redeem_code,{price_cents:r.data.price_cents,
+        receipt_url:(payReturn&&payReturn.receipt_url)||""});
+    }else if(st==="redeemed"){
+      stopPayPoll();
+      var already=state.lastReceipt&&state.lastReceipt.order_id===p.order_id;
+      state.pendingOrder=null; save(); render();
+      if(!already){
+        openSheet('<div class="celebrate"><span class="big-ico">🧾</span><h2>Pagamento confirmado!</h2>'
+          + '<p>O código desse pedido já foi resgatado. Se o benefício não apareceu neste aparelho, insere o código de resgate nas <b>Configurações</b> ou na <b>Loja Turbo</b> — ou fala com a gente com o comprovante da InfinitePay.</p>'
+          + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="queue-next">Continuar jogando →</button></div>');
+      }else if(manual){
+        toast("✓ Pagamento já liberado","Esse pedido já foi confirmado e resgatado neste aparelho.","gold");
+        closeSheet();
+      }
+    }else if(st==="canceled"||st==="refunded"||st==="failed"){
+      stopPayPoll(); state.pendingOrder=null; save(); render();
+      openSheet('<div class="celebrate"><span class="big-ico">⚠️</span><h2>Pedido '+(st==="refunded"?"estornado":"cancelado")+'</h2>'
+        + '<p>Esse pagamento não foi concluído, então nada foi liberado — e nenhum valor ficou retido. Quer tentar de novo? É só voltar na Loja Turbo.</p>'
+        + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="premium">Voltar pra Loja Turbo 🛍️</button>'
+        + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Fechar</button></div>');
+      sfx("error");
+    }else{
+      if(!document.getElementById("payWaitSheet")) showPayWait("",manual);
+      startPayPoll();
+    }
+  }).catch(function(){
+    payBusy=false;
+    showPayWait("Sem conexão pra confirmar agora. Seu pedido está guardado neste aparelho — toca em verificar quando a internet voltar.",manual);
+  });
+}
+function checkPaymentOnBoot(){
+  var p=state.pendingOrder;
+  if(payReturn){
+    cleanPayParams();
+    if(p){
+      openPayWaitSheet("Você voltou do pagamento! Confirmando com a InfinitePay pra liberar seu benefício…");
+      verifyPendingOrder(true);
+    }else{
+      openSheet('<div class="celebrate"><span class="big-ico">🧾</span><h2>Voltou do pagamento?</h2>'
+        + '<p>Não achamos o pedido guardado neste aparelho. Se você já pagou, insere o <b>código de resgate (RT-)</b> aqui pra liberar:</p>'
+        + '<div class="redeem-row" style="margin:10px 0"><input class="pay-code-input" placeholder="RT-XXXX-XXXX-XXXX" aria-label="Código de resgate da compra" autocomplete="off" autocapitalize="characters">'
+        + '<button class="btn btn-gold" data-action="redeem-code">Resgatar 🎟️</button></div>'
+        + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Continuar jogando</button></div>');
+    }
+    return;
+  }
+  if(p) verifyPendingOrder(false);
 }
 var PLAN_REWARDS = {
   apoio:{cash:120000,pistons:1000,ipva:10,super:8,coins:5,chest:"raro",chestCount:1},
@@ -6789,7 +7166,7 @@ function planRewardDelta(id){
   }
   return delta;
 }
-function grantPlan(id){
+function grantPlan(id,extraHTML){
   var plan=PLANS[id];
   var reward=planRewardDelta(id);
   if(id==="apoio"){
@@ -6817,6 +7194,7 @@ function grantPlan(id){
         : '<p>Selo e tema de Apoiador liberados! A entrega em caixa/boosts já estava incluída no seu pacote maior.</p>')
     + '<div style="text-align:left;max-width:440px;margin:0 auto"><ul style="color:var(--muted);font-weight:600;line-height:1.75;padding-left:19px">'
     + planBenefits(id).map(function(b){return '<li>'+b+'</li>';}).join("")+'</ul></div>'
+    + (extraHTML||"")
     + '<button class="btn btn-gold" style="padding:15px 32px;font-size:16.5px" data-action="queue-next">Usar meu poder →</button></div>');
   checkRanking({});
   checkAchievements(false);
@@ -8738,6 +9116,7 @@ function openSettings(){
     +   '<div class="kv"><span>Baús guardados</span><b>'+chestTotal()+' 🧰</b></div>'
     +   '<div class="kv"><span>Bônus por compartilhar hoje</span><b>'+(shareBonusReady()?"disponível 📲":"resgatado ✓ volte amanhã")+'</b></div>'
     +   '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="nav" data-view="premium">Abrir a Loja Turbo →</button></section>'
+    + redeemSectionHTML()
     + '<section class="card mini-card" style="margin-bottom:14px"><h3>🎨 Tema do jogo inteiro</h3>'
     +   '<div class="theme-grid">'+themeBtns+'</div>'
     +   '<p style="color:var(--muted);font-weight:600;font-size:13px;margin:10px 0 0">Cada tema muda paleta, fundo, cards, HUD e barra inferior na hora — e fica salvo. Tema trancado libera com o pacote correspondente ou com Moedas Turbo na Loja Turbo.</p></section>'
@@ -9220,56 +9599,12 @@ document.addEventListener("click",function(e){
         el.classList.remove("anchor-flash"); void el.offsetWidth; el.classList.add("anchor-flash"); }
     },90);
   }
-  else if(action==="checkout-confirm"){
-    if(!checkoutState){ closeSheet(); return; }
-    var cs=checkoutState; checkoutState=null;
-    if(cs.kind==="plan"){ grantPlan(cs.id); }
-    else if(cs.kind==="ofertas"){
-      state.unlocks.ofertas=true;
-      save(); render(); animateHUD();
-      sfx("rankup"); confetti(100); vibrate([60,40,100]);
-      openSheet('<div class="celebrate"><span class="big-ico">💌</span>'
-        + '<span class="chip gold">Ofertas no Estoque liberadas!</span><h2>Compradores a caminho 😎</h2>'
-        + '<p>Suas <b>'+activeOffers().length+' oferta(s)</b> já estão visíveis no estoque, com valor, lucro e prazo. Aceite, negocie no slider ou recuse — novas ofertas chegam com o tempo, mesmo com o jogo fechado.</p>'
-        + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="estoque">Ver minhas ofertas 💌</button>'
-        + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="queue-next">Continuar na Loja</button></div>');
-      checkAchievements(false);
-    }
-    else if(cs.kind==="pistons"){
-      var pp=PISTON_PACKS[cs.id];
-      var reward={pistons:pistonPackTotal(pp)};
-      if(pp.ipva) reward.ipva=pp.ipva;
-      if(pp.super) reward.super=pp.super;
-      if(pp.chest){ reward.chest=pp.chest; reward.chestCount=1; }
-      applyReward(reward,{noEventDouble:true});
-      state.stats.pistonsBought=(state.stats.pistonsBought||0)+pistonPackTotal(pp);
-      save(); render(); animateHUD();
-      sfx("rankup"); confetti(110); vibrate([60,40,100]);
-      burst(window.innerWidth/2,window.innerHeight*0.38);
-      openSheet('<div class="celebrate"><span class="big-ico">🔩</span>'
-        + '<span class="chip gold">'+esc(pp.name)+' na conta!</span><h2>+'+num(pistonPackTotal(pp))+' Pistões</h2>'
-        + '<p>'+num(pp.base)+(pp.bonus?' + <b>'+num(pp.bonus)+' de bônus</b>':"")
-        + (pistonExtrasLabel(pp)?'<br>🎁 Brinde: <b>'+pistonExtrasLabel(pp)+'</b>':"")
-        + '<br>Saldo agora: <b>'+num(state.pistons)+' 🔩 Pistões</b> · '+state.ipva+' IPVA 🧾 · '+state.superLucro+' Super Lucro 🚀'
-        + (pp.chest?'<br>O '+CHESTS[pp.chest].name+' ficou guardado nos Baús da Loja 🧰':"")+'</p>'
-        + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="vendas">Usar nos boosts e vender 🚗</button>'
-        + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="queue-next">Continuar na Loja</button></div>');
-      checkAchievements(false);
-    }
-    else{
-      var pack=COIN_PACKS[cs.id];
-      state.coins=(state.coins||0)+pack.coins;
-      state.stats.coinsEarned=(state.stats.coinsEarned||0)+pack.coins;
-      save(); render(); animateHUD();
-      sfx("rankup"); confetti(90); vibrate([60,40,100]);
-      openSheet('<div class="celebrate"><span class="big-ico">🪙</span>'
-        + '<span class="chip gold">Moedas Turbo na conta!</span><h2>+'+pack.coins+' moedas</h2>'
-        + '<p>Saldo agora: <b>'+num(state.coins)+' Moedas Turbo</b>. Dá pra liberar Super Luxo no Mercado, consórcio, chat, baús e temas.</p>'
-        + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="nav" data-view="mercado">Ver carros Super Luxo 🚗</button>'
-        + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="queue-next">Continuar na Loja</button></div>');
-      checkAchievements(false);
-    }
-  }
+  else if(action==="checkout-pay"){ startCheckout(btn.getAttribute("data-mode")||"main"); }
+  else if(action==="checkout-retry"){ startCheckout((checkoutState&&checkoutState.lastMode)||"main"); }
+  else if(action==="pay-verify"){ verifyPendingOrder(true); }
+  else if(action==="pay-goto"){ if(state.pendingOrder&&state.pendingOrder.checkout_url) location.assign(state.pendingOrder.checkout_url); }
+  else if(action==="pay-pending"){ openPayWaitSheet(""); verifyPendingOrder(true); }
+  else if(action==="redeem-code"){ submitRedeemCode(); }
   else if(action==="spend-coins"){ spendCoins(btn.getAttribute("data-kind")); }
   else if(action==="buy-chest"){ buyChest(btn.getAttribute("data-tier")); }
   else if(action==="open-chest-inv"){ openChestFlow(btn.getAttribute("data-tier"),{consume:true}); }
