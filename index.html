@@ -971,16 +971,88 @@ body.full-access .pass-btn{background:linear-gradient(180deg,#ffd94d,var(--gold)
 .collection-card .btn{width:100%;margin-top:11px}
 .collection-card.done{border:2px solid #86efac;background:linear-gradient(140deg,#f0fdf4,#fff)}
 .coin-price{font-family:"Bricolage Grotesque";font-size:24px;font-weight:800;color:#b45309}
+/* ===== temas de verdade: mudam o jogo inteiro ===== */
+body.theme-apoiador{--bg:#e8f3fe;--paper:#ffffff;--ink:#0b2c47;--muted:#3d6284;--faint:#6f93b3;
+  --deep:#075985;--deep2:#082f49;--green:#0284c7;--lime:#7dd3fc;--lime2:#38bdf8;--mint:#e0f2fe;
+  --line:#c9e4f8;--line2:#9fd0f2;--gold-bg:#e0f2fe}
 body.theme-apoiador .brand-mark{background:linear-gradient(145deg,#7dd3fc,#0369a1);box-shadow:0 10px 22px rgba(3,105,161,.4)}
-body.theme-apoiador .rank-strip{box-shadow:0 0 0 2px #38bdf8,var(--shadow-sm)}
+body.theme-apoiador .rank-strip{background:linear-gradient(90deg,#082f49,#075985 55%,#0284c7);box-shadow:0 0 0 2px #38bdf8,var(--shadow-sm)}
+body.theme-apoiador .client-card{border-color:#38bdf8}
+body.theme-apoiador .sidebar,body.theme-apoiador .topbar{background:rgba(240,249,255,.94)}
+body.theme-apoiador .bottom-nav{background:rgba(240,249,255,.97)}
+body.theme-dourado{--bg:#fdf6e0;--paper:#fffdf4;--ink:#3d2c05;--muted:#7a5c14;--faint:#a8842f;
+  --deep:#92400e;--deep2:#451a03;--green:#b45309;--lime:#ffd94d;--lime2:#f5b301;--mint:#fef3c7;
+  --line:#f3dfae;--line2:#e7c96f;--gold-bg:#fff3c4}
 body.theme-dourado .brand-mark{background:linear-gradient(145deg,#ffe27a,var(--gold));box-shadow:0 10px 22px rgba(245,179,1,.55)}
-body.theme-dourado .rank-strip{box-shadow:0 0 0 2.5px var(--gold),var(--shadow-sm)}
-body.theme-dourado .client-card{border-color:var(--gold)}
+body.theme-dourado .rank-strip{background:linear-gradient(90deg,#451a03,#92400e 55%,#b45309);box-shadow:0 0 0 2.5px var(--gold),0 0 26px rgba(245,179,1,.45)}
+body.theme-dourado .client-card{border-color:var(--gold);box-shadow:0 18px 44px rgba(245,179,1,.28)}
+body.theme-dourado .sidebar,body.theme-dourado .topbar{background:rgba(255,251,235,.95)}
+body.theme-dourado .bottom-nav{background:rgba(255,251,235,.97)}
+body.theme-dourado .card{box-shadow:0 10px 28px rgba(180,83,9,.13)}
+body.theme-neon{--bg:#070714;--paper:#15152e;--ink:#f4f4ff;--muted:#b9b9dd;--faint:#8f8fc0;
+  --deep:#4c1d95;--deep2:#160a33;--green:#22d3ee;--lime:#a5f3fc;--lime2:#22d3ee;--mint:#1e1b4b;
+  --line:#2b2760;--line2:#4338ca;--gold:#f0abfc;--gold-bg:#2a1450;
+  --shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 8px 22px rgba(0,0,0,.45)}
+body.theme-magnata{--bg:#12081f;--paper:#201136;--ink:#fff7e6;--muted:#d9c8f2;--faint:#a98fd0;
+  --deep:#581c87;--deep2:#2a0a4a;--green:#f5b301;--lime:#ffd94d;--lime2:#f5b301;--mint:#2e1065;
+  --line:#3d2166;--line2:#6d28d9;--gold:#ffd94d;--gold-bg:#33175c;
+  --shadow:0 18px 44px rgba(0,0,0,.55);--shadow-sm:0 8px 22px rgba(0,0,0,.45)}
 body.theme-neon .brand-mark{background:linear-gradient(145deg,#22d3ee,#a855f7);box-shadow:0 10px 24px rgba(168,85,247,.5)}
-body.theme-neon .rank-strip{box-shadow:0 0 0 2.5px #a855f7,0 0 26px rgba(34,211,238,.45)}
+body.theme-neon .rank-strip{background:linear-gradient(90deg,#160a33,#4c1d95 55%,#0e7490);box-shadow:0 0 0 2.5px #a855f7,0 0 26px rgba(34,211,238,.45)}
 body.theme-neon .pass-btn{background:linear-gradient(90deg,#164e63,#581c87);color:#a5f3fc}
 body.theme-magnata .brand-mark{background:linear-gradient(145deg,#f0abfc,#7c3aed 55%,#f5b301);box-shadow:0 10px 26px rgba(124,58,237,.55)}
-body.theme-magnata .rank-strip{box-shadow:0 0 0 3px #a855f7,0 0 30px rgba(245,179,1,.5)}
+body.theme-magnata .rank-strip{background:linear-gradient(90deg,#2a0a4a,#581c87 55%,#92400e);box-shadow:0 0 0 3px #f5b301,0 0 30px rgba(245,179,1,.55)}
+body.theme-magnata .hud{box-shadow:0 0 0 2.5px #f5b301,0 0 24px rgba(245,179,1,.4)}
+body.theme-magnata .client-card{border:3px solid #f5b301;box-shadow:0 0 0 2px #581c87,0 20px 48px rgba(245,179,1,.35)}
+body.theme-magnata .avatar{border:3px solid #f5b301;box-shadow:0 0 16px rgba(245,179,1,.65)}
+body.theme-magnata .sidebar{border-right:2.5px solid #f5b301}
+body.theme-magnata .bottom-nav{border-top:2.5px solid #f5b301}
+/* superficies claras hardcoded viram escuras nos temas escuros */
+body.theme-neon .sidebar,body.theme-magnata .sidebar{background:rgba(16,12,38,.96)}
+body.theme-neon .topbar,body.theme-magnata .topbar{background:rgba(10,8,28,.92)}
+body.theme-neon .bottom-nav,body.theme-magnata .bottom-nav{background:rgba(14,10,34,.97)}
+body.theme-neon .search-box,body.theme-magnata .search-box,
+body.theme-neon .icon-btn,body.theme-magnata .icon-btn,
+body.theme-neon .hud,body.theme-magnata .hud,
+body.theme-neon .search,body.theme-magnata .search,
+body.theme-neon .select,body.theme-magnata .select,
+body.theme-neon .tabs button,body.theme-magnata .tabs button,
+body.theme-neon .filter-chips button,body.theme-magnata .filter-chips button,
+body.theme-neon .toggle,body.theme-magnata .toggle,
+body.theme-neon .pick,body.theme-magnata .pick,
+body.theme-neon .slider-box,body.theme-magnata .slider-box,
+body.theme-neon .conv-item,body.theme-magnata .conv-item,
+body.theme-neon .ladder-row,body.theme-magnata .ladder-row,
+body.theme-neon .quick-replies button,body.theme-magnata .quick-replies button,
+body.theme-neon .sheet-close,body.theme-magnata .sheet-close,
+body.theme-neon .guide .bubble,body.theme-magnata .guide .bubble{background:var(--paper);color:var(--ink)}
+body.theme-neon .sheet,body.theme-magnata .sheet{background:linear-gradient(180deg,var(--paper),var(--bg))}
+body.theme-neon .nav button,body.theme-magnata .nav button{color:var(--muted)}
+body.theme-neon .nav button.active,body.theme-magnata .nav button.active{color:var(--ink)}
+body.theme-neon .client-card,body.theme-magnata .client-card{background:linear-gradient(160deg,var(--paper),var(--mint))}
+body.theme-neon .req-panel,body.theme-magnata .req-panel,
+body.theme-neon .info-chip,body.theme-magnata .info-chip{background:rgba(255,255,255,.07);color:var(--ink);border-color:var(--line2)}
+body.theme-neon .goal-pill,body.theme-magnata .goal-pill{background:var(--paper);color:var(--ink)}
+body.theme-neon .btn-ghost,body.theme-magnata .btn-ghost{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--line2)}
+body.theme-neon .btn-deep,body.theme-magnata .btn-deep{color:#fff}
+body.theme-neon .profit-pos,body.theme-magnata .profit-pos{color:#4ade80!important}
+body.theme-neon .change.up,body.theme-magnata .change.up{color:#4ade80}
+body.theme-neon .slider-box output,body.theme-magnata .slider-box output{color:var(--lime)}
+body.theme-neon .toast,body.theme-magnata .toast{border-color:var(--line2)}
+body.theme-neon .settings-btn,body.theme-magnata .settings-btn,
+body.theme-neon .account-btn,body.theme-magnata .account-btn{color:var(--ink)}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.theme-card{display:grid;gap:7px;text-align:left;padding:12px;border-radius:16px;border:2.5px solid var(--line);
+  background:var(--paper);color:var(--ink);transition:all .16s}
+.theme-card:hover{transform:translateY(-2px);border-color:var(--line2)}
+.theme-card.active{border-color:var(--green);box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.theme-card .swatch{height:44px;border-radius:11px;border:1.5px solid rgba(0,0,0,.14);display:grid;place-items:center;font-size:22px}
+.theme-card b{font-size:14.5px;line-height:1.2}
+.theme-card small{color:var(--muted);font-weight:650;font-size:12px;line-height:1.4}
+.theme-card .t-state{font-weight:900;font-size:12px}
+@media(max-width:760px){.theme-grid{grid-template-columns:1fr 1fr;gap:8px}.theme-card{padding:10px}.theme-card .swatch{height:38px}}
+.test-event-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.test-event-grid .btn{padding:12px 10px;font-size:13.5px}
 body.theme-magnata .client-card{border-color:#c084fc}
 body.theme-magnata .pass-btn{background:linear-gradient(90deg,#581c87,#b45309);color:#fff7d6}
 .supporter-tag{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(180deg,#bae6fd,#38bdf8);color:#082f49;font-size:10.5px;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:2px 9px;text-transform:uppercase;white-space:nowrap}
@@ -1921,6 +1993,134 @@ button,.gift-box{-webkit-user-select:none;user-select:none;-webkit-touch-callout
   .plan-card .p-slogan{font-size:15px;margin-bottom:7px}
 }
 
+/* ============ EVENTOS RELÂMPAGO ============ */
+.rank-strip{flex:1 1 480px;min-width:min(480px,100%)}
+.rank-strip{flex:1.15 1 380px}
+.event-strip{--ev:#16a34a;--ev2:#0b3d27;flex:1 1 380px;min-width:min(330px,100%);position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:11px;text-align:left;border:2px solid var(--ev);border-radius:16px;
+  padding:7px 13px 10px;background:linear-gradient(115deg,var(--ev2),var(--ev) 130%);color:#fff;
+  box-shadow:0 10px 26px rgba(11,61,39,.28);transition:transform .16s;min-height:54px}
+.event-strip:hover{transform:translateY(-1px)} .event-strip:active{transform:scale(.985)}
+.event-strip .es-ico{font-size:27px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));animation:floaty 2.2s ease-in-out infinite}
+.event-strip .es-main{flex:1;min-width:0;position:relative;z-index:1}
+.event-strip .es-main b.es-short{display:none}
+.event-strip .es-main b{display:block;font-family:"Bricolage Grotesque";font-size:16.5px;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.event-strip .es-main small{display:block;color:rgba(255,255,255,.86);font-weight:700;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.event-strip .es-time{flex:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:27px;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.event-strip .es-cta{flex:none;background:#fff;color:var(--ev2);font-weight:900;font-size:12.5px;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.event-strip .es-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.22)}
+.event-strip .es-bar i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.event-strip.soon{animation:eventSoon .8s ease-in-out infinite}
+.event-strip.live{animation:eventLivePulse .9s ease-in-out infinite}
+.event-strip.live .es-time{font-size:34px}
+.event-strip.urgent{animation:eventUrgent .42s ease-in-out infinite}
+@keyframes eventSoon{0%,100%{box-shadow:0 10px 26px rgba(11,61,39,.28)}50%{box-shadow:0 0 0 5px rgba(255,217,77,.55),0 12px 30px rgba(11,61,39,.4)}}
+@keyframes eventLivePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+@keyframes eventUrgent{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.03);filter:brightness(1.22)}}
+.bf-tag{position:absolute;bottom:10px;left:10px;z-index:2;background:#101410;color:#ffd94d;border:1.5px solid #ffd94d;font-weight:900;font-size:12px;border-radius:999px;padding:5px 11px;animation:pulseGlow 1.2s infinite}
+.bf-chip{display:inline-block;background:#101410;color:#ffd94d;font-weight:900;font-size:11px;border-radius:999px;padding:3px 9px;vertical-align:2px}
+#eventGlow{position:fixed;inset:0;z-index:72;pointer-events:none;opacity:0;transition:opacity .35s;
+  box-shadow:inset 0 0 0 3px var(--event-color,#16a34a),inset 0 0 54px var(--event-color,#16a34a)}
+#eventGlow::before,#eventGlow::after{content:"";position:absolute;top:0;bottom:0;width:56px;opacity:.55}
+#eventGlow::before{left:0;background:linear-gradient(90deg,var(--event-color,#16a34a),transparent);animation:sirenA .7s ease-in-out infinite alternate}
+#eventGlow::after{right:0;background:linear-gradient(-90deg,#fff3cf,transparent);animation:sirenB .7s ease-in-out infinite alternate}
+body.event-live #eventGlow{opacity:.75;animation:glowPulse 1.1s ease-in-out infinite}
+body.event-urgent #eventGlow{opacity:1;animation-duration:.45s}
+@keyframes glowPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
+@keyframes sirenA{from{opacity:.12}to{opacity:.65}}
+@keyframes sirenB{from{opacity:.65}to{opacity:.12}}
+#eventParticles{position:fixed;inset:0;z-index:138;pointer-events:none;overflow:hidden}
+.event-particle{position:absolute;top:-9vh;pointer-events:none;will-change:transform,opacity;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:eventFall linear both}
+.event-particle.tag{background:#101410;color:#ffd94d;border:2px solid #ffd94d;border-radius:9px;
+  padding:4px 9px;font-family:"Bricolage Grotesque";font-weight:800;white-space:nowrap}
+@keyframes eventFall{0%{transform:translate3d(0,-6vh,0) rotate(-14deg);opacity:0}
+  8%{opacity:1}88%{opacity:1}100%{transform:translate3d(var(--drift,0px),112vh,0) rotate(300deg);opacity:0}}
+#eventCountdown{position:fixed;inset:0;z-index:150;display:none;place-items:center;pointer-events:none;text-align:center}
+#eventCountdown.show{display:grid}
+#eventCountdown .ec-num{font-family:"Bricolage Grotesque";font-weight:800;font-size:min(38vw,240px);line-height:.9;color:#fff;
+  text-shadow:0 0 0 #fff,0 14px 50px rgba(0,0,0,.5),0 0 90px var(--event-color,#16a34a);animation:countPop .92s cubic-bezier(.2,1.4,.3,1) both}
+#eventCountdown .ec-name{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(20px,5vw,38px);color:#fff;
+  background:var(--event-color,#16a34a);display:inline-block;border-radius:999px;padding:8px 22px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+@keyframes countPop{0%{transform:scale(2.1);opacity:0}28%{transform:scale(1);opacity:1}78%{transform:scale(.94);opacity:1}100%{transform:scale(.82);opacity:0}}
+#eventOpening{position:fixed;inset:0;z-index:151;display:none;place-items:center;pointer-events:none;padding:18px}
+#eventOpening.show{display:grid}
+#eventOpening .eo-band{width:min(980px,100%);text-align:center;color:#fff;border-radius:28px;padding:30px 24px 26px;
+  background:linear-gradient(120deg,var(--ev2,#0b3d27),var(--ev,#16a34a) 75%,var(--ev2,#0b3d27));
+  border:3px solid rgba(255,255,255,.75);box-shadow:0 34px 90px rgba(0,0,0,.5),0 0 90px var(--ev,#16a34a);
+  animation:openingBand 1.55s cubic-bezier(.16,1.25,.3,1) both;position:relative;overflow:hidden}
+#eventOpening .eo-band::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);
+  background-size:220% 100%;animation:shimmer 1.1s linear infinite;pointer-events:none}
+#eventOpening .eo-ico{font-size:clamp(52px,11vw,92px);line-height:1;display:block;animation:popIn .55s cubic-bezier(.2,1.5,.3,1) both}
+#eventOpening .eo-kicker{font-weight:900;letter-spacing:.24em;font-size:12px;text-transform:uppercase;opacity:.92}
+#eventOpening h2{margin:4px 0 6px;font-size:clamp(34px,8.5vw,72px);line-height:.98;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+#eventOpening p{margin:0 auto;max-width:640px;font-weight:800;font-size:clamp(15px,3.6vw,21px);line-height:1.4}
+#eventOpening .eo-cta{display:inline-block;margin-top:14px;background:#fff;color:var(--ev2,#0b3d27);font-weight:900;border-radius:999px;padding:10px 20px;font-size:16px}
+@keyframes openingBand{0%{transform:translateX(-112%) rotate(-2.5deg) scale(.92);opacity:0}
+  22%{transform:translateX(0) rotate(0) scale(1.03);opacity:1}30%{transform:scale(1)}
+  82%{transform:scale(1);opacity:1}100%{transform:translateY(-26px) scale(.96);opacity:0}}
+#eventSummary{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,150%);z-index:76;width:min(560px,calc(100vw - 24px));color:#fff;border-radius:20px;
+  padding:16px 18px;background:linear-gradient(120deg,var(--ev2,#0b3d27),var(--ev,#16a34a) 135%);
+  border:2.5px solid rgba(255,255,255,.8);box-shadow:0 26px 60px rgba(0,0,0,.42);
+  transition:transform .5s cubic-bezier(.2,1.25,.3,1),opacity .35s,visibility .35s;
+  text-align:left;min-height:0;display:none}
+#eventExtend{position:fixed;right:16px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:77;display:none;background:linear-gradient(120deg,var(--ev2,#0b3d27),var(--ev,#16a34a));color:#fff;
+  border:2.5px solid rgba(255,255,255,.85);border-radius:999px;padding:13px 19px;font-weight:900;font-size:15px;
+  box-shadow:0 18px 40px rgba(0,0,0,.4);animation:eventLivePulse .9s ease-in-out infinite}
+body.event-live #eventExtend{display:block}
+@media(max-width:760px){#eventExtend{right:12px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:11px 15px;font-size:13.5px}}
+#profitBoostPill{position:fixed;left:16px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:77;display:none;background:linear-gradient(120deg,#052e16,#16a34a);color:#fff;
+  border:2.5px solid rgba(255,255,255,.85);border-radius:999px;padding:12px 17px;font-weight:900;font-size:14px;
+  box-shadow:0 18px 40px rgba(0,0,0,.4)}
+#profitBoostPill.show{display:block}
+#profitBoostPill.ending{animation:eventUrgent .5s ease-in-out infinite}
+@media(max-width:760px){#profitBoostPill{left:12px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:10px 14px;font-size:12.5px}}
+#eventSummary.show{display:block;transform:translate(-50%,0);animation:summaryIn .5s cubic-bezier(.2,1.25,.3,1) both}
+@keyframes summaryIn{from{transform:translate(-50%,60%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+#eventSummary b{font-family:"Bricolage Grotesque";font-size:20px;display:block;line-height:1.15}
+#eventSummary span{display:block;font-weight:700;line-height:1.45;margin-top:4px;color:rgba(255,255,255,.93)}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin-top:12px}
+.event-def{border:1.5px solid var(--line2);border-radius:16px;padding:12px 14px;background:#fbfdf8}
+.event-def.next{border-color:var(--gold);background:linear-gradient(130deg,#fffbeb,#fff);box-shadow:0 10px 26px rgba(245,179,1,.28)}
+.event-def.live{border-color:var(--green);background:linear-gradient(130deg,#ecfdf5,#fff);animation:pulseGlow 1.4s infinite}
+.event-def b{font-size:15.5px}.event-def p{margin:4px 0 0;color:var(--muted);font-weight:650;font-size:13px;line-height:1.45}
+.event-def .ed-dur{float:right;background:var(--deep);color:var(--lime);font-weight:900;font-size:11.5px;border-radius:999px;padding:3px 9px}
+@media(max-width:760px){
+  .rank-strip{order:6;flex:1 1 52%;min-width:0}
+  .event-strip{order:7;flex:1 1 38%;min-width:0;min-height:34px;padding:4px 9px 7px;gap:7px;border-radius:13px}
+  .event-strip .es-ico{display:none}
+  body.event-live .event-strip .es-ico{display:block;font-size:22px}
+  .event-strip .es-main b{font-size:12.5px}
+  .event-strip .es-main b.es-long{display:none}
+  .event-strip .es-main b.es-short{display:block}
+  body.event-live .event-strip .es-main b.es-long{display:block}
+  body.event-live .event-strip .es-main b.es-short{display:none}
+  .rank-strip .rs-next{display:none}
+  .event-strip .es-main small{display:none}
+  .event-strip .es-time{font-size:18px}
+  .event-strip .es-cta{display:none}
+  body.event-live .rank-strip{display:none}
+  body.event-live .event-strip{flex-basis:100%;min-height:38px}
+  body.event-live .event-strip .es-main b{font-size:15px}
+  body.event-live .event-strip .es-main small{display:block;font-size:11px}
+  .event-strip.live .es-time{font-size:26px}
+  .bf-tag{bottom:6px;left:6px;font-size:10px;padding:3px 8px}
+  #eventSummary{bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:13px 15px}
+  #eventSummary b{font-size:17px}#eventSummary span{font-size:13px}
+  .events-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .event-def{padding:10px}.event-def b{font-size:13.5px}.event-def p{font-size:11.5px}
+  .event-def .ed-dur{float:none;display:inline-block;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .event-strip,.event-strip .es-ico{animation:none!important}
+  #eventOpening .eo-band{animation:none!important}
+  #eventCountdown .ec-num{animation:none!important}
+  #eventGlow::before,#eventGlow::after{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1948,6 +2148,7 @@ button,.gift-box{-webkit-user-select:none;user-select:none;-webkit-touch-callout
       <button class="icon-btn" id="soundBtn" data-action="toggle-sound" aria-label="Ligar ou desligar os efeitos sonoros">🔊</button>
       <button class="pass-btn" data-action="nav" data-view="premium">🛍️ Loja Turbo</button>
       <button class="rank-strip" id="rankStrip" data-action="nav" data-view="conquistas" aria-label="Sua patente e progresso — abrir Conquistas"></button>
+      <button class="event-strip" id="eventStrip" data-action="event-go" aria-label="Evento relâmpago"></button>
     </header>
     <main class="view" id="view"></main>
   </div>
@@ -1983,6 +2184,13 @@ button,.gift-box{-webkit-user-select:none;user-select:none;-webkit-touch-callout
   <div class="sheet" id="sheet"></div>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="eventGlow" aria-hidden="true"></div>
+<div id="eventParticles" aria-hidden="true"></div>
+<div id="eventCountdown" aria-hidden="true"></div>
+<div id="eventOpening" aria-hidden="true"></div>
+<button id="eventSummary" data-action="event-summary-close" aria-label="Fechar resumo do evento"></button>
+<button id="eventExtend" data-action="event-extend" aria-label="Estender o evento por 15 segundos por 2 Moedas Turbo">⏱️ +15s de evento · 2 🪙</button>
+<button id="profitBoostPill" data-action="buy-profit-boost" aria-label="Boost de lucro mais 10 por cento"></button>
 <script>
 "use strict";
 /* ================= dados ================= */
@@ -1993,6 +2201,66 @@ var RARITY_RANK = {comum:1,incomum:2,raro:3,epico:4,lendario:5,superluxo:6,hiper
 var PARCEL_FIRST_MS=2*60000;
 var PARCEL_INTERVAL_MS=5*60000;
 var CONSORCIO_DRAW_MS=20*60000;
+
+/* ================= EVENTOS RELÂMPAGO =================
+   Agenda salva no navegador: sempre um próximo evento a caminho
+   (primeiro em ~3 min pra descobrir, depois a cada 8–15 min).
+   Durações curtas de propósito: tempero a cada ~10 min, não o jogo
+   inteiro. Completo/Magnata ganham +15s em todo evento. */
+var EVENT_PREMIUM_BONUS_SEC = 15;
+var EVENTS = [
+ {id:"blackfriday",icon:"🏷️",name:"Black Friday do Pátio",short:"Black Friday",dur:30,view:"mercado",cta:"Correr pro Mercado →",
+  desc:"Todos os carros que sua patente libera com −25% no Mercado",color:"#f5b301",color2:"#101410",
+  particles:["−25%","🏷️","−25%","🛒","🏷️"],tagParticles:true},
+ {id:"lucromax",icon:"💸",name:"Lucro Máximo",short:"Lucro Máximo",dur:15,view:"vendas",cta:"Pedir o máximo →",
+  desc:"Nenhum cliente recusa — nem na oferta máxima do slider (100%)",color:"#16a34a",color2:"#052e16",
+  particles:["💵","🪙","💸","💰","🤑"]},
+ {id:"dourado",icon:"⭐",name:"Chuva de Cliente Dourado",short:"Cliente Dourado",dur:45,view:"vendas",cta:"Atender os dourados →",
+  desc:"Os próximos clientes são dourados: pagam mais e dão +3 🏆",color:"#d97706",color2:"#451a03",
+  particles:["⭐","✨","🌟","✨","⭐"]},
+ {id:"pistao",icon:"🔩",name:"Pistão Dobrado",short:"Pistão Dobrado",dur:60,view:"vendas",cta:"Ganhar Pistões →",
+  desc:"Pistões ganhos jogando vêm em dobro",color:"#ea580c",color2:"#431407",
+  particles:["🔩","⚙️","🔩","🔧","🔩"]},
+ {id:"xpturbo",icon:"⚡",name:"XP Turbo",short:"XP Turbo",dur:60,view:"vendas",cta:"Subir de patente →",
+  desc:"XP de patente em dobro em tudo que você fizer",color:"#7c3aed",color2:"#2e1065",
+  particles:["⚡","⚡","✨","⚡","💜"]},
+ {id:"feirao",icon:"💌",name:"Feirão do Estoque",short:"Feirão do Estoque",dur:45,view:"estoque",cta:"Ver as ofertas →",
+  desc:"Ofertas no estoque chegam na hora e pagam +15%",color:"#e11d48",color2:"#4c0519",
+  particles:["💌","🏷️","💌","📬","💌"]},
+ {id:"boost",icon:"🎁",name:"Boost Grátis",short:"Boost Grátis",dur:30,view:"vendas",cta:"Negociar com boost →",
+  desc:"IPVA e Super Lucro não consomem — use sem dó",color:"#0d9488",color2:"#042f2e",
+  particles:["🧾","🚀","🎁","🧾","🚀"]},
+ {id:"combo",icon:"🔥",name:"Combo Blindado",short:"Combo Blindado",dur:45,view:"vendas",cta:"Pedir alto sem medo →",
+  desc:"Recusa de cliente não zera seu combo",color:"#dc2626",color2:"#450a0a",
+  particles:["🔥","🔥","✨","🔥","🛡️"]}
+];
+function eventDef(id){ for(var i=0;i<EVENTS.length;i++) if(EVENTS[i].id===id) return EVENTS[i]; return null; }
+function pickEventId(excludeId,lastId){
+  var pool=EVENTS.filter(function(e){return e.id!==excludeId && e.id!==lastId;});
+  if(!pool.length) pool=EVENTS.filter(function(e){return e.id!==excludeId;});
+  return pool[Math.floor(Math.random()*pool.length)].id;
+}
+function newEventRun(){
+  return {buys:0,saved:0,sales:0,profit:0,pistonsExtra:0,xpExtra:0,golden:0,
+    offers:0,offerExtra:0,boostsSaved:0,comboSaved:0};
+}
+function freshEventState(firstEver,lastId){
+  return {nextId:pickEventId(null,lastId||null),startsAt:Date.now()+(firstEver?3*60000:8*60000),
+    activeId:null,endsAt:0,totalMs:0,lastId:lastId||null,run:newEventRun(),
+    premiumBonus:false,warned60:false,warned15:false};
+}
+function premiumOfState(s){
+  if(!s) return false;
+  if(s.testUntil && s.testUntil>Date.now()) return true;
+  return s.plan==="completo" || s.plan==="magnata";
+}
+function eventActiveId(){
+  if(typeof state==="undefined" || !state || !state.event) return null;
+  var ev=state.event;
+  return (ev.activeId && ev.endsAt>Date.now()) ? ev.activeId : null;
+}
+function eventIs(id){ return eventActiveId()===id; }
+
 /* Fotos: caminhos COMPLETOS e literais (nunca montar por concatenacao).
    E isso que permite exportar o jogo como um unico HTML autossuficiente
    (GitHub Pages): o exportador embute cada arquivo citado literalmente.
@@ -2225,6 +2493,9 @@ function achVal(kind){
     case "coins": return st.coinsEarned||0;
     case "rankpos": return -Math.min((state.ranking&&state.ranking.bestPos)||999999, myRankPos());
     case "offers": return st.offerSales||0;
+    case "event": return st.eventsSeen||0;
+    case "blackfriday": return st.blackFridayBuys||0;
+    case "lucromax": return st.lucroMaxSales||0;
   }
   return 0;
 }
@@ -2325,6 +2596,12 @@ var ACHIEVEMENTS = [
  {id:"top10",cat:"🏆 Ranking vivo",icon:"🌌",name:"Top 10 — prestígio absoluto",desc:"Dez maiores revendedores do Brasil. Meses de guerra",kind:"rankpos",target:-10,reward:{cash:500000000,coins:300,chest:"lendario"},xp:40000,gold:true,secret:true},
  {id:"offers1",cat:"💌 Ofertas no Estoque",icon:"💌",name:"Primeira oferta fechada",desc:"Venda um carro por uma oferta recebida no estoque",kind:"offers",target:1,reward:{pistons:400},xp:40},
  {id:"offers10",cat:"💌 Ofertas no Estoque",icon:"📬",name:"Caixa de entrada quente",desc:"Feche 10 vendas por ofertas do estoque",kind:"offers",target:10,reward:{cash:80000,pistons:2600},xp:300,gold:true},
+ {id:"event1",cat:"⚡ Eventos relâmpago",icon:"⚡",name:"Pegou o evento!",desc:"Esteja na loja quando um evento relâmpago começar",kind:"event",target:1,reward:{pistons:300},xp:40},
+ {id:"event10",cat:"⚡ Eventos relâmpago",icon:"🌩️",name:"Caçador de eventos",desc:"Participe de 10 eventos relâmpago",kind:"event",target:10,reward:{pistons:2600,super:4},xp:250,gold:true},
+ {id:"bf1",cat:"⚡ Eventos relâmpago",icon:"🏷️",name:"Black Friday!",desc:"Compre um carro com −25% na Black Friday do Pátio",kind:"blackfriday",target:1,reward:{ipva:3},xp:60},
+ {id:"bf10",cat:"⚡ Eventos relâmpago",icon:"🛒",name:"Tubarão da promoção",desc:"Compre 10 carros em Black Fridays",kind:"blackfriday",target:10,reward:{cash:120000,pistons:2600},xp:400,gold:true},
+ {id:"lucromax1",cat:"⚡ Eventos relâmpago",icon:"💸",name:"Lucro Máximo!",desc:"Venda um carro durante o Lucro Máximo (ninguém recusa)",kind:"lucromax",target:1,reward:{super:3},xp:60},
+ {id:"lucromax10",cat:"⚡ Eventos relâmpago",icon:"🤑",name:"Ninguém diz não",desc:"Venda 10 carros em eventos de Lucro Máximo",kind:"lucromax",target:10,reward:{cash:150000,super:6},xp:450,gold:true},
  {id:"top1",cat:"🏆 Ranking vivo",icon:"👑",name:"Nº 1 do Brasil",desc:"O maior patrimônio entre 87.432 revendedores. Dezenas de trilhões",kind:"rankpos",target:-1,reward:{cash:2000000000,coins:1000,chest:"lendario",chestCount:3},xp:100000,gold:true,secret:true}
 ];
 var JOURNEY = [
@@ -2335,6 +2612,7 @@ var JOURNEY = [
  {icon:"🟢",title:"Liberar carros Incomuns",sub:"Patente Vendedor (150 XP) libera a compra de Incomuns no Mercado",reward:"Nova raridade 🟢",prog:function(){return [state.xp||0,150];},check:function(){return myRankIdx()>=1;}},
  {icon:"💬",title:"Liberar o Chat (nível 4 ou 25 vendas)",sub:"Quem recusa fica guardado na fila, com o interesse congelado — no nível 4 ou com 25 vendas você recupera todo mundo no Pix ou parcelado. Essencial/Completo ou 10 moedas liberam na hora",reward:"Chat de recuperação 💬",prog:function(){return [Math.max(state.level/4,state.stats.sold/25)*4,4];},check:function(){return chatUnlocked();}},
  {icon:"🔟",title:"10 vendas",sub:"O pátio começou a girar de verdade",reward:"Conquista + pista de troféus",prog:function(){return [state.stats.sold,10];},check:function(){return state.stats.sold>=10;}},
+ {icon:"⚡",title:"Primeiro evento relâmpago",sub:"A faixa no topo avisa o próximo: Black Friday −25%, Lucro Máximo sem recusa, cliente dourado e mais — dura segundos, corre!",reward:"+300 🔩 na conquista",prog:function(){return [state.stats.eventsSeen||0,1];},check:function(){return (state.stats.eventsSeen||0)>=1;}},
  {icon:"👥",title:"Traga 1 amigo pra revenda",sub:"Mande seu link de convite: seu amigo ganha pacote de boas-vindas e você ganha bônus quando ele vender o primeiro carro",reward:"+600 🔩 + meta de convite 🎁",prog:function(){return [(state.invite&&state.invite.friends)||0,1];},check:function(){return !!state.invite&&state.invite.friends>=1;}},
  {icon:"💜",title:"Comprar um carro Raro",sub:"Raros atraem cliente que paga bônus",reward:"+400 🔩 na conquista",check:function(){return !!state.stats.everRare;}},
  {icon:"🎖️",title:"Patente Consultor",sub:"1.200 XP — patente é prestígio lento: algumas horas/dias de pátio",reward:"+2 de chance pra sempre",prog:function(){return [state.xp||0,1200];},check:function(){return myRankIdx()>=2;}},
@@ -2445,10 +2723,17 @@ function nextRarityUnlock(){
   }
   return null;
 }
-function applyRewardTo(s,r){
+function applyRewardTo(s,r,opts){
   if(!r) return;
   if(r.cash) s.cash+=r.cash;
-  if(r.pistons) s.pistons+=r.pistons;
+  if(r.pistons){
+    var pistonsGain=r.pistons;
+    if(!(opts&&opts.noEventDouble) && typeof state!=="undefined" && state===s && eventIs("pistao")){
+      pistonsGain=r.pistons*2;
+      ensureEventState().run.pistonsExtra+=r.pistons;
+    }
+    s.pistons+=pistonsGain;
+  }
   if(r.ipva) s.ipva+=r.ipva;
   if(r.super) s.superLucro+=r.super;
   if(r.coins){ s.coins=(s.coins||0)+r.coins; if(s.stats) s.stats.coinsEarned=(s.stats.coinsEarned||0)+r.coins; }
@@ -2495,6 +2780,9 @@ function achValFor(s,a){
     case "coins": return st.coinsEarned||0;
     case "rankpos": return -((s.ranking&&s.ranking.bestPos)||999999);
     case "offers": return st.offerSales||0;
+    case "event": return st.eventsSeen||0;
+    case "blackfriday": return st.blackFridayBuys||0;
+    case "lucromax": return st.lucroMaxSales||0;
   }
   return 0;
 }
@@ -2567,6 +2855,13 @@ function sfx(name){
   else if(name==="msg"){ tone(1047,0,0.1,"sine",0.12); tone(1568,0.1,0.16,"sine",0.12); }
   else if(name==="rankup"){ [392,523,659,784,1047,1319,1568].forEach(function(f,i){tone(f,i*0.13,0.4,"triangle",0.18);}); tone(2093,0.95,0.6,"sine",0.14); }
   else if(name==="draw"){ [659,784,880,1047].forEach(function(f,i){tone(f,i*0.16,0.2,"square",0.06);}); }
+  else if(name==="event-count"){ tone(880,0,0.13,"square",0.09); }
+  else if(name==="event-tick"){ tone(1245,0,0.06,"square",0.045); }
+  else if(name==="event-start"){
+    [659,880,659,880,1175,1568].forEach(function(f,i){tone(f,i*0.11,0.22,"square",0.075);});
+    [523,659,784,1047].forEach(function(f,i){tone(f,0.55+i*0.09,0.3,"triangle",0.15);});
+  }
+  else if(name==="event-end"){ [1047,784,659,880].forEach(function(f,i){tone(f,i*0.1,0.24,"triangle",0.13);}); }
 }
 function vibrate(pattern){ try{ if(navigator.vibrate) navigator.vibrate(pattern); }catch(e){} }
 
@@ -2784,6 +3079,7 @@ function newClient(forceGenerous){
   var goldenChance = (typeof state!=="undefined" && state) ? benefits().golden : 0.10;
   if(typeof state!=="undefined" && state && (state.dismissChain||0)>=2) goldenChance *= 0.25; /* pescar dourado dispensando nao compensa */
   var type = forceGenerous ? "golden" : (roll < goldenChance ? "golden" : (roll < goldenChance+0.13 ? "suspect" : "normal"));
+  if(!forceGenerous && eventIs("dourado")) type = "golden"; /* Chuva de Cliente Dourado */
   var female = Math.random() < 0.5;
   /* cooldown: quem acabou de sair nao volta com o mesmo nome/rosto */
   var recentNames = (typeof state!=="undefined" && state && Array.isArray(state.recentNames)) ? state.recentNames : [];
@@ -2915,7 +3211,8 @@ function defaultState(){
     level:1, claimedTrophies:[], challengeClaimed:false,
     stats:{sold:0,soldValue:0,profit:0,served:0,dismissed:0,bestProfit:0,bought:0,
       goldenSold:0,boxesOpened:0,everRare:false,everEpic:false,everLegendary:false,everSuperLuxo:false,everHiper:false,shares:0,coinsEarned:0,flashBuys:0,
-      chatRecovered:0,pixSales:0,cardSales:0,finSales:0,consorcioSold:0,contemplados:0,cobrancas:0,parcelasRecebidas:0},
+      chatRecovered:0,pixSales:0,cardSales:0,finSales:0,consorcioSold:0,contemplados:0,cobrancas:0,parcelasRecebidas:0,
+      eventsSeen:0,eventBuys:0,eventSales:0,blackFridayBuys:0,lucroMaxSales:0,eventSaved:0},
     combo:0, bestCombo:0, nextBoxAt:5, goal:makeGoal(0), flash:null,
     lastDaily:"", streak:0, tutorialDone:false, accountClaimed:false,
     fullAccess:false, offerSnoozeUntilSold:0, lastSeenAt:0,
@@ -2934,7 +3231,8 @@ function defaultState(){
     recentNames:[], recentAvatars:[], autoPayBills:false,
     desireSnoozePat:0, chatWasUnlocked:false,
     ranking:defaultRankingState(),
-    offers:[], offerCooldown:{}, nextOfferAt:0
+    offers:[], offerCooldown:{}, nextOfferAt:0,
+    event:freshEventState(true,null)
   };
 }
 function defaultRankingState(){
@@ -3123,6 +3421,50 @@ function normalizeState(s){
   if(!Array.isArray(rk.feed)) rk.feed=[];
   if(typeof rk.frame!=="string") rk.frame="";
   if(typeof rk.lastDemotionDay!=="string") rk.lastDemotionDay="";
+
+  /* --- migracao: eventos relampago (agenda salva; perdeu o horario
+     com o jogo fechado = agenda o proximo, sem punir) --- */
+  ["eventsSeen","eventBuys","eventSales","blackFridayBuys","lucroMaxSales","eventSaved"].forEach(function(k){
+    if(typeof st[k]!=="number"||st[k]<0) st[k]=0;
+  });
+  (function(){
+    var nowEv=Date.now(), ev=s.event;
+    var validEv = ev && typeof ev==="object" && (eventDef(ev.nextId)||eventDef(ev.activeId));
+    if(!validEv){
+      s.event=freshEventState(st.eventsSeen===0 && st.sold===0, null);
+      return;
+    }
+    if(!ev.run || typeof ev.run!=="object") ev.run=newEventRun();
+    Object.keys(newEventRun()).forEach(function(k){ if(typeof ev.run[k]!=="number") ev.run[k]=0; });
+    if(ev.activeId && eventDef(ev.activeId)){
+      if(typeof ev.endsAt==="number" && ev.endsAt>nowEv){
+        if(typeof ev.totalMs!=="number"||ev.totalMs<=0)
+          ev.totalMs=eventDef(ev.activeId).dur*1000+(premiumOfState(s)?EVENT_PREMIUM_BONUS_SEC*1000:0);
+        return; /* voltou no meio do evento: continua de onde parou */
+      }
+      ev.activeId=null; ev.endsAt=0; ev.totalMs=0; ev.run=newEventRun();
+      ev.nextId=pickEventId(null,ev.lastId); ev.startsAt=nowEv+8*60000;
+      ev.premiumBonus=false; ev.warned60=false; ev.warned15=false;
+      return;
+    }
+    ev.activeId=null;
+    if(!eventDef(ev.nextId)) ev.nextId=pickEventId(null,ev.lastId);
+    if(typeof ev.startsAt!=="number" || !ev.startsAt) ev.startsAt=nowEv+8*60000;
+    if(ev.startsAt>nowEv+16*60000) ev.startsAt=nowEv+8*60000;
+    if(ev.startsAt<=nowEv){
+      var durMs=eventDef(ev.nextId).dur*1000+(premiumOfState(s)?EVENT_PREMIUM_BONUS_SEC*1000:0);
+      if(nowEv-ev.startsAt<durMs){
+        /* comecou agorinha com o jogo fechado: entra no que resta */
+        ev.activeId=ev.nextId; ev.lastId=ev.nextId; ev.totalMs=durMs;
+        ev.endsAt=ev.startsAt+durMs; ev.run=newEventRun();
+        ev.premiumBonus=premiumOfState(s);
+        st.eventsSeen++;
+      }else{
+        ev.nextId=pickEventId(ev.nextId,ev.lastId);
+        ev.startsAt=nowEv+8*60000; ev.warned60=false; ev.warned15=false;
+      }
+    }
+  })();
   /* cliente salvo antigo: carro dos sonhos precisa atender os próprios requisitos */
   var dc = carById(s.client.desiredCarId);
   if(dc && (dc.body!==s.client.body || dc.hp<s.client.minHp || dc.year<s.client.minYear)){
@@ -3166,10 +3508,10 @@ var PLANS = {
              tag:"TUDO do Completo e o absurdo por cima. Pay-to-win sem vergonha",flag:"Melhor custo-benefício"}
 };
 var COIN_PACKS = [
-  {coins:20,price:"R$ 4,90",label:"Consórcio liberado (20) ou chat + troco"},
-  {coins:55,price:"R$ 9,90",label:"Consórcio + chat e ainda sobra pra baú"},
-  {coins:130,price:"R$ 19,90",label:"Super Luxo de entrada (80) + folga",flag:"Popular"},
-  {coins:320,price:"R$ 39,90",label:"Hiper de 210 moedas com 110 de folga",flag:"Melhor valor"}
+  {coins:20,price:"R$ 4,90",label:"10 ofertas reveladas ou consórcio liberado (20)"},
+  {coins:55,price:"R$ 9,90",label:"Semana de liberações +15 e revelações"},
+  {coins:130,price:"R$ 19,90",label:"Super Luxo de entrada (80) + consumíveis",flag:"Popular"},
+  {coins:320,price:"R$ 39,90",label:"Hiper de 210 moedas ou ~10 dias de consumíveis",flag:"Melhor valor"}
 ];
 /* Comprar Pistões — escada estilo McDonald's: o preço sobe devagar
    (R$ 2,90 → 4,90 → 6,90 → 9,90 → 19,90 → 27,90 → 39,90) e a entrega
@@ -3218,12 +3560,21 @@ var CHESTS = {
             desc:"O baú absurdo: fortuna em caixa, moedas e chance enorme de Lendário."}
 };
 var THEMES = {
-  padrao:{id:"padrao",name:"Tema Turbo (padrão)"},
-  apoiador:{id:"apoiador",name:"Tema Apoiador 💙",coinPrice:25},
-  dourado:{id:"dourado",name:"Tema Dourado 👑",coinPrice:45},
-  neon:{id:"neon",name:"Tema Neon 🌌",coinPrice:35},
-  magnata:{id:"magnata",name:"Tema + Moldura Magnata 🌌👑",coinPrice:70}
+  padrao:{id:"padrao",name:"Tema Turbo (padrão)",swatch:"linear-gradient(135deg,#a8d92e,#0b3d27)",icon:"🏁",
+    unlockLabel:"Liberado pra todo mundo"},
+  apoiador:{id:"apoiador",name:"Tema Apoiador 💙",coinPrice:25,swatch:"linear-gradient(135deg,#7dd3fc,#075985)",icon:"💙",
+    unlockLabel:"Pacote Apoiador (R$ 5,00)"},
+  dourado:{id:"dourado",name:"Tema Dourado 👑",coinPrice:45,swatch:"linear-gradient(135deg,#ffe27a,#b45309)",icon:"👑",
+    unlockLabel:"Acesso Completo (R$ 19,90) ou 45 Moedas Turbo"},
+  neon:{id:"neon",name:"Tema Neon 🌌",coinPrice:35,swatch:"linear-gradient(135deg,#22d3ee,#a855f7 60%,#070714)",icon:"🌌",
+    unlockLabel:"35 Moedas Turbo"},
+  magnata:{id:"magnata",name:"Tema + Moldura Magnata 🌌👑",coinPrice:70,swatch:"linear-gradient(135deg,#ffd94d,#581c87 60%,#12081f)",icon:"🌌👑",
+    unlockLabel:"Completão Magnata (R$ 27,90) ou 70 Moedas Turbo"}
 };
+/* TEMPORARIO (teste do Pedro): temas liberados pra ele testar todos.
+   Religar o cadeado antes do lancamento publico, junto com a remocao do
+   botao Testar Acesso Completo e dos botoes de acionar evento. */
+var THEMES_TEST_UNLOCKED = true;
 function planTier(){ return state.plan && PLANS[state.plan] ? PLANS[state.plan].tier : 0; }
 function testActive(){ return !!(state.testUntil && state.testUntil>Date.now()); }
 function effTier(){ return Math.max(planTier(), testActive()?3:0); }
@@ -3241,7 +3592,7 @@ function benefits(){
     disc:[0,2,5,8,12][t],
     xpMult:[1,1.1,1.5,2,2.75][t],
     dailyMult:[1,1.1,1.35,1.75,2.5][t],
-    chatLimit:t>=3?999:(t===2?10:3),
+    chatLimit:t>=3?999:(t===2?6:3), /* conversas de recuperacao POR DIA */
     stockCap:[12,12,18,30,60][t],
     boxInterval:[8,7,6,5,4][t],
     golden:[0.10,0.11,0.14,0.20,0.28][t],
@@ -3257,6 +3608,17 @@ function benefits(){
 }
 function consorcioUnlocked(){ return effTier()>=3 || !!(state.unlocks&&state.unlocks.consorcio); }
 function offersUnlocked(){ return effTier()>=3 || !!(state.unlocks&&state.unlocks.ofertas); }
+/* Revelar oferta avulsa: 2 Moedas Turbo por oferta; a cada 4 reveladas com
+   moeda, ganha 1 revelacao por 4.000 Pistoes. Contador persiste no save. */
+function offerRevealState(){
+  if(!state.offerReveal || typeof state.offerReveal!=="object")
+    state.offerReveal={coinCount:0,pistonCredits:0};
+  return state.offerReveal;
+}
+function offerPistonMissing(){
+  var c=offerRevealState().coinCount||0;
+  return 4-(c%4);
+}
 function syncPlan(){ state.fullAccess = planTier()>=3; }
 function coinHTML(n){ return '<span class="coin-ico">T</span> '+num(n); }
 function chestTotal(){ var c=state.chests||{}; return (c.comum||0)+(c.raro||0)+(c.epico||0)+(c.lendario||0); }
@@ -3267,7 +3629,7 @@ function grantChest(tier,n,quiet){
   if(!quiet) toast(CHESTS[tier].icon+" Você ganhou "+(n>1?n+"× ":"1× ")+CHESTS[tier].name+"!",
     "Abre quando quiser na aba Prêmios ou na Loja Turbo. Suspense garantido 🧰","gold","nav","premios");
 }
-function themeUnlocked(id){
+function themeReallyUnlocked(id){
   if(id==="padrao") return true;
   if(state.unlocks && state.unlocks.themes.indexOf(id)>=0) return true;
   if(id==="apoiador") return !!state.supporter;
@@ -3275,9 +3637,16 @@ function themeUnlocked(id){
   if(id==="magnata") return effTier()>=4;
   return false;
 }
-function applyTheme(){
+function themeUnlocked(id){
+  if(THEMES_TEST_UNLOCKED) return true; /* teste do Pedro: todos selecionaveis */
+  return themeReallyUnlocked(id);
+}
+function activeTheme(){
   var t=state.theme||"padrao";
-  if(!themeUnlocked(t)) t="padrao";
+  return themeUnlocked(t) ? t : "padrao";
+}
+function applyTheme(){
+  var t=activeTheme();
   document.body.className=document.body.className.replace(/\btheme-\w+/g,"").trim();
   if(t!=="padrao") document.body.classList.add("theme-"+t);
   document.body.classList.toggle("full-access",hasFull());
@@ -3304,19 +3673,507 @@ function lockHint(car){
 }
 function marketPrice(id){ return state.prices[id].price; }
 function flashActive(){ return state.flash && state.flash.expiresAt > Date.now(); }
-function priceFor(car){
+/* Black Friday: -25% so nos carros que a patente/pacote ja libera.
+   Carro de Moedas Turbo continua pago em moedas; cadeado nao fura.
+   Nao empilha com o momento de sorte: vale o maior desconto dos dois. */
+function bfEligible(car){ return !!car && !car.coinCost && !isLocked(car); }
+function priceBreakdown(car){
   var p = marketPrice(car.id);
-  if(flashActive() && state.flash.carId===car.id) p = round100(p*(1-state.flash.discount/100));
+  var flashDisc = (flashActive() && state.flash.carId===car.id) ? state.flash.discount : 0;
+  var bf = eventIs("blackfriday") && bfEligible(car);
+  var before = flashDisc ? round100(p*(1-flashDisc/100)) : p;
+  var eventPct = bf ? Math.max(25,flashDisc) : flashDisc;
+  var afterEvent = eventPct ? round100(p*(1-eventPct/100)) : p;
   var disc = Math.min(20, rankPerks().discount + benefits().disc); /* teto de desconto acumulado */
-  if(disc>0) p = round100(p*(1-disc/100));
-  return p;
+  var eff = disc ? round100(afterEvent*(1-disc/100)) : afterEvent;
+  var beforeEff = disc ? round100(before*(1-disc/100)) : before;
+  return {market:p,before:beforeEff,eff:eff,bf:bf,flashDisc:flashDisc,
+    saved:bf?Math.max(0,beforeEff-eff):0};
 }
+function priceFor(car){ return priceBreakdown(car).eff; }
 function isLocked(car){
   return planLocked(car) || !rankUnlocked(car);
 }
+
+/* ================= motor dos eventos relâmpago ================= */
+var eventUi = {phase:"",id:"",lastSec:-1,lastCount:-1,lastTickSec:-1,particleAt:0,
+  openingTimer:null,summaryTimer:null,pendingRender:false};
+function ensureEventState(){
+  if(!state.event || typeof state.event!=="object" || (!eventDef(state.event.nextId) && !eventDef(state.event.activeId)))
+    state.event=freshEventState((state.stats.eventsSeen||0)===0 && state.stats.sold===0,
+      state.event?state.event.lastId:null);
+  if(!state.event.run) state.event.run=newEventRun();
+  return state.event;
+}
+function eventPremium(){ return effTier()>=3; }
+function fmtEventTime(ms){
+  var sec=Math.max(0,Math.ceil(ms/1000));
+  return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+}
+function scheduleNextEvent(delaySec,excludeId){
+  var ev=ensureEventState();
+  ev.activeId=null; ev.endsAt=0; ev.totalMs=0; ev.run=newEventRun();
+  ev.premiumBonus=false; ev.warned60=false; ev.warned15=false;
+  ev.nextId=pickEventId(excludeId||null,ev.lastId);
+  ev.startsAt=Date.now()+delaySec*1000;
+  save(); renderEventStrip(true);
+}
+function eventSummaryLine(def,run){
+  var parts=[];
+  if(def.id==="blackfriday" && run.buys) parts.push("Você economizou <b>"+money(run.saved)+"</b> em "+run.buys+" carro(s) 🏷️");
+  if(def.id==="lucromax" && run.sales) parts.push("Você vendeu <b>"+run.sales+" carro(s)</b> sem ninguém recusar 💸");
+  if(def.id==="dourado" && run.golden) parts.push("Você vendeu pra <b>"+run.golden+" cliente(s) dourado(s)</b> ⭐");
+  if(def.id==="pistao" && run.pistonsExtra) parts.push("Você ganhou <b>+"+num(run.pistonsExtra)+" Pistões extras</b> 🔩");
+  if(def.id==="xpturbo" && run.xpExtra) parts.push("Você ganhou <b>+"+num(run.xpExtra)+" XP extra</b> de patente ⚡");
+  if(def.id==="feirao" && run.offers) parts.push("Você fechou <b>"+run.offers+" oferta(s)</b>"+(run.offerExtra?" com <b>+"+money(run.offerExtra)+"</b> do feirão":"")+" 💌");
+  if(def.id==="boost" && run.boostsSaved) parts.push("Você usou <b>"+run.boostsSaved+" boost(s) grátis</b> 🎁");
+  if(def.id==="combo" && run.comboSaved) parts.push("<b>"+run.comboSaved+" recusa(s)</b> sem zerar o combo (agora x"+state.combo+") 🔥");
+  if(!parts.length && run.sales) parts.push("Você vendeu <b>"+run.sales+" carro(s)</b> durante o evento 🚗");
+  if(!parts.length && run.buys) parts.push("Você comprou <b>"+run.buys+" carro(s)</b> durante o evento 🚗");
+  return parts.join(" · ");
+}
+function showEventSummary(def,run,nextDef,nextMs){
+  var el=document.getElementById("eventSummary"); if(!el) return;
+  var line=eventSummaryLine(def,run);
+  el.style.setProperty("--ev",def.color); el.style.setProperty("--ev2",def.color2);
+  el.innerHTML="<b>"+def.icon+" "+esc(def.name)+" acabou!</b><span>"
+    +(line?line:"Dessa vez passou batido — o próximo você pega! 💪")
+    +"<br>⏳ Próximo: <b style=\"display:inline;font-size:inherit\">"+nextDef.icon+" "+esc(nextDef.name)+"</b> em "+fmtEventTime(nextMs)+"</span>";
+  el.classList.add("show");
+  clearTimeout(eventUi.summaryTimer);
+  eventUi.summaryTimer=setTimeout(function(){ el.classList.remove("show"); },6500);
+}
+function spawnEventParticles(def,count){
+  if(reducedMotion() || document.hidden) return;
+  var box=document.getElementById("eventParticles"); if(!box) return;
+  for(var i=0;i<count;i++){
+    if(box.children.length>42) break;
+    var el=document.createElement("span");
+    var txt=pick(def.particles);
+    el.className="event-particle"+(def.tagParticles && txt.indexOf("%")>=0?" tag":"");
+    el.textContent=txt;
+    el.style.left=(Math.random()*96)+"vw";
+    el.style.fontSize=(def.tagParticles&&txt.indexOf("%")>=0?randInt(15,21):randInt(22,42))+"px";
+    el.style.setProperty("--drift",randInt(-90,90)+"px");
+    el.style.animationDuration=(2.6+Math.random()*1.8)+"s";
+    el.style.animationDelay=(Math.random()*0.7)+"s";
+    box.appendChild(el);
+    (function(node){ setTimeout(function(){ node.remove(); },5600); })(el);
+  }
+}
+function showEventOpening(def,totalMs){
+  var el=document.getElementById("eventOpening"); if(!el) return;
+  el.style.setProperty("--ev",def.color); el.style.setProperty("--ev2",def.color2);
+  el.innerHTML='<div class="eo-band"><span class="eo-ico">'+def.icon+'</span>'
+    + '<span class="eo-kicker">⚡ Evento relâmpago · '+Math.round(totalMs/1000)+' segundos</span>'
+    + '<h2>'+esc(def.name)+'</h2><p>'+esc(def.desc)+'</p>'
+    + '<span class="eo-cta">'+esc(def.cta)+'</span></div>';
+  el.classList.add("show");
+  clearTimeout(eventUi.openingTimer);
+  eventUi.openingTimer=setTimeout(hideEventOpening,1550);
+}
+function hideEventOpening(){
+  var el=document.getElementById("eventOpening");
+  if(el) el.classList.remove("show");
+  clearTimeout(eventUi.openingTimer);
+}
+document.addEventListener("pointerdown",function(){
+  var el=document.getElementById("eventOpening");
+  if(el && el.classList.contains("show")) hideEventOpening();
+},{passive:true});
+function syncEventChrome(){
+  var id=eventActiveId(), def=id?eventDef(id):null;
+  document.body.classList.toggle("event-live",!!def);
+  if(def){
+    document.documentElement.style.setProperty("--event-color",def.color);
+    document.body.setAttribute("data-event",def.id);
+  }else{
+    document.body.classList.remove("event-urgent");
+    document.body.removeAttribute("data-event");
+  }
+}
+function eventRenderView(){
+  var active=document.activeElement;
+  if(active && /INPUT|TEXTAREA|SELECT/.test(active.tagName)){ eventUi.pendingRender=true; return; }
+  if(typeof render==="function") render();
+  if(typeof nego!=="undefined" && nego && document.getElementById("overlay").classList.contains("open")
+     && document.getElementById("dealSummary")) updateDealSummary(false);
+  if(typeof offerNego!=="undefined" && offerNego && document.getElementById("overlay").classList.contains("open")
+     && document.getElementById("offerSlider")) renderOfferNego();
+}
+function startEventNow(id,opts){
+  opts=opts||{};
+  var ev=ensureEventState(), def=eventDef(id||ev.nextId);
+  if(!def) return;
+  if(ev.activeId && ev.activeId!==def.id) revertFeiraoOffers();
+  var premium=eventPremium();
+  var totalMs=(def.dur+(premium?EVENT_PREMIUM_BONUS_SEC:0))*1000;
+  ev.activeId=def.id; ev.nextId=def.id; ev.lastId=def.id;
+  ev.totalMs=totalMs; ev.endsAt=Date.now()+totalMs; ev.startsAt=Date.now();
+  ev.run=newEventRun(); ev.premiumBonus=premium;
+  state.stats.eventsSeen=(state.stats.eventsSeen||0)+1;
+  save(); syncEventChrome(); renderEventStrip(true);
+  if(def.id==="feirao") spawnFeiraoOffers();
+  if(def.id==="dourado") upgradeClientToGolden();
+  if(!opts.quiet){
+    showEventOpening(def,totalMs);
+    spawnEventParticles(def,26);
+    if(typeof confetti==="function") confetti(46);
+    sfx("event-start"); vibrate([60,40,60,40,130]);
+    toast(def.icon+" "+def.name+" começou! ("+Math.round(totalMs/1000)+"s)",
+      def.desc+(premium?" · 👑 Premium: +15s pra você":""),"gold","event-go");
+  }
+  if(typeof renderChrome==="function") renderChrome();
+  eventRenderView();
+  if(typeof checkAchievements==="function") checkAchievements(false);
+  save();
+}
+function endEvent(missed){
+  var ev=ensureEventState(), def=eventDef(ev.activeId);
+  if(!def){ scheduleNextEvent(randInt(8*60,15*60),ev.lastId); return; }
+  var run=ev.run||newEventRun();
+  if(def.id==="feirao") revertFeiraoOffers();
+  document.body.classList.remove("event-urgent");
+  var delay=randInt(8*60,15*60);
+  scheduleNextEvent(delay,def.id);
+  syncEventChrome();
+  if(!missed){
+    var nextDef=eventDef(ev.nextId);
+    showEventSummary(def,run,nextDef,delay*1000);
+    if(eventSummaryLine(def,run)){ sfx("event-end"); if(typeof confetti==="function") confetti(34); }
+    else sfx("pop");
+    vibrate(45);
+  }
+  if(typeof renderChrome==="function") renderChrome();
+  eventRenderView();
+  if(typeof checkAchievements==="function") checkAchievements(false);
+  save();
+}
+function upgradeClientToGolden(){
+  var c=state.client;
+  if(!c || c.type!=="normal") return;
+  c.type="golden";
+  c.reliability=Math.max(c.reliability||0,randInt(95,100));
+  c.offerFactor=Math.max(c.offerFactor||1,1.10+Math.random()*0.08);
+}
+function spawnFeiraoOffers(){
+  if(!stockItems().length) return 0;
+  state.offerCooldown={};
+  (state.offers||[]).forEach(function(o){
+    if(!o.feiraoBoost){ o.offer=round100(o.offer*1.15); o.feiraoBoost=true; }
+  });
+  var created=0, guard=0;
+  while(activeOffers().length<maxActiveOffers() && guard++<10){
+    var o=makeOffer(); if(!o) break;
+    state.offers.push(o); created++;
+  }
+  state.nextOfferAt=Date.now()+offerIntervalMs();
+  save();
+  return created;
+}
+function revertFeiraoOffers(){
+  (state.offers||[]).forEach(function(o){
+    if(o.feiraoBoost){ o.offer=round100(o.offer/1.15); delete o.feiraoBoost; }
+  });
+}
+function eventTrackSale(profit,golden){
+  var id=eventActiveId(); if(!id) return;
+  var run=ensureEventState().run;
+  run.sales++; run.profit+=profit||0;
+  if(golden) run.golden++;
+  state.stats.eventSales=(state.stats.eventSales||0)+1;
+  if(id==="lucromax") state.stats.lucroMaxSales=(state.stats.lucroMaxSales||0)+1;
+}
+function renderEventStrip(force){
+  var el=document.getElementById("eventStrip"); if(!el) return;
+  var ev=ensureEventState(), now=Date.now();
+  var activeId=eventActiveId();
+  var def=eventDef(activeId||ev.nextId);
+  if(!def) return;
+  var phase=activeId?"live":"next";
+  if(!force && eventUi.phase===phase && eventUi.id===def.id) return;
+  eventUi.phase=phase; eventUi.id=def.id; eventUi.lastSec=-1;
+  el.style.setProperty("--ev",def.color); el.style.setProperty("--ev2",def.color2);
+  el.className="event-strip "+phase+" ev-"+def.id;
+  var premium=eventPremium();
+  var totalSec=def.dur+(premium?EVENT_PREMIUM_BONUS_SEC:0);
+  el.setAttribute("aria-label",(phase==="live"?"Evento rolando: ":"Próximo evento: ")+def.name+". "+def.desc);
+  el.innerHTML='<span class="es-ico">'+def.icon+'</span>'
+    + '<span class="es-main"><b class="es-long">'+(phase==="live"?esc(def.name)+" rolando!":esc(def.name))+'</b>'
+    + '<b class="es-short">'+(phase==="live"?esc(def.short)+" rolando!":"⚡ "+esc(def.short))+'</b>'
+    + '<small>'+esc(def.desc)+' · '+totalSec+'s'+(premium?" · 👑 Premium +15s":" · 👑 Premium dura +15s")+'</small></span>'
+    + '<span class="es-time" data-event-time>--:--</span>'
+    + '<span class="es-cta">'+esc(def.cta)+'</span>'
+    + '<span class="es-bar"><i data-event-bar></i></span>';
+  tickEventStrip(now);
+  var pb=document.getElementById("profitBoostPill"), pbLeft=profitBoostLeft();
+  if(pb){
+    pb.classList.toggle("show",pbLeft>0);
+    pb.classList.toggle("ending",pbLeft>0 && pbLeft<=60000);
+    if(pbLeft>0) pb.textContent="📈 Lucro +10% · "+fmtEventTime(pbLeft)+" · renovar 3 🪙";
+  }
+  if(pbLeft>0 && pbLeft<=60000 && !state.profitBoostWarned){
+    state.profitBoostWarned=true; save();
+    toast("📈 Boost de lucro acabando!","Falta menos de 1 min do +10%. Toque pra renovar por 3 🪙 e somar +10 min.","gold","buy-profit-boost");
+    sfx("pop");
+  }
+}
+function tickEventStrip(now){
+  var el=document.getElementById("eventStrip"); if(!el) return;
+  var ev=ensureEventState();
+  var activeId=eventActiveId();
+  var def=eventDef(activeId||ev.nextId); if(!def) return;
+  var phase=activeId?"live":"next";
+  if(eventUi.phase!==phase || eventUi.id!==def.id){ renderEventStrip(true); return; }
+  var remain=activeId ? ev.endsAt-now : ev.startsAt-now;
+  var sec=Math.max(0,Math.ceil(remain/1000));
+  if(sec!==eventUi.lastSec){
+    eventUi.lastSec=sec;
+    var t=el.querySelector("[data-event-time]");
+    if(t) t.textContent=activeId ? "0:"+String(sec).padStart(2,"0") : fmtEventTime(remain);
+    document.querySelectorAll("[data-event-countdown]").forEach(function(n){
+      n.textContent=activeId ? sec+"s" : fmtEventTime(remain);
+    });
+  }
+  var bar=el.querySelector("[data-event-bar]");
+  if(bar){
+    var frac=activeId ? clamp(remain/Math.max(1,ev.totalMs),0,1)
+      : clamp(1-remain/(15*60000),0,1);
+    bar.style.transform="scaleX("+frac+")";
+  }
+  var extBtn=document.getElementById("eventExtend");
+  if(extBtn && activeId) extBtn.textContent="⏱️ +15s de evento · "+eventExtendPrice()+" 🪙";
+  el.classList.toggle("soon",!activeId && remain<=30000);
+  el.classList.toggle("urgent",!!activeId && remain<=5000);
+  document.body.classList.toggle("event-urgent",!!activeId && remain<=5000);
+}
+function tickEvents(){
+  if(typeof state==="undefined" || !state) return;
+  var ev=ensureEventState(), now=Date.now();
+  /* tutorial/splash mandam no comeco: o evento espera a vez dele */
+  var splash=document.getElementById("splash");
+  var blocked=(typeof tutorial!=="undefined" && tutorial.active)
+    || (splash && splash.classList.contains("open"));
+  if(blocked && !ev.activeId && ev.startsAt<now+20000) ev.startsAt=now+20000;
+  if(ev.activeId){
+    if(now>=ev.endsAt){ endEvent(now-ev.endsAt>10000); return; }
+    if(eventPremium() && !ev.premiumBonus){
+      ev.premiumBonus=true; ev.endsAt+=EVENT_PREMIUM_BONUS_SEC*1000;
+      ev.totalMs+=EVENT_PREMIUM_BONUS_SEC*1000; save();
+      toast("👑 Premium manda no pátio: +15s de evento!","Seu evento ganhou 15 segundos extras.","gold");
+      sfx("coin");
+    }
+    var remain=ev.endsAt-now, secLeft=Math.ceil(remain/1000);
+    if(secLeft<=5 && secLeft!==eventUi.lastTickSec){
+      eventUi.lastTickSec=secLeft; sfx("event-tick");
+    }
+    if(now-eventUi.particleAt>1100){
+      eventUi.particleAt=now;
+      spawnEventParticles(eventDef(ev.activeId),3);
+    }
+  }else{
+    var until=ev.startsAt-now;
+    if(until<=0){
+      var def=eventDef(ev.nextId);
+      var durMs=def.dur*1000+(eventPremium()?EVENT_PREMIUM_BONUS_SEC*1000:0);
+      if(-until<durMs){
+        /* aba dormiu um pouquinho: entra no tempo que resta */
+        ev.activeId=def.id; ev.lastId=def.id; ev.totalMs=durMs;
+        ev.endsAt=ev.startsAt+durMs; ev.run=newEventRun();
+        ev.premiumBonus=eventPremium();
+        state.stats.eventsSeen=(state.stats.eventsSeen||0)+1;
+        save(); syncEventChrome(); renderEventStrip(true);
+        if(def.id==="feirao") spawnFeiraoOffers();
+        if(def.id==="dourado") upgradeClientToGolden();
+        showEventOpening(def,Math.max(0,ev.endsAt-now));
+        spawnEventParticles(def,22); sfx("event-start"); vibrate([60,40,120]);
+        if(typeof renderChrome==="function") renderChrome();
+        eventRenderView();
+      }else{
+        scheduleNextEvent(8*60,def.id); /* perdeu com a aba fechada: proximo sem punir */
+      }
+      return;
+    }
+    if(until<=60000 && eventPremium() && !ev.warned60){
+      ev.warned60=true; save();
+      var d60=eventDef(ev.nextId);
+      toast("👑 Daqui a 1 min: "+d60.icon+" "+d60.name,"Aviso antecipado do Premium — se prepara: "+d60.desc,"gold","event-go");
+      sfx("pop");
+    }
+    if(until<=15000 && !ev.warned15){
+      ev.warned15=true; save();
+      var d15=eventDef(ev.nextId);
+      toast("⚡ "+d15.icon+" "+d15.name+" em 15s!",d15.desc+" · toca pra ir pra tela certa","gold","event-go");
+      sfx("pop"); vibrate(40);
+    }
+    var countEl=document.getElementById("eventCountdown");
+    if(until<=3200 && !blocked){
+      var n=Math.max(1,Math.ceil(until/1000));
+      if(n!==eventUi.lastCount){
+        eventUi.lastCount=n;
+        var dc=eventDef(ev.nextId);
+        document.documentElement.style.setProperty("--event-color",dc.color);
+        countEl.innerHTML='<div><div class="ec-num">'+n+'</div><span class="ec-name">'+dc.icon+' '+esc(dc.name)+'</span></div>';
+        countEl.classList.add("show");
+        sfx("event-count"); vibrate(35);
+      }
+    }else{
+      eventUi.lastCount=-1;
+      if(countEl) countEl.classList.remove("show");
+    }
+  }
+  if(eventUi.pendingRender){
+    var active=document.activeElement;
+    if(!active || !/INPUT|TEXTAREA|SELECT/.test(active.tagName)){
+      eventUi.pendingRender=false; eventRenderView();
+    }
+  }
+  tickEventStrip(now);
+}
+setInterval(tickEvents,200);
+function eventBuyState(){
+  var today=chatDayKey();
+  if(!state.eventBuy || typeof state.eventBuy!=="object" || state.eventBuy.date!==today)
+    state.eventBuy={date:today,freeUsed:false,lastById:(state.eventBuy&&state.eventBuy.lastById)||{}};
+  return state.eventBuy;
+}
+function eventBuyCooldownLeft(id){
+  var last=(eventBuyState().lastById||{})[id]||0;
+  return Math.max(0,last+30*60000-Date.now());
+}
+function eventExtendPrice(){
+  var run=ensureEventState().run||{};
+  return 2+(run.extends||0);
+}
+function eventsCardHTML(){
+  var ev=ensureEventState(), activeId=eventActiveId();
+  var def=eventDef(activeId||ev.nextId);
+  var premium=eventPremium();
+  var head=activeId
+    ? '<h3 style="font-size:21px">'+def.icon+' '+esc(def.name)+' rolando — <span data-event-countdown>'+Math.ceil((ev.endsAt-Date.now())/1000)+'s</span></h3>'
+      + '<p style="color:var(--muted);font-weight:650;margin:0 0 10px">'+esc(def.desc)+'. Corre que acaba!</p>'
+      + '<button class="btn btn-gold" data-action="event-go">'+esc(def.cta)+'</button>'
+    : '<h3 style="font-size:21px">⚡ Próximo evento: '+def.icon+' '+esc(def.name)+' em <span data-event-countdown>'+fmtEventTime(ev.startsAt-Date.now())+'</span></h3>'
+      + '<p style="color:var(--muted);font-weight:650;margin:0 0 10px">'+esc(def.desc)+' · dura '+(def.dur+(premium?EVENT_PREMIUM_BONUS_SEC:0))+'s'
+      + (premium?' · 👑 seus +15s de Premium já incluídos':' · 👑 no Completo/Magnata dura +15s e o aviso chega 1 min antes')+'.</p>'
+      + '<button class="btn btn-ghost" data-action="event-go">Me preparar →</button>';
+  var buy=eventBuyState();
+  var list=EVENTS.map(function(e){
+    var cls=e.id===activeId?" live":(!activeId && e.id===ev.nextId)?" next":"";
+    var cd=eventBuyCooldownLeft(e.id);
+    var freeToday=premium && !buy.freeUsed;
+    var btn=activeId
+      ? '<button class="btn btn-ghost" style="width:100%;margin-top:9px;padding:10px" disabled>Evento rolando…</button>'
+      : cd>0
+        ? '<button class="btn btn-ghost" style="width:100%;margin-top:9px;padding:10px" disabled>⏳ Comprar de novo em '+fmtEventTime(cd)+'</button>'
+        : '<button class="btn btn-gold" style="width:100%;margin-top:9px;padding:10px" data-action="buy-event" data-id="'+e.id+'">⚡ Acionar agora — '+(freeToday?"GRÁTIS hoje 👑":"5 Moedas Turbo 🪙")+'</button>';
+    return '<div class="event-def'+cls+'"><span class="ed-dur">'+(e.dur+(premium?EVENT_PREMIUM_BONUS_SEC:0))+'s</span>'
+      + '<b>'+e.icon+' '+esc(e.name)+'</b><p>'+esc(e.desc)+'</p>'+btn+'</div>';
+  }).join("");
+  return '<section class="card mini-card" style="margin-bottom:16px;border:2px solid var(--gold);background:linear-gradient(130deg,#fffbeb,#fff)">'
+    + head
+    + '<p style="color:var(--muted);font-weight:650;margin:12px 0 0">Eventos relâmpago a cada 8–15 min, sem repetir o mesmo em sequência. Você já participou de <b style="color:var(--ink)">'+num(state.stats.eventsSeen||0)+'</b>'
+    + ((state.stats.eventSaved||0)>0?' e economizou <b style="color:#15803d">'+money(state.stats.eventSaved)+'</b> em Black Friday':'')+'.</p>'
+    + '<p style="color:var(--muted);font-weight:650;margin:10px 0 0">Não quer esperar? <b style="color:var(--ink)">Acione qualquer evento na hora por 5 Moedas Turbo</b> (saldo: '+num(state.coins||0)+' 🪙)'
+    + (premium?(buy.freeUsed?' · seu evento grátis de hoje já foi usado 👑':' · 👑 Premium: <b style="color:#b45309">1 evento grátis por dia</b> pra você'):' · 👑 no Premium, 1 evento grátis por dia')
+    + '. Mesmo evento comprado só de novo depois de 30 min.</p>'
+    + '<div class="events-grid">'+list+'</div></section>';
+}
+
 function boxInterval(){ return benefits().boxInterval; }
 function stockCap(){ return benefits().stockCap; }
 function chatLimit(){ return benefits().chatLimit; }
+function chatDayKey(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+/* Regra do Pedro: gratis abre 3 conversas POR DIA no total. Fechou uma,
+   NAO entra outra da fila no mesmo dia — a fila so libera no dia seguinte.
+   Essencial: 6/dia. Completo/Magnata: ilimitado. */
+function chatDayBonus(){
+  var d=state.chatDay||{};
+  return (d.extraPistons?5:0)+(d.extraCoins?15:0);
+}
+function chatLimitToday(){ return chatLimit()>=999?999:chatLimit()+chatDayBonus(); }
+function ensureChatDay(){
+  var today=chatDayKey(), limit=chatLimitToday();
+  if(!state.chatDay || typeof state.chatDay!=="object" || !Array.isArray(state.chatDay.opened)){
+    state.chatDay={date:today,opened:activeChats().slice(0,Math.min(limit,999)).map(function(c){return c.id;})};
+  }
+  if(state.chatDay.date!==today){ state.chatDay={date:today,opened:[],extraPistons:false,extraCoins:false}; }
+  if(chatUnlocked()){
+    var opened=state.chatDay.opened;
+    activeChats().forEach(function(c){
+      if(opened.length<limit && opened.indexOf(c.id)<0) opened.push(c.id);
+    });
+  }
+  return state.chatDay;
+}
+function chatOpenedToday(){ return ensureChatDay().opened.length; }
+/* Financiamento e cartao: gratis fecha 3 de cada por dia (contadores
+   separados do chat e entre si). Liberacao extra do dia: +5 por 10.000
+   Pistoes ou +15 por 4 Moedas, 1x/dia cada. Essencial+ ilimitado. */
+function payDayState(kind){
+  var today=chatDayKey();
+  if(!state.payDay || typeof state.payDay!=="object" || state.payDay.date!==today)
+    state.payDay={date:today,fin:{used:0,extraPistons:false,extraCoins:false},
+      cartao:{used:0,extraPistons:false,extraCoins:false}};
+  if(!state.payDay[kind]) state.payDay[kind]={used:0,extraPistons:false,extraCoins:false};
+  return state.payDay[kind];
+}
+function payBaseLimit(){ return effTier()>=2?999:(effTier()===1?6:3); }
+function payLimit(kind){
+  if(payBaseLimit()>=999) return 999;
+  var d=payDayState(kind);
+  return payBaseLimit()+(d.extraPistons?5:0)+(d.extraCoins?15:0);
+}
+function payUsed(kind){ return payDayState(kind).used||0; }
+function payLocked(kind){ return (kind==="fin"||kind==="cartao") && payUsed(kind)>=payLimit(kind); }
+function payCountSale(kind){
+  if(kind!=="fin" && kind!=="cartao") return;
+  payDayState(kind).used=(payDayState(kind).used||0)+1;
+}
+function payLabel(kind){ return kind==="fin"?"Financiamentos":"Vendas no cartão"; }
+function payCounterHTML(selected){
+  if(payBaseLimit()>=999)
+    return '<p style="margin:8px 0 0;color:var(--muted);font-weight:700;font-size:12.5px">🏦 Financiamento e 💳 cartão <b>ilimitados</b> no seu plano 👑</p>';
+  var html='<p style="margin:8px 0 0;color:var(--muted);font-weight:700;font-size:12.5px">'
+    +'🏦 Financiamentos hoje: <b style="color:var(--ink)">'+payUsed("fin")+' de '+payLimit("fin")+'</b>'
+    +' · 💳 Cartão hoje: <b style="color:var(--ink)">'+payUsed("cartao")+' de '+payLimit("cartao")+'</b>'
+    +' · Pix e à vista sem limite (no Pix ele pede desconto maior)</p>';
+  ["fin","cartao"].forEach(function(kind){
+    if(!payLocked(kind)) return;
+    var d=payDayState(kind), noun=kind==="fin"?"financiamentos":"vendas no cartão";
+    html+='<div class="alert" style="margin-top:9px;background:linear-gradient(90deg,#451a03,#92400e);border-color:#92400e;color:#fff">'
+      +'<span>🔒 <b>Limite de '+noun+' de hoje batido</b> ('+payUsed(kind)+' de '+payLimit(kind)+'). Pix e à vista continuam fechando — ou libera mais pra hoje:</span></div>'
+      +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:9px">'
+      +'<button class="btn '+(d.extraPistons?"btn-ghost":"btn-gold")+'" data-action="pay-extra" data-kind="'+kind+'" data-currency="pistons" '+(d.extraPistons?"disabled":"")+'>'
+      +(d.extraPistons?"✓ +5 de hoje liberados":"+5 "+noun+" hoje por 10.000 Pistões 🔩")+'</button>'
+      +'<button class="btn '+(d.extraCoins?"btn-ghost":"btn-gold")+'" data-action="pay-extra" data-kind="'+kind+'" data-currency="coins" '+(d.extraCoins?"disabled":"")+'>'
+      +(d.extraCoins?"✓ +15 de hoje liberados":"+15 "+noun+" hoje por 4 Moedas Turbo 🪙")+'</button>'
+      +'<button class="btn btn-deep" data-action="nav" data-view="premium">👑 Premium: ilimitado</button>'
+      +'<span style="align-self:center;color:var(--muted);font-weight:700;font-size:12.5px">Vale só pra hoje · 1x por dia cada · saldo: '+num(state.pistons)+' 🔩 · '+num(state.coins||0)+' 🪙</span></div>';
+  });
+  return html;
+}
+/* Pix mais duro no gratis: desconto maior e chance menor que cartao/fin.
+   Premium alivia. Continua sendo o dinheiro na hora. */
+/* Boost de lucro: +10% no lucro de todas as vendas por 10 min (3 moedas).
+   Renovar soma tempo ate o teto de 30 min restantes. */
+function profitBoostLeft(){ return Math.max(0,(state.profitBoostUntil||0)-Date.now()); }
+function profitBoostBonus(profit){
+  return (profit>0 && profitBoostLeft()>0) ? Math.round(profit*0.10) : 0;
+}
+function spendCoinSink(cost,label){
+  if((state.coins||0)<cost){
+    toast("Moedas insuficientes 🪙",label+" custa "+cost+" Moedas Turbo e você tem "+num(state.coins||0)+". Toque pra pegar moedas na Loja Turbo.","bad","nav","premium");
+    sfx("error"); return false;
+  }
+  state.coins-=cost; return true;
+}
+function pixTerms(){
+  var t=effTier();
+  if(t>=3) return {disc:4,chatChance:12,offerChance:6};
+  if(t===2) return {disc:5,chatChance:9,offerChance:4};
+  return {disc:7,chatChance:6,offerChance:2};
+}
 function chatUnlocked(){ return effTier()>=2 || !!(state.unlocks&&state.unlocks.chat) || state.level>=4 || state.stats.sold>=25; }
 function chatUnlockProgress(){
   return clamp(Math.max(state.level/4, state.stats.sold/25)*100,0,100);
@@ -3324,8 +4181,8 @@ function chatUnlockProgress(){
 /* interesse congela com o chat trancado e na fila alem do limite:
    ninguem esfria esperando uma vaga que nao existe */
 function chatUsableIds(){
-  var ids={};
-  activeChats().slice(0,chatLimit()).forEach(function(c){ ids[c.id]=true; });
+  var ids={}, opened=ensureChatDay().opened;
+  activeChats().forEach(function(c){ if(opened.indexOf(c.id)>=0) ids[c.id]=true; });
   return ids;
 }
 function syncChatInterest(){
@@ -3460,7 +4317,7 @@ function claimableCount(){
   if(state.stats.sold>=50 && !state.challengeClaimed) n++;
   return n;
 }
-function applyReward(r){ applyRewardTo(state,r); }
+function applyReward(r,opts){ applyRewardTo(state,r,opts); }
 
 function bestBodyOwned(){ return bestBodyOwnedFor(state); }
 function myRank(){ return RANKS[myRankIdx()]; }
@@ -3883,6 +4740,8 @@ function carVisual(car, opts){
   var heart = opts.heart ? '<button class="heart'+(state.dreams.indexOf(car.id)>=0?" on":"")+'" data-action="dream" data-id="'+car.id+'" aria-label="Marcar '+esc(car.name)+' como sonho">'+(state.dreams.indexOf(car.id)>=0?"♥":"♡")+'</button>' : "";
   var flashTag = (flashActive() && state.flash.carId===car.id)
     ? '<span class="flash-tag">⚡ −'+state.flash.discount+'% · <span data-countdown>5:00</span></span>' : "";
+  if(opts.bfTag && eventIs("blackfriday") && bfEligible(car))
+    flashTag = '<span class="bf-tag">🏷️ BLACK FRIDAY −25%</span>';
   var lock = locked ? '<div class="lock-veil"><span class="lock">'+lockLabel(car)+'</span></div>' : "";
   return '<div class="car-visual'+(locked?" locked-photo":"")+'"><span class="rarity r-'+car.rarity+'">'+RARITY[car.rarity]+'</span>'+heart
     + '<img src="'+car.photo+'" alt="'+esc(car.name)+' — foto de showroom" loading="lazy" class="'+(car.hueCls||"")+'">'
@@ -3923,7 +4782,8 @@ function updateRankStrip(){
   applyTheme();
 }
 function renderChrome(){
-  var premiosBadge = claimableCount()>0 ? '<span class="badge">'+claimableCount()+'</span>' : '<span class="badge new">NOVO</span>';
+  var premiosBadge = eventActiveId() ? '<span class="badge">⚡ AO VIVO</span>'
+    : claimableCount()>0 ? '<span class="badge">'+claimableCount()+'</span>' : '<span class="badge new">NOVO</span>';
   var unread = chatUnreadTotal();
   var chatBadge = unread>0 ? '<span class="badge">'+unread+'</span>' : "";
   var lojaBadge = billOverdue() ? '<span class="badge">!</span>' : "";
@@ -3973,8 +4833,9 @@ function renderChrome(){
   document.getElementById("soundBtn").textContent = state.muted ? "🔇" : "🔊";
   updateMusicBtn();
   updateRankStrip();
+  renderEventStrip(false);
   document.getElementById("bottomNav").innerHTML = VIEWS.map(function(v){
-    var dot = (v.id==="premios" && claimableCount()>0) || (v.id==="loja" && billOverdue())
+    var dot = (v.id==="premios" && (claimableCount()>0 || eventActiveId())) || (v.id==="loja" && billOverdue())
       || (v.id==="conquistas" && achClaimable().length>0)
       || (v.id==="chat" && (chatUnreadTotal()>0 || lateReceivables().length>0))
       || (v.id==="convite" && inviteDotNeeded())
@@ -4077,7 +4938,7 @@ function floatXP(amount){
   if(strip){ var r=strip.getBoundingClientRect(); x=r.right-70; y=r.bottom+6; }
   var el=document.createElement("div");
   el.className="float-money xp";
-  el.textContent="+"+num(amount)+" XP"+(benefits().xpMult>1?" ⚡":"");
+  el.textContent="+"+num(amount)+" XP"+(eventIs("xpturbo")?" ⚡⚡ XP TURBO":benefits().xpMult>1?" ⚡":"");
   el.style.left=x+"px"; el.style.top=y+"px";
   document.body.appendChild(el);
   setTimeout(function(){el.remove();},2000);
@@ -4241,7 +5102,8 @@ function grantShareBonus(){
   }
   state.shareBonusDate=todayStr();
   state.stats.shares=(state.stats.shares||0)+1;
-  state.pistons+=100;
+  state.pistons+=eventIs("pistao")?200:100;
+  if(eventIs("pistao")) ensureEventState().run.pistonsExtra+=100;
   save(); renderChrome(); animateHUD();
   sfx("coin"); confetti(46); vibrate([40,30,70]);
   floatMoney("+100 🔩",window.innerWidth/2,window.innerHeight*0.36,34,false);
@@ -4639,6 +5501,8 @@ function viewVendas(){
   +     '<div class="boost-row"><div class="boost-ico">🚀</div><div><b>Super Lucro</b><small>+25% no lucro de cada venda</small></div><span class="count">'+state.superLucro+'</span></div>'
   +     '<p style="margin:10px 0 0;color:var(--muted);font-weight:600;font-size:13px;line-height:1.5">🔩 <b>Pistão</b> você ganha jogando e gasta em boosts e atalhos · 🪙 <b>Moeda Turbo</b> é premium e libera carros, consórcio e chat.</p>'
   +     '<button class="btn btn-gold" style="width:100%;margin-top:10px" data-action="nav-boosts">Comprar boosts com Pistões 🔩</button>'
+  +     '<button class="btn btn-deep" style="width:100%;margin-top:9px" data-action="call-golden">⭐ Chamar cliente dourado agora · 3 🪙</button>'
+  +     '<button class="btn btn-ghost" style="width:100%;margin-top:9px" data-action="buy-profit-boost">📈 Lucro +10% por 10 min · 3 🪙'+(profitBoostLeft()>0?' (ativo: '+fmtEventTime(profitBoostLeft())+')':"")+'</button>'
   +   '</section>'
   +   '<section class="card mini-card"><h3>🔥 Sequência diária · '+state.streak+' dia(s)</h3>'
   +     dailyCalendarHTML(state.lastDaily===todayStr()?dailyCalDay(Math.max(1,state.streak)):dailyCalDay(state.streak+1), state.streak)
@@ -4750,13 +5614,16 @@ function viewMercado(){
   }).join("");
   var cards = list.map(function(c,idx){
     var p = state.prices[c.id];
-    var eff = priceFor(c);
+    var bd = priceBreakdown(c);
+    var eff = bd.eff;
     var isFlash = flashActive() && state.flash.carId===c.id;
     var owned = state.inventory.filter(function(i){return i.carId===c.id;}).length;
     var afford = state.cash >= eff;
     var locked = isLocked(c);
     var priceHTML = c.coinCost
       ? '<span class="coin-price"><span class="coin-ico">T</span> '+c.coinCost+' moedas</span><span class="change flat">avaliação '+moneyShort(p.price)+'</span>'
+      : bd.bf
+      ? '<span class="price-old">'+money(bd.before)+'</span><span class="price" style="color:#b45309">'+money(eff)+'</span><span class="bf-chip">🏷️ −25%</span>'
       : isFlash
       ? '<span class="price-old">'+money(p.price)+'</span><span class="price" style="color:var(--red)">'+money(eff)+'</span>'
       : '<span class="price">'+money(eff)+'</span>'+changeHTML(p.change);
@@ -4766,7 +5633,7 @@ function viewMercado(){
       ? ((state.coins||0)>=c.coinCost
           ? '<button class="btn btn-gold" data-action="buy" data-id="'+c.id+'">Comprar por '+c.coinCost+' moedas 🪙</button>'
           : '<button class="btn btn-ghost" data-action="nav" data-view="premium">Faltam '+(c.coinCost-(state.coins||0))+' moedas — ver Loja 🪙</button>')
-      : '<button class="btn '+(afford?"btn-lime":"btn-ghost")+'" data-action="buy" data-id="'+c.id+'" '+(afford?"":"disabled")+'>'+(afford?(isFlash?"⚡ Comprar na promoção!":"Comprar para o estoque"):"Caixa insuficiente")+'</button>';
+      : '<button class="btn '+(afford?(bd.bf?"btn-gold":"btn-lime"):"btn-ghost")+'" data-action="buy" data-id="'+c.id+'" '+(afford?"":"disabled")+'>'+(afford?(bd.bf?"🏷️ Comprar −25% agora!":isFlash?"⚡ Comprar na promoção!":"Comprar para o estoque"):"Caixa insuficiente")+'</button>';
     var isFocusCard = !!marketFocus && (marketFocus.mode==="desired" ? c.id===marketFocus.carId : c.id===bestCompatId);
     var focusTag = isFocusCard
       ? '<span class="waiting-tag">🙋 Cliente esperando · '+esc(state.client.name.split(" ")[0])+'</span>' : "";
@@ -4775,7 +5642,7 @@ function viewMercado(){
       compatTag = '<span class="compat-tag">✓ atende '+esc(state.client.name.split(" ")[0])+'</span>';
     if(marketFocus && c.id===state.client.desiredCarId && !isFocusCard)
       compatTag += '<span class="compat-tag">⭐ carro dos sonhos +'+state.client.desiredPct+'%</span>';
-    return '<article class="card car-card clickable'+(isFocusCard?" focus-card":"")+'" data-action="car-detail" data-id="'+c.id+'" title="Ver detalhes do '+esc(c.name)+'" style="animation-delay:'+Math.min(idx*0.045,0.5)+'s">'+focusTag+carVisual(c,{heart:true,lockCheck:true})
+    return '<article class="card car-card clickable'+(isFocusCard?" focus-card":"")+'" data-action="car-detail" data-id="'+c.id+'" title="Ver detalhes do '+esc(c.name)+'" style="animation-delay:'+Math.min(idx*0.045,0.5)+'s">'+focusTag+carVisual(c,{heart:true,lockCheck:true,bfTag:true})
       + '<div><h3>'+esc(c.name)+'</h3><div class="car-specs">'+c.year+' · '+c.hp+' cv · '+c.body+(owned?' · <span class="owned-tag">você tem '+owned+'</span>':"")+compatTag+'</div></div>'
       + '<div class="price-row">'+priceHTML+'</div>'
       + '<div class="actions">'+action+'</div></article>';
@@ -4902,11 +5769,13 @@ function makeOffer(){
   var name=pick(female?NAMES_F:NAMES_M);
   var golden=Math.random()<benefits().golden*0.7;
   var rarityBonus={comum:0,incomum:0.01,raro:0.025,epico:0.04,lendario:0.05,superluxo:0.06,hiper:0.06}[car.rarity]||0;
-  var factor=clamp(0.93+Math.random()*0.17+rarityBonus+(golden?0.07:0),0.90,1.22);
+  /* comprador premium: paga acima do mercado, margem melhor que a venda comum */
+  var factor=clamp(1.03+Math.random()*0.17+rarityBonus+(golden?0.07:0),1.00,1.32);
   var market=marketPrice(car.id);
+  var feirao=eventIs("feirao");
   return {id:state.seq++,uid:item.uid,carId:car.id,buyerName:name,female:female,
     avatar:pick(female?AVATARS_F:AVATARS_M),city:pick(CITIES),golden:golden,
-    reliability:randInt(72,99),offer:round100(market*factor),marketRef:market,
+    reliability:randInt(72,99),offer:round100(market*factor*(feirao?1.15:1)),marketRef:market,feiraoBoost:feirao,
     createdAt:now,expiresAt:now+(golden?90:120)*60000};
 }
 function tickOffers(fromLoad,awayMs){
@@ -4968,12 +5837,14 @@ function offersSectionHTML(){
   var offers=activeOffers().slice().sort(function(a,b){return a.expiresAt-b.expiresAt;});
   var unlocked=offersUnlocked();
   if(!stockItems().length) return "";
-  var head='<h2 class="section-title">💌 Ofertas no seu estoque'+(offers.length?' <span class="chip gold">'+offers.length+' ativa(s)</span>':"")+'</h2>'
+  var head=(eventIs("feirao")
+      ? '<div class="alert" style="background:linear-gradient(90deg,#4c0519,#e11d48);border-color:#e11d48;color:#fff">💌 <span><b>FEIRÃO DO ESTOQUE rolando!</b> Ofertas chegaram na hora e estão pagando <b>+15%</b> — só por <b data-event-countdown>'+Math.ceil((ensureEventState().endsAt-Date.now())/1000)+'s</b>.</span></div>' : "")
+    + '<h2 class="section-title">💌 Ofertas no seu estoque'+(offers.length?' <span class="chip gold">'+offers.length+' ativa(s)</span>':"")+'</h2>'
     + '<p class="section-sub">'
     + (unlocked
-        ? 'Compradores interessados nos seus carros, em paralelo ao cliente da loja. Aceite, negocie no slider ou recuse — recusar esfria o carro por 45 min. '
+        ? 'Compradores <b>premium</b> nos seus carros: pagam <b>acima do mercado</b> 💰++ — margem maior que a venda comum. Aceite, negocie no slider ou recuse (recusar esfria o carro por 45 min). '
           + (offers.length<maxActiveOffers()?'Próxima oferta em <b data-offer-countdown="'+(state.nextOfferAt||0)+'">'+fmtCountdown((state.nextOfferAt||0)-Date.now())+'</b>. Carro raro atrai oferta melhor e mais rápido.':'')
-        : 'Compradores estão de olho nos seus carros 👀 Desbloqueie pra ver os valores e negociar: <b>R$ 5,00 avulso</b> ou incluído no <b>Acesso Completo</b> e no <b>Completão Magnata</b>.')
+        : 'Compradores estão de olho nos seus carros 👀 Revele <b>uma oferta por 2 Moedas Turbo</b> (a cada 4 com moeda, 1 sai por <b>4.000 Pistões</b>), libere de vez por <b>R$ 5,00 avulso</b>, ou pegue o <b>Acesso Completo/Magnata</b> que já inclui tudo.')
     + '</p>';
   if(!offers.length)
     return head+'<section class="card mini-card" style="margin-bottom:20px"><p style="color:var(--muted);font-weight:600;margin:0">Nenhuma oferta ativa agora. '
@@ -4985,22 +5856,38 @@ function offersSectionHTML(){
     var pct=Math.round((o.offer/o.marketRef-1)*100);
     var profit=o.offer-(item?item.cost:0);
     var timer='<span class="o-timer">⏳ <span data-offer-countdown="'+o.expiresAt+'">'+fmtCountdown(o.expiresAt-Date.now())+'</span></span>';
-    if(!unlocked){
+    if(!unlocked && !o.revealed){
+      var rv=offerRevealState();
       return '<article class="card offer-card"><div class="o-photo"><img src="'+car.photo+'" alt="'+esc(car.name)+'" class="'+(car.hueCls||"")+'">'+timer+'</div>'
         + '<div class="o-body"><div class="o-buyer"><img src="'+avatarSrc(o.avatar)+'" alt="" class="blurred">'
         + '<div><b class="blurred">Comprador interessado</b><small>🔒 quer seu '+esc(car.name)+'</small></div></div>'
         + '<div class="o-value blurred">R$ •••.•••</div>'
-        + '<p style="color:var(--muted);font-weight:600;margin:8px 0 0;line-height:1.5">Um comprador quer seu <b style="color:var(--ink)">'+esc(car.name)+'</b> — desbloqueie para ver a oferta e negociar.</p>'
-        + '<div class="o-actions"><button class="btn btn-gold wide" data-action="buy-ofertas">🔓 Desbloquear por R$ 5,00</button>'
-        + '<button class="btn btn-ghost wide" data-action="nav" data-view="premium">👑 Completo e Magnata já incluem</button></div>'
+        + '<p style="margin:8px 0 0"><span class="chip gold" style="font-size:13px;padding:7px 13px">💰 LUCRO ALTO ++</span></p>'
+        + '<p style="color:#b45309;font-weight:800;margin:7px 0 0;line-height:1.45">Comprador premium: paga <b>acima do mercado</b>, margem maior que a do cliente comum da loja.</p>'
+        + '<p style="color:var(--muted);font-weight:600;margin:8px 0 0;line-height:1.5">Um comprador quer seu <b style="color:var(--ink)">'+esc(car.name)+'</b> — revele esta oferta pra ver o valor e negociar até ela expirar.</p>'
+        + '<div class="o-actions">'
+        + '<button class="btn btn-gold wide" data-action="offer-reveal-coin" data-id="'+o.id+'">👀 Revelar por 2 Moedas Turbo 🪙 (você tem '+num(state.coins||0)+')</button>'
+        + (rv.pistonCredits>0
+            ? '<button class="btn btn-lime wide" data-action="offer-reveal-pistons" data-id="'+o.id+'">🔩 Revelar por 4.000 Pistões (você tem '+num(state.pistons)+')</button>'
+            : '<p style="margin:0;color:var(--muted);font-weight:700;font-size:12.5px;text-align:center">🔩 Faltam '+offerPistonMissing()+' desbloqueio(s) com moeda pra liberar 1 por 4.000 Pistões</p>')
+        + '<button class="btn btn-ghost wide" data-action="buy-ofertas">🔓 Liberar de vez por R$ 5,00</button>'
+        + '<button class="btn btn-ghost wide" data-action="nav" data-view="premium">👑 Completo e Magnata já incluem ilimitado</button></div>'
         + '</div></article>';
     }
     return '<article class="card offer-card'+(o.golden?" golden":"")+'"><div class="o-photo"><img src="'+car.photo+'" alt="'+esc(car.name)+'" class="'+(car.hueCls||"")+'">'+timer+'</div>'
       + '<div class="o-body"><div class="o-buyer"><img src="'+avatarSrc(o.avatar)+'" alt="">'
-      + '<div><b>'+esc(o.buyerName)+(o.golden?' ⭐ dourado':"")+'</b><small>📍 '+esc(o.city)+' · quer seu '+esc(car.name)+' · '+RARITY[car.rarity]+'</small></div></div>'
+      + '<div><b>'+esc(o.buyerName)+(o.golden?' ⭐ dourado':"")+'</b><small>📍 '+esc(o.city)+' · quer seu '+esc(car.name)+' · '+RARITY[car.rarity]+(o.revealed&&!unlocked?' · 👀 revelada por você':"")+'</small></div></div>'
       + '<div class="o-value">'+money(o.offer)+'</div>'
+      + (function(){
+          var cost=item?item.cost:0, pp=cost?Math.round(profit/cost*100):0;
+          var alto=profit>0 && (pp>=25 || pct>=8);
+          return '<div style="background:linear-gradient(120deg,#052e16,#15803d);color:#fff;border-radius:15px;padding:12px 15px;margin:4px 0 8px">'
+            + '<small style="font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#bbf7d0">💰 Lucro se aceitar'+(alto?" · LUCRO ALTO ++":"")+'</small>'
+            + '<div style="font-family:Bricolage Grotesque;font-size:29px;font-weight:800;line-height:1.1">'+(profit>=0?"+":"")+money(profit)
+            + ' <span style="font-size:16px;color:#bbf7d0">('+(pp>=0?"+":"")+pp+'% sobre o custo)</span></div>'
+            + '<small style="font-weight:700;color:#dcfce7">Custo do carro: '+money(cost)+' · comprador premium paga acima do mercado</small></div>';
+        })()
       + '<div class="kv"><span>Vs. mercado ('+money(o.marketRef)+')</span><b style="color:'+(pct>=0?"#15803d":"var(--red)")+'">'+(pct>=0?"+":"")+pct+'%</b></div>'
-      + '<div class="kv"><span>Lucro se aceitar (custo '+money(item?item.cost:0)+')</span><b style="color:'+(profit>=0?"#15803d":"var(--red)")+'">'+(profit>=0?"+":"")+money(profit)+'</b></div>'
       + '<div class="o-actions"><button class="btn btn-lime" data-action="offer-accept" data-id="'+o.id+'">Aceitar ✓</button>'
       + '<button class="btn btn-deep" data-action="offer-negotiate" data-id="'+o.id+'">Negociar 🤝</button>'
       + '<button class="btn btn-ghost wide" data-action="offer-refuse" data-id="'+o.id+'">Recusar (esfria o carro 45 min)</button></div>'
@@ -5014,23 +5901,26 @@ function offerCalc(o,item){
   var car=carById(o.carId), slider=offerNego?offerNego.slider:0, method=offerNego?offerNego.method:"vista";
   var price=round100(o.offer*(1+slider/100));
   var perks=rankPerks();
-  var bonusChance=Math.min(25,(offerNego&&offerNego.useIpva&&state.ipva>0?12:0)+perks.chance+benefits().chance);
-  var methodBonus={vista:0,pix:10,cartao:6,fin:8,consorcio:0}[method]||0;
+  var bonusChance=Math.min(25,(offerNego&&offerNego.useIpva&&(state.ipva>0||eventIs("boost"))?12:0)+perks.chance+benefits().chance);
+  var methodBonus={vista:0,pix:pixTerms().offerChance,cartao:6,fin:8,consorcio:0}[method]||0;
   var chance=method==="consorcio"
     ? clamp(Math.round(58+(o.reliability-85)/3+bonusChance*0.5),10,92)
     : clamp(Math.round(90-2.2*slider+bonusChance+methodBonus),5,95);
+  if(eventIs("lucromax")) chance=100;
   var receivedTotal=price, detail="À vista no ato da entrega";
-  if(method==="pix"){ receivedTotal=round100(price*0.96); detail="Pix: −4% de desconto, cai na hora ⚡"; }
+  if(method==="pix"){ var pt2=pixTerms(); receivedTotal=round100(price*(1-pt2.disc/100));
+    detail="Pix: ele pede −"+pt2.disc+"% pra fechar na hora e a chance é menor que no cartão/financiamento"+(effTier()>=3?" (Premium aliviou 👑)":" — no Premium cai pra −4% 👑"); }
   else if(method==="cartao"){ receivedTotal=round100(price*0.94); detail="Cartão 12x: taxa de 6%, 1ª parcela em ~2 min, depois a cada 5 min"; }
   else if(method==="fin"){ receivedTotal=round100(price*0.30+price*0.70*1.09); detail="Financiamento: 30% de entrada + 12x com juros a seu favor"; }
   else if(method==="consorcio"){ detail="Consórcio: comissão de "+benefits().consRate+"% sobre a carta de "+money(round100(car.base))+" — o carro continua no estoque"; }
   var profitBase=receivedTotal-item.cost;
-  var superBonus=(offerNego&&offerNego.useSuper&&state.superLucro>0&&profitBase>0)?Math.round(profitBase*0.25):0;
+  var superBonus=(offerNego&&offerNego.useSuper&&(state.superLucro>0||eventIs("boost"))&&profitBase>0)?Math.round(profitBase*0.25):0;
   var comboBonus=profitBase>0?Math.round(profitBase*Math.min(state.combo,5)*0.03):0;
   var rankBonus=profitBase>0?Math.round(profitBase*perks.profit/100):0;
+  var boostBonus=profitBoostBonus(profitBase);
   return {car:car,price:price,chance:chance,receivedTotal:receivedTotal,detail:detail,
-    profit:receivedTotal+superBonus+comboBonus+rankBonus-item.cost,
-    superBonus:superBonus,comboBonus:comboBonus,rankBonus:rankBonus,method:method};
+    profit:receivedTotal+superBonus+comboBonus+rankBonus+boostBonus-item.cost,
+    superBonus:superBonus,comboBonus:comboBonus,rankBonus:rankBonus,boostBonus:boostBonus,method:method};
 }
 function renderOfferNego(){
   var o=offerById(offerNego.offerId);
@@ -5038,7 +5928,9 @@ function renderOfferNego(){
   var item=state.inventory.filter(function(i){return i.uid===o.uid;})[0];
   if(!item){ closeSheet(); render(); return; }
   var c=offerCalc(o,item), car=c.car;
-  var methods=[["vista","💵 À vista"],["pix","⚡ Pix"],["cartao","💳 Cartão 12x"],["fin","🏦 Financiamento"]];
+  var methods=[["vista","💵 À vista"],["pix","⚡ Pix −"+pixTerms().disc+"%"],
+    ["cartao","💳 Cartão 12x"+(payLocked("cartao")?" 🔒":payBaseLimit()>=999?"":" "+payUsed("cartao")+"/"+payLimit("cartao"))],
+    ["fin","🏦 Financiamento"+(payLocked("fin")?" 🔒":payBaseLimit()>=999?"":" "+payUsed("fin")+"/"+payLimit("fin"))]];
   if(consorcioUnlocked()) methods.push(["consorcio","🎟️ Consórcio"]);
   openSheet('<div class="sheet-head"><img class="avatar" style="width:60px;height:60px;border-radius:18px" src="'+avatarSrc(o.avatar)+'" alt="">'
     + '<div><h2>Negociar com '+esc(o.buyerName)+'</h2>'
@@ -5054,10 +5946,11 @@ function renderOfferNego(){
     + '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted)"><span>−20% fecha fácil</span><span id="offerSliderOut">'+(offerNego.slider>0?"+":"")+offerNego.slider+'% sobre a oferta</span><span>+10% arriscado</span></div></div>'
     + '<div class="method-pills">'+methods.map(function(m){
         return '<button data-action="offer-method" data-method="'+m[0]+'" class="'+(offerNego.method===m[0]?"active":"")+'">'+m[1]+'</button>';
-      }).join("")+'</div>'
+      }).join("")+'</div>'+payCounterHTML(offerNego.method)
+    + (eventIs("lucromax")?'<p class="slider-advice" style="background:linear-gradient(90deg,#052e16,#16a34a);color:#fff;border-color:#16a34a">💸 <b>LUCRO MÁXIMO:</b> joga no <b>+10%</b> — chance de <b>100%</b>, ninguém recusa!</p>':"")
     + '<div style="display:flex;gap:9px;flex-wrap:wrap">'
-    + '<button class="btn '+(offerNego.useIpva?"btn-gold":"btn-ghost")+'" data-action="offer-toggle-ipva">🧾 IPVA +12 chance ('+state.ipva+')</button>'
-    + '<button class="btn '+(offerNego.useSuper?"btn-gold":"btn-ghost")+'" data-action="offer-toggle-super">🚀 Super Lucro +25% ('+state.superLucro+')</button></div>'
+    + '<button class="btn '+(offerNego.useIpva?"btn-gold":"btn-ghost")+'" data-action="offer-toggle-ipva">🧾 IPVA +12 chance ('+(eventIs("boost")?"GRÁTIS 🎁":state.ipva)+')</button>'
+    + '<button class="btn '+(offerNego.useSuper?"btn-gold":"btn-ghost")+'" data-action="offer-toggle-super">🚀 Super Lucro +25% ('+(eventIs("boost")?"GRÁTIS 🎁":state.superLucro)+')</button></div>'
     + '<div class="deal-actions" style="margin-top:16px"><button class="btn btn-danger" data-action="offer-refuse" data-id="'+o.id+'">Recusar oferta</button>'
     + '<button class="btn btn-lime" data-action="offer-propose">Propor '+money(c.price)+' 🤝</button></div>');
   var slider=document.getElementById("offerSlider");
@@ -5077,6 +5970,7 @@ function renderOfferNego(){
   }
 }
 function completeOfferSale(o,item,calc){
+  payCountSale(calc.method);
   var car=calc.car, method=calc.method, now=Date.now();
   state.inventory=state.inventory.filter(function(i){return i.uid!==item.uid;});
   removeOffer(o,0);
@@ -5086,9 +5980,14 @@ function completeOfferSale(o,item,calc){
   state.stats.offerSales=(state.stats.offerSales||0)+1;
   if(calc.profit>state.stats.bestProfit) state.stats.bestProfit=calc.profit;
   if(o.golden) state.stats.goldenSold=(state.stats.goldenSold||0)+1;
+  eventTrackSale(calc.profit,o.golden);
+  if(eventIs("feirao")){
+    ensureEventState().run.offers++;
+    if(o.feiraoBoost) ensureEventState().run.offerExtra+=Math.round(calc.price-calc.price/1.15);
+  }
   state.combo++; if(state.combo>state.bestCombo) state.bestCombo=state.combo;
   checkGoal("sell",1); if(calc.profit>0) checkGoal("profit",calc.profit);
-  var extra=calc.superBonus+calc.comboBonus+calc.rankBonus;
+  var extra=calc.superBonus+calc.comboBonus+calc.rankBonus+(calc.boostBonus||0);
   if(method==="pix"||method==="vista"){
     state.cash+=calc.receivedTotal+extra;
     if(method==="pix") state.stats.pixSales=(state.stats.pixSales||0)+1;
@@ -5126,16 +6025,24 @@ function completeOfferSale(o,item,calc){
   checkAchievements(false);
 }
 function proposeOffer(){
+  if(offerNego && payLocked(offerNego.method)){
+    toast("🔒 Limite de hoje batido",payLabel(offerNego.method)+": "+payUsed(offerNego.method)+" de "+payLimit(offerNego.method)+" hoje. Libera +5/+15 aqui na tela, fecha no Pix/à vista, ou Premium ilimitado 👑","bad");
+    sfx("error"); return;
+  }
   var o=offerById(offerNego.offerId);
   if(!o){ closeSheet(); render(); return; }
   var item=state.inventory.filter(function(i){return i.uid===o.uid;})[0];
   if(!item){ closeSheet(); render(); return; }
   var calc=offerCalc(o,item);
-  if(offerNego.useIpva && state.ipva>0) state.ipva--;
+  var boostFreeO=eventIs("boost");
+  if(offerNego.useIpva && (state.ipva>0||boostFreeO)){
+    if(!boostFreeO) state.ipva--; else ensureEventState().run.boostsSaved++;
+  }
   var closed=Math.random()*100<calc.chance;
   closeSheet();
   if(!closed){
-    state.combo=0;
+    if(eventIs("combo")) ensureEventState().run.comboSaved++;
+    else state.combo=0;
     removeOffer(o,45);
     offerToChat(o,"refused");
     sfx("error"); vibrate(70);
@@ -5170,7 +6077,9 @@ function proposeOffer(){
     save(); render(); animateHUD(); checkRanking({}); checkAchievements(false);
     return;
   }
-  if(offerNego.useSuper && state.superLucro>0) state.superLucro--;
+  if(offerNego.useSuper && (state.superLucro>0||boostFreeO)){
+    if(!boostFreeO) state.superLucro--; else ensureEventState().run.boostsSaved++;
+  }
   completeOfferSale(o,item,calc);
 }
 function acceptOffer(id){
@@ -5218,10 +6127,10 @@ function viewEstoque(){
   }else{
     var dreams = state.dreams.map(carById).filter(Boolean);
     body = dreams.length ? '<div class="car-grid">'+dreams.map(function(c){
-        var p = state.prices[c.id], eff = priceFor(c), locked = isLocked(c);
-        return '<article class="card car-card">'+carVisual(c,{heart:true,lockCheck:true})
+        var p = state.prices[c.id], bd = priceBreakdown(c), eff = bd.eff, locked = isLocked(c);
+        return '<article class="card car-card">'+carVisual(c,{heart:true,lockCheck:true,bfTag:true})
           + '<div><h3>'+esc(c.name)+'</h3><div class="car-specs">'+c.year+' · '+c.hp+' cv · '+c.body+'</div></div>'
-          + '<div class="price-row">'+(c.coinCost?'<span class="coin-price"><span class="coin-ico">T</span> '+c.coinCost+' moedas</span>':'<span class="price">'+money(eff)+'</span>'+changeHTML(p.change))+'</div>'
+          + '<div class="price-row">'+(c.coinCost?'<span class="coin-price"><span class="coin-ico">T</span> '+c.coinCost+' moedas</span>':bd.bf?'<span class="price-old">'+money(bd.before)+'</span><span class="price" style="color:#b45309">'+money(eff)+'</span><span class="bf-chip">🏷️ −25%</span>':'<span class="price">'+money(eff)+'</span>'+changeHTML(p.change))+'</div>'
           + '<div class="actions">'+(locked
               ? '<button class="btn btn-deep" data-action="nav" data-view="premium">'+lockLabel(c)+'</button>'
               : c.coinCost
@@ -5362,7 +6271,7 @@ function viewPremios(){
   var claimAllCard=claimableTotal>0
     ? '<section class="card claim-all"><div><h3>🎁 '+claimableTotal+' prêmio(s) esperando</h3><p>Troféus, desafio e conquistas prontos — resgata tudo de uma vez, sem caçar botão.</p></div>'
       + '<button class="btn btn-gold" style="padding:15px 26px" data-action="claim-all">Resgatar tudo 🎉</button></section>' : "";
-  return viewHead("premios") + billAlertHTML() + goalPillHTML() + claimAllCard + achBanner + challenge + chestSectionHTML()
+  return viewHead("premios") + billAlertHTML() + goalPillHTML() + claimAllCard + eventsCardHTML() + achBanner + challenge + chestSectionHTML()
     + '<h2 class="section-title">Pista de troféus</h2><p class="section-sub">Cada venda rende troféus: cliente normal +1, cliente dourado +3. Resgate as recompensas pelo caminho.</p>'
     + '<div class="track">'+steps+'</div>' + premiumTrack;
 }
@@ -5525,7 +6434,8 @@ function offerBenefitsHTML(){
     + '<li>👑 <b>Épicos liberados</b> (patente Consultor com o pacote) <b>+ consórcio</b> com comissão de 7%</li>'
     + '<li>🎯 <b>+9 pts de chance</b> em toda negociação e <b>−8% no Mercado</b></li>'
     + '<li>⚡ <b>XP de patente em dobro</b>, diária ×1,75 e baú a cada 5 vendas</li>'
-    + '<li>💬 <b>Chat na hora e ilimitado</b> (grátis: nível 4 ou 25 vendas, 3 conversas)</li>'
+    + '<li>💬 <b>Chat na hora e ilimitado</b> (grátis: 3 conversas por dia, a fila só libera no dia seguinte)</li>'
+    + '<li>⚡ <b>Eventos relâmpago +15s</b> e aviso 1 min antes (Black Friday −25%, Lucro Máximo sem recusa…)</li>'
     + '<li>💌 <b>Ofertas no Estoque</b>: cada carro recebe ofertas de compradores pra você negociar em paralelo</li>'
     + '<li>👥 <b>2 funcionários</b> vendendo enquanto você está fora</li>'
     + '<li>💰 <b>R$ 1 milhão</b> de caixa, 4.500 Pistões, boosts, 50 Moedas Turbo e 1 Baú Épico</li>'
@@ -5539,7 +6449,7 @@ function planBenefits(id){
     "💰 <b>R$ 120 mil</b> de caixa + <b>1.000 Pistões</b> + 10 IPVA 🧾 + 8 Super Lucro 🚀 + <b>5 Moedas Turbo</b> 🪙",
     "🎁 <b>1 Baú Raro</b> da sorte · 🎨 <b>Tema exclusivo de Apoiador</b>"];
   if(id==="essencial") return [
-    "💬 <b>Chat liberado na hora</b> (sem esperar nível 4/25 vendas) · <b>10 conversas</b>",
+    "💬 <b>Chat liberado na hora</b> (sem esperar nível 4/25 vendas) · <b>6 conversas por dia</b> (grátis: 3)",
     "💜 <b>Carros Raros uma patente antes</b> (no Vendedor)",
     "🎯 <b>+5 pts de chance</b> · 🏷️ <b>−5% permanente</b> no Mercado",
     "⚡ <b>XP de patente +50%</b>, diária +35% e baú a cada 6 vendas",
@@ -5551,7 +6461,9 @@ function planBenefits(id){
     "🎟️ <b>Consórcio liberado</b>: comissão de <b>7%</b> + contemplado voltando",
     "🎯 <b>+9 pts de chance</b> · 🏷️ <b>−8% no Mercado</b>",
     "⚡ <b>XP em dobro</b>, diária ×1,75, baú a cada <b>5 vendas</b>",
-    "💬 <b>Chat na hora e ilimitado</b> · cliente esfria devagar",
+    "💬 <b>Chat na hora e ilimitado</b> (grátis: só 3 por dia) · cliente esfria devagar",
+    "⚡ <b>Eventos relâmpago +15s</b> pra você + aviso 1 min antes de começar",
+    "🏦💳 <b>Financiamento e cartão ilimitados</b> (grátis: 3 de cada por dia) · ⚡ Pix com desconto menor (−4%)",
     "💌 <b>Ofertas no Estoque incluídas</b> (avulso custa R$ 5): compradores ofertando nos seus carros, você negocia no slider",
     "👥 <b>2 funcionários</b> vendendo enquanto você está fora",
     "💰 <b>R$ 1 milhão</b> + 4.500 Pistões + boosts + <b>50 Moedas</b> + 1 Baú Épico",
@@ -5564,6 +6476,7 @@ function planBenefits(id){
     "👥 <b>4 funcionários</b> offline · ⭐ cliente dourado bem mais frequente",
     "💌 <b>Ofertas no Estoque incluídas</b> + mais ofertas ativas ao mesmo tempo",
     "🎟️ Comissão de consórcio de <b>9%</b> · calote bem menor",
+    "⚡ <b>Eventos relâmpago +15s</b> + aviso 1 min antes · 💬 chat ilimitado",
     "💰 <b>R$ 1,8 milhão</b> + 9.000 Pistões + boosts + <b>120 Moedas</b> + 1 Baú Lendário",
     "🅿️ Estoque máximo de <b>60 vagas</b> · insígnia e moldura Magnata"];
 }
@@ -5652,13 +6565,17 @@ function spendOptions(){
      desc:"Um empurrão na escada de patentes (o multiplicador do seu plano ainda aplica)."},
     {kind:"xp750",icon:"🚀",name:"Acelerar patente +750 XP",cost:35,owned:false,
      desc:"O pacote grande de XP pra quem quer a próxima insígnia logo."},
+    {kind:"lucro10",icon:"📈",name:"Boost de lucro +10% (10 min)",cost:3,owned:profitBoostLeft()>=30*60000,
+     desc:"Todas as vendas rendem +10% de lucro por 10 minutos. Renovar soma tempo até 30 min. Combina com Super Lucro e eventos."},
+    {kind:"cupom25",icon:"🏷️",name:"Cupom forte −25% no Mercado",cost:5,owned:(state.couponPct||0)>=25,
+     desc:"−25% na próxima compra com caixa no Mercado. Consumível: usou, acabou — compra de novo quando quiser."},
     {kind:"contas",icon:"🧾",name:"Quitar contas da loja",cost:18,owned:!!(state.bill&&state.bill.paid),
      desc:"Paga as contas do dia com moedas e libera o lucro cheio das vendas."},
-    {kind:"tema-neon",icon:"🌌",name:"Tema Neon",cost:35,owned:themeUnlocked("neon"),
+    {kind:"tema-neon",icon:"🌌",name:"Tema Neon",cost:35,owned:themeReallyUnlocked("neon"),
      desc:"HUB com brilho neon roxo e ciano. Estilo de quem manda no pátio à noite."},
-    {kind:"tema-dourado",icon:"👑",name:"Tema Dourado",cost:45,owned:themeUnlocked("dourado"),
+    {kind:"tema-dourado",icon:"👑",name:"Tema Dourado",cost:45,owned:themeReallyUnlocked("dourado"),
      desc:"O dourado do Acesso Completo, sem precisar do pacote."},
-    {kind:"tema-magnata",icon:"🌌",name:"Tema + Moldura Magnata",cost:70,owned:themeUnlocked("magnata"),
+    {kind:"tema-magnata",icon:"🌌",name:"Tema + Moldura Magnata",cost:70,owned:themeReallyUnlocked("magnata"),
      desc:"A moldura mais absurda do jogo na sua patente e na HUB."}
   ];
 }
@@ -5865,7 +6782,7 @@ function grantPlan(id){
   }
   state.planRewardTier=Math.max(state.planRewardTier||0,plan.tier);
   state.planPaid=Math.max(state.planPaid||0,plan.price);
-  applyReward(reward);
+  applyReward(reward,{noEventDouble:true});
   syncPlan(); save(); render(); animateHUD(); applyTheme();
   sfx("rankup"); confetti(130); vibrate([80,50,80,50,160]);
   burst(window.innerWidth/2,window.innerHeight*0.38);
@@ -6040,7 +6957,14 @@ function convInterest(c){
   return clamp(Math.round((c.interestBase||70)-mins*decayPerMin),0,100);
 }
 function activeChats(){ return (state.chats||[]).filter(function(c){return c.status==="active";}); }
-function usableChats(){ return activeChats().slice(0,chatLimit()); }
+function usableChats(){
+  var opened=ensureChatDay().opened;
+  return activeChats().filter(function(c){ return opened.indexOf(c.id)>=0; });
+}
+function queuedChats(){
+  var opened=ensureChatDay().opened;
+  return activeChats().filter(function(c){ return opened.indexOf(c.id)<0; });
+}
 function convById(id){ return (state.chats||[]).filter(function(c){return c.id===id;})[0]; }
 function chatMsg(c,from,text){
   c.messages.push({from:from,text:text,at:Date.now()});
@@ -6131,12 +7055,16 @@ function chatCalc(conv,item,slider,method){
   var chance=55 + (-slider)*2.0 + (conv.reliability-85)/3 + Math.min(22,perks.chance + benefits().chance)
     + (convInterest(conv)-50)/5 + (conv.contemplado?35:0);
   var receivedTotal=price+bonus, detail="";
-  if(method==="pix"){ chance+=16; receivedTotal=round100(price*0.96)+bonus; detail="Pix: −4% de desconto, cai na hora ⚡"; }
+  if(method==="pix"){ var pt=pixTerms(); chance+=pt.chatChance; receivedTotal=round100(price*(1-pt.disc/100))+bonus;
+    detail="Pix: ele pede −"+pt.disc+"% pra fechar na hora e a chance é menor que no cartão/financiamento"+(effTier()>=3?" (Premium aliviou 👑)":" — no Premium cai pra −4% 👑"); }
   else if(method==="cartao"){ chance+=8; receivedTotal=round100(price*0.94)+bonus; detail="Cartão 12x: taxa da maquininha de 6%, 1ª parcela em ~2 min, depois a cada 5 min"; }
   else if(method==="fin"){ chance+=10; receivedTotal=round100(price*0.30 + price*0.70*1.09)+bonus; detail="Financiamento: 30% de entrada + 12x com juros a seu favor (total ≈1,06×)"; }
   else detail="À vista no ato da entrega";
   chance=clamp(Math.round(chance),5,conv.contemplado?97:95);
-  return {car:car,price:price,bonus:bonus,receivedTotal:receivedTotal,profit:receivedTotal-item.cost,chance:chance,detail:detail};
+  if(eventIs("lucromax")) chance=100;
+  var boostBonus=profitBoostBonus(receivedTotal-item.cost);
+  if(boostBonus) detail+=" · 📈 boost de lucro +10%: +"+money(boostBonus);
+  return {car:car,price:price,bonus:bonus,receivedTotal:receivedTotal+boostBonus,boostBonus:boostBonus,profit:receivedTotal+boostBonus-item.cost,chance:chance,detail:detail};
 }
 function consorcioCalc(conv){
   var carta=round100(carById(conv.desiredCarId).base);
@@ -6144,6 +7072,7 @@ function consorcioCalc(conv){
   return {carta:carta,rate:rate,commission:round100(carta*rate/100),chance:clamp(58+(convInterest(conv)-50)/4,10,92)};
 }
 function completeChatSale(conv,item,calc,method){
+  payCountSale(method);
   var car=calc.car, price=calc.price;
   var calote=conv.type==="suspect" && Math.random()*100<caloteChance(conv);
   var caloteFactor=calote?0.60:1;
@@ -6159,6 +7088,7 @@ function completeChatSale(conv,item,calc,method){
   state.stats.sold++; state.stats.soldValue+=price; state.stats.profit+=calc.profit;
   if(calc.profit>state.stats.bestProfit) state.stats.bestProfit=calc.profit;
   if(conv.type==="golden") state.stats.goldenSold=(state.stats.goldenSold||0)+1;
+  eventTrackSale(calc.profit,conv.type==="golden");
   state.stats.chatRecovered=(state.stats.chatRecovered||0)+1;
   state.combo++; if(state.combo>state.bestCombo) state.bestCombo=state.combo;
   checkGoal("sell",1); if(calc.profit>0) checkGoal("profit",calc.profit);
@@ -6306,9 +7236,9 @@ function maybeConsorcioDraw(fromLoad){
       clearInterval(iv);
       var winner=null;
       waiting.forEach(function(c){
-        var chance=12+(c.lance?15:0);
+        var chance=12+(c.lance?15:0)+(c.lanceStrong?30:0);
         if(!winner && Math.random()*100<chance) winner=c;
-        c.lance=false;
+        c.lance=false; c.lanceStrong=false;
       });
       if(winner){
         winner.status="contemplado"; winner.contemplatedAt=Date.now(); winner.contemplatedDay=state.day; highlightCartaId=winner.id;
@@ -6349,7 +7279,7 @@ function employeesRate(){
 
 function convListHTML(){
   var usable=usableChats();
-  var queued=activeChats().slice(chatLimit());
+  var queued=queuedChats();
   var closed=(state.chats||[]).filter(function(c){return c.status==="closed";}).slice(0,4);
   function item(c,locked){
     var last=c.messages[c.messages.length-1];
@@ -6357,9 +7287,12 @@ function convListHTML(){
     return '<button class="conv-item'+(openChatId===c.id?" active":"")+'" data-action="'+(locked?"chat-locked-item":"open-conv")+'" data-id="'+c.id+'" '+(locked?'style="opacity:.65"':"")+'>'
       + '<img src="'+avatarSrc(c.avatar)+'" alt="">'
       + '<span class="c-main"><b>'+esc(c.name)+(c.contemplado?' 🎉':"")+(c.type==="golden"?' ⭐':"")+'</b>'
-      + '<span class="c-last">'+(locked?"🔒 Na fila — interesse congelado até abrir vaga":esc(last?last.text:""))+'</span>'
-      + '<span class="interest-bar"><i style="width:'+interest+'%"></i></span>'
-      + '<span class="c-last">🔥 interesse '+interest+'% · quer '+esc(c.body)+' · sonho: '+esc(carById(c.desiredCarId).name)+'</span></span>'
+      + '<span class="c-last">'+(locked?"🔒 Na fila — libera amanhã (interesse congelado)":esc(last?last.text:""))+'</span>'
+      + (c.status==="closed"
+          ? '<span class="c-last">✅ fechado · quer '+esc(c.body)+' · sonho: '+esc(carById(c.desiredCarId).name)+'</span>'
+          : '<span class="interest-bar"><i style="width:'+interest+'%"></i></span>'
+            + '<span class="c-last">🔥 interesse '+interest+'% · quer '+esc(c.body)+' · sonho: '+esc(carById(c.desiredCarId).name)+'</span>')
+      + '</span>'
       + '<span class="c-meta"><span class="c-time">'+timeAgo(c.lastMsgAt)+'</span>'
       + (c.unread>0&&!locked?'<span class="c-unread">'+c.unread+'</span>':"")+'</span></button>';
   }
@@ -6367,9 +7300,19 @@ function convListHTML(){
   if(!usable.length && !queued.length)
     html+='<div class="card empty"><span class="big">💬</span><h3>Nenhum cliente no chat ainda</h3><p>Quando alguém recusar sua proposta na negociação, ele aparece aqui pra você recuperar no Pix, cartão ou financiamento.</p><button class="btn btn-lime" data-action="nav" data-view="vendas">Ir vender →</button></div>';
   if(usable.length || queued.length)
-    html+='<p class="chat-queue-note">💬 <b>'+usable.length+' conversa(s) ativa(s)</b> agora'
-      + (queued.length?' · <b>'+queued.length+' na fila</b> (limite do seu plano: '+(chatLimit()>=999?"ilimitado":chatLimit())+'). Quem está na fila tem o <b>interesse congelado</b> e entra assim que você fechar uma ativa.':' · limite do seu plano: '+(chatLimit()>=999?"ilimitado":chatLimit())+' conversas.')
-      + (effTier()<3?' Completo libera ilimitadas 👑':"")+'</p>';
+    html+='<p class="chat-queue-note">💬 '+(chatLimit()>=999
+        ? '<b>Conversas ilimitadas</b> no seu plano 👑 · '+usable.length+' ativa(s) agora.'
+        : '<b>'+chatOpenedToday()+' de '+chatLimitToday()+' conversas de hoje usadas</b>'+(chatDayBonus()?' (inclui +'+chatDayBonus()+' liberadas hoje)':"")+' · '+usable.length+' ativa(s) agora'
+          + (queued.length?' · <b>'+queued.length+' na fila</b> — fechou uma, <b>não entra outra hoje</b>: a fila libera <b>amanhã</b> com novas '+chatLimit()+' (interesse congelado, ninguém esfria esperando).':' — novas conversas só amanhã, ou libera mais aqui embaixo.')
+          + ' <b>Completo/Magnata: conversas ilimitadas, sem esperar o dia seguinte.</b> Quem é Premium, manda no pátio. 👑')
+      + '</p>'
+      + (chatLimit()>=999 ? ""
+        : '<div style="display:flex;gap:9px;flex-wrap:wrap;margin:-2px 0 12px">'
+          + '<button class="btn '+(state.chatDay.extraPistons?"btn-ghost":"btn-gold")+'" data-action="chat-extra-pistons" '+(state.chatDay.extraPistons?"disabled":"")+'>'
+          + (state.chatDay.extraPistons?"✓ +5 conversas de hoje liberadas":"+5 conversas hoje por 10.000 Pistões 🔩")+'</button>'
+          + '<button class="btn '+(state.chatDay.extraCoins?"btn-ghost":"btn-gold")+'" data-action="chat-extra-coins" '+(state.chatDay.extraCoins?"disabled":"")+'>'
+          + (state.chatDay.extraCoins?"✓ +15 conversas de hoje liberadas":"+15 conversas hoje por 4 Moedas Turbo 🪙")+'</button>'
+          + '<span style="align-self:center;color:var(--muted);font-weight:700;font-size:12.5px">Vale só pra hoje · 1x por dia cada · saldo: '+num(state.pistons)+' 🔩 · '+num(state.coins||0)+' 🪙</span></div>');
   html+=usable.map(function(c){return item(c,false);}).join("");
   html+=queued.map(function(c){return item(c,true);}).join("");
   if(closed.length){
@@ -6410,9 +7353,9 @@ function chatPaneHTML(conv){
       return '<button class="car-pick'+(chatProposal.uid===i.uid?" on":"")+'" data-action="chat-pick-car" data-uid="'+i.uid+'"><img src="'+car.photo+'" alt="">'+esc(car.name)+'</button>';
     }).join(""):'<p style="margin:0;color:var(--muted);font-weight:700">Você não tem '+esc(conv.body)+' compatível no estoque. <button class="btn btn-lime" style="padding:8px 14px;margin-left:6px" data-action="chat-goto-market" data-id="'+conv.desiredCarId+'">Ver o '+esc(carById(conv.desiredCarId).name)+' no Mercado →</button></p>';
     var methods=[
-      ["pix","⚡ Pix","−4% no preço, +chance, cai na hora"],
-      ["cartao","💳 Cartão 12x","Taxa 6% · parcela a cada 5 min · antecipável −10%"],
-      ["fin","🏦 Financiamento","30% entrada + 12x com juros pra você"],
+      ["pix","⚡ Pix","Ele pede −"+pixTerms().disc+"% e a chance é menor — mas cai na hora"],
+      ["cartao","💳 Cartão 12x"+(payLocked("cartao")?" 🔒":""),"Taxa 6% · parcela a cada 5 min"+(payBaseLimit()>=999?"":" · hoje "+payUsed("cartao")+"/"+payLimit("cartao"))],
+      ["fin","🏦 Financiamento"+(payLocked("fin")?" 🔒":""),"30% entrada + 12x com juros pra você"+(payBaseLimit()>=999?"":" · hoje "+payUsed("fin")+"/"+payLimit("fin"))],
       ["vista","💵 À vista","Preço cheio no ato"]
     ].map(function(m){
       return '<button class="pay-method'+(chatProposal.method===m[0]?" on":"")+'" data-action="chat-method" data-method="'+m[0]+'"><b>'+m[1]+'</b><small>'+m[2]+'</small></button>';
@@ -6448,12 +7391,13 @@ function chatPaneHTML(conv){
       + (consorcioUnlocked()?'<button data-action="chat-quick" data-kind="consorcio">Que tal um consórcio? 🎟️</button>':"")
       + (lateHere?'<button data-action="cobrar" data-id="'+lateHere.id+'" style="border-color:#fda4af;color:var(--red)">📩 Cobrar parcela atrasada ('+money(lateHere.installment)+')</button>':"")
       + '<button data-action="chat-boost-interest" style="border-color:#fcd34d;color:#92400e">🔥 Reacender interesse +25 · '+num(chatBoostCost(conv))+' 🔩</button>'
+      + '<button data-action="chat-boost-max" style="border-color:#f5b301;color:#92400e">🔥🔥 Interesse 100% agora · 2 🪙</button>'
       + '</div>'
       + '<div><p style="margin:0 0 8px;font-weight:800">🚗 Carro da proposta</p><div class="car-pick-row">'+carPicks+'</div></div>'
       + '<div class="slider-box" style="margin:0"><label for="chatSlider"><span>Preço vs oferta do cliente</span><output id="chatSliderOut">'+(chatProposal.slider>0?"+":"")+chatProposal.slider+'%</output></label>'
       + '<input type="range" id="chatSlider" min="-20" max="10" step="1" value="'+chatProposal.slider+'" aria-label="Desconto ou acréscimo da proposta">'
       + '<div class="slider-scale"><span>−20% · fecha fácil</span><span>oferta</span><span>+10% · arriscado</span></div></div>'
-      + '<div><p style="margin:0 0 8px;font-weight:800">💳 Forma de pagamento <small style="color:var(--faint)">(simulação do jogo)</small></p><div class="pay-methods">'+methods+'</div></div>'
+      + '<div><p style="margin:0 0 8px;font-weight:800">💳 Forma de pagamento <small style="color:var(--faint)">(simulação do jogo)</small></p><div class="pay-methods">'+methods+'</div>'+payCounterHTML(chatProposal.method)+'</div>'
       + calcHtml
       + '<button class="btn btn-lime" style="padding:16px;font-size:16.5px" data-action="chat-propose">'
       + (chatProposal.method==="consorcio"?"Oferecer consórcio 🎟️"
@@ -6465,8 +7409,10 @@ function chatPaneHTML(conv){
     + '<img src="'+avatarSrc(conv.avatar)+'" alt="Foto de '+esc(conv.name)+'">'
     + '<div style="flex:1;min-width:180px"><h3>'+esc(conv.name)+(conv.contemplado?' <span class="chip gold">🎉 contemplado!</span>':"")+'</h3>'
     + '<p>📍 '+esc(conv.city)+' · quer '+esc(conv.body)+' · sonho: '+esc(carById(conv.desiredCarId).name)+' · confiabilidade '+conv.reliability+'%</p>'
-    + '<div class="interest-bar" style="max-width:280px"><i style="width:'+interest+'%"></i></div>'
-    + '<p>🔥 Interesse '+interest+'%'+(interest<35?' — esfriando! Fecha logo ou ele some 🥶':interest>=75?' — quente, aproveita!':"")+'</p></div></div>'
+    + (conv.status==="closed"
+        ? '<p style="color:#15803d;font-weight:900">✅ Negócio fechado — cliente recuperado 🎉</p></div></div>'
+        : '<div class="interest-bar" style="max-width:280px"><i style="width:'+interest+'%"></i></div>'
+          + '<p>🔥 Interesse '+interest+'%'+(interest<35?' — esfriando! Fecha logo ou ele some 🥶':interest>=75?' — quente, aproveita!':"")+'</p></div></div>')
     + '<div class="chat-msgs" id="chatMsgs">'+msgs+'</div>'
     + '<div class="chat-tools">'+tools+'</div></section>';
 }
@@ -6521,10 +7467,12 @@ function consorcioHTML(){
           + (c.commission?' · comissão ganha: <b style="color:#15803d">'+money(c.commission)+'</b>':"")
           + (c.soldDay?' · vendida no dia '+c.soldDay+" da loja":"")
           + '<br>⏳ aguardando sorteio · próximo em <b data-draw-countdown>'+fmtCountdown(state.consorcioNextDrawAt-Date.now())+'</b>'
-          + (c.lance?" · lance dado (+chance) 🎯":"")+'</small></div>'
-          + '<div class="f-val">'+(!c.lance
-              ?'<button class="btn btn-gold" style="padding:8px 13px" data-action="lance" data-id="'+c.id+'">Lance · 400 🔩 🎯</button>'
-              :'<b>🎯</b>')+'</div></div>';
+          + (c.lanceStrong?" · lance forte dado (+chance grande) 🎯🎯":c.lance?" · lance dado (+chance) 🎯":"")+'</small></div>'
+          + '<div class="f-val" style="display:grid;gap:7px">'+(!c.lance
+              ?'<button class="btn btn-gold" style="padding:8px 13px" data-action="lance" data-id="'+c.id+'">Lance · 400 🔩 🎯</button>' : "")
+          + (!c.lanceStrong
+              ? '<button class="btn btn-deep" style="padding:8px 13px" data-action="lance-forte" data-id="'+c.id+'">Lance forte · 3 🪙 🎯</button>'
+              : '<b>🎯🎯</b>')+'</div></div>';
       }).join(""):'<p style="color:var(--muted);font-weight:600">Nenhuma carta aguardando sorteio. No chat, ofereça consórcio pra quem achou o carro caro demais pra comprar agora.</p>')
     + (done.length?'<h3 style="margin-top:18px">🎉 Histórico de contemplados</h3>'+done.map(function(c){
         return '<div class="fin-row" id="carta-'+c.id+'"><img src="'+avatarSrc(c.avatar)+'" alt="">'
@@ -6597,7 +7545,7 @@ function viewChat(){
       + '<button class="btn btn-lime" style="padding:14px 26px" data-action="nav" data-view="vendas">Vender pra subir de nível →</button>'
       + '<button class="btn btn-gold" style="padding:14px 26px" data-action="spend-coins" data-kind="chat">Liberar por 10 moedas 🪙</button>'
       + '<button class="btn btn-gold" style="padding:14px 26px" data-action="nav" data-view="premium">⚡ Essencial R$ 9,90 libera na hora</button></div>'
-      + '<p style="color:var(--faint);font-size:13px;font-weight:700;margin-top:14px">Grátis desbloqueia jogando no nível 4 ou com 25 vendas (3 conversas ativas; a fila não esfria) · Essencial libera na hora com 10 conversas · Completo é ilimitado.</p></section>';
+      + '<p style="color:var(--faint);font-size:13px;font-weight:700;margin-top:14px">Grátis desbloqueia jogando no nível 4 ou com 25 vendas (3 conversas por dia; fechou, a fila só libera no dia seguinte) · Essencial libera na hora com 6 por dia · Completo/Magnata é ilimitado.</p></section>';
   }else{
     var usable=usableChats();
     if(openChatId && !convById(openChatId)) openChatId=null;
@@ -6738,16 +7686,18 @@ function dealCalc(item){
   var profitBase = price + bonus - item.cost;
   var overdue = billOverdue();
   var profitEff = (overdue && profitBase>0) ? profitBase/2 : profitBase;
-  var superBonus = (nego.useSuper && state.superLucro>0 && profitEff>0) ? Math.round(profitEff*0.25) : 0;
+  var superBonus = (nego.useSuper && (state.superLucro>0 || eventIs("boost")) && profitEff>0) ? Math.round(profitEff*0.25) : 0;
   var comboBonus = profitEff>0 ? Math.round(profitEff * Math.min(state.combo,5) * 0.03) : 0;
   var perks = rankPerks();
   var rankBonus = profitEff>0 ? Math.round(profitEff * perks.profit/100) : 0;
-  var received = Math.round(item.cost + profitEff + superBonus + comboBonus + rankBonus);
-  var bonusChance = Math.min(25, (nego.useIpva && state.ipva>0 ? 12 : 0) + perks.chance + benefits().chance);
+  var boostBonus = profitBoostBonus(profitEff);
+  var received = Math.round(item.cost + profitEff + superBonus + comboBonus + rankBonus + boostBonus);
+  var bonusChance = Math.min(25, (nego.useIpva && (state.ipva>0 || eventIs("boost")) ? 12 : 0) + perks.chance + benefits().chance);
   var chance = clamp(Math.round(90 - 2.2*nego.slider + bonusChance), 5, 92);
   if(state.client.tutorial && state.stats.sold===0) chance = 100;
+  if(eventIs("lucromax")) chance = 100; /* ninguem recusa, nem no maximo */
   return {car:car,offer:offer,price:price,bonus:bonus,profitBase:profitBase,profitEff:profitEff,
-          superBonus:superBonus,comboBonus:comboBonus,rankBonus:rankBonus,perks:perks,bonusChance:bonusChance,received:received,profit:received-item.cost,chance:chance,overdue:overdue};
+          superBonus:superBonus,comboBonus:comboBonus,rankBonus:rankBonus,boostBonus:boostBonus,perks:perks,bonusChance:bonusChance,received:received,profit:received-item.cost,chance:chance,overdue:overdue};
 }
 function acceptClient(){
   var compat = compatibleItems();
@@ -6795,14 +7745,20 @@ function renderNego(){
     + '<input type="range" id="priceSlider" min="0" max="30" step="1" value="'+nego.slider+'" aria-label="Percentual acima da oferta">'
     + comboBandHTML(comboBand(Math.min(25,rankPerks().chance+benefits().chance),0,30),0,30)
     + '<div class="slider-scale"><span>+0% · fecha fácil</span><span>chance ~60–72% na faixa</span><span>+30% · arriscado</span></div>'
-    + '<p class="slider-advice">🔥 Fica na <b>faixa do combo</b>: pedir +18–20% parece render mais, mas a recusa zera o combo (e queima o IPVA). Na faixa, o combo vivo paga mais no fim. Seu último slider fica lembrado.</p></div>'
+    + (eventIs("lucromax")
+        ? '<p class="slider-advice" style="background:linear-gradient(90deg,#052e16,#16a34a);color:#fff;border-color:#16a34a">💸 <b>LUCRO MÁXIMO rolando:</b> joga o slider no <b>+30%</b> — ninguém recusa, chance de <b>100%</b>! Corre, dura segundos!</p></div>'
+        : eventIs("combo")
+        ? '<p class="slider-advice" style="background:linear-gradient(90deg,#450a0a,#dc2626);color:#fff;border-color:#dc2626">🔥 <b>COMBO BLINDADO:</b> pode pedir alto — se recusar, seu combo <b>não zera</b>!</p></div>'
+        : '<p class="slider-advice">🔥 Fica na <b>faixa do combo</b>: pedir +18–20% parece render mais, mas a recusa zera o combo (e queima o IPVA). Na faixa, o combo vivo paga mais no fim. Seu último slider fica lembrado.</p></div>')
     + '<div class="toggles">'
-    +   '<button class="toggle'+(nego.useIpva?" on":"")+'" data-action="toggle-ipva" '+(state.ipva>0?"":"disabled")+'>'
-    +     '<span class="sw"></span><span><b>🧾 Usar IPVA ('+state.ipva+')</b><small>+12 pontos na chance. Consome 1 mesmo se recusar. Guarda pra venda grande!</small></span></button>'
-    +   '<button class="toggle'+(nego.useSuper?" on":"")+'" data-action="toggle-super" '+(state.superLucro>0?"":"disabled")+'>'
-    +     '<span class="sw"></span><span><b>🚀 Super Lucro ('+state.superLucro+')</b><small>+25% no lucro se fechar. Consome 1 por venda.</small></span></button>'
+    +   '<button class="toggle'+(nego.useIpva?" on":"")+'" data-action="toggle-ipva" '+((state.ipva>0||eventIs("boost"))?"":"disabled")+'>'
+    +     '<span class="sw"></span><span><b>🧾 Usar IPVA ('+(eventIs("boost")?"GRÁTIS 🎁":state.ipva)+')</b><small>'+(eventIs("boost")?"Boost Grátis rolando: +12 de chance sem consumir nada!":"+12 pontos na chance. Consome 1 mesmo se recusar. Guarda pra venda grande!")+'</small></span></button>'
+    +   '<button class="toggle'+(nego.protectCombo?" on":"")+'" data-action="toggle-protect-combo">'
+    +     '<span class="sw"></span><span><b>🛡️ Proteger combo ('+state.combo+') · 2 🪙</b><small>Se recusar, seu combo não zera. Cobra 2 Moedas ao propor.</small></span></button>'
+    +   '<button class="toggle'+(nego.useSuper?" on":"")+'" data-action="toggle-super" '+((state.superLucro>0||eventIs("boost"))?"":"disabled")+'>'
+    +     '<span class="sw"></span><span><b>🚀 Super Lucro ('+(eventIs("boost")?"GRÁTIS 🎁":state.superLucro)+')</b><small>'+(eventIs("boost")?"Boost Grátis rolando: +25% no lucro sem consumir nada!":"+25% no lucro se fechar. Consome 1 por venda.")+'</small></span></button>'
     + '</div>'
-    + ((state.ipva<=0||state.superLucro<=0)
+    + ((!eventIs("boost") && (state.ipva<=0||state.superLucro<=0))
         ? '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px">'
           + (state.ipva<=0?(state.pistons>=boostSinglePrice("ipva")
               ? '<button class="btn btn-gold" data-action="buy-boost-single" data-kind="ipva">🧾 Comprar 1 IPVA · '+num(boostSinglePrice("ipva"))+' 🔩</button>'
@@ -6845,7 +7801,12 @@ function updateDealSummary(animate){
     + (d.superBonus ? '<div class="kv"><span>🚀 Bônus Super Lucro (+25%)</span><b style="color:#a8d92e">+'+money(d.superBonus)+'</b></div>' : "")
     + (d.comboBonus ? '<div class="kv"><span>🔥 Bônus de combo x'+state.combo+'</span><b style="color:#ffd94d">+'+money(d.comboBonus)+'</b></div>' : "")
     + (d.rankBonus ? '<div class="kv"><span>🎖️ Bônus de patente ('+esc(myRank().name)+' +'+d.perks.profit+'% lucro)</span><b style="color:#ffd94d">+'+money(d.rankBonus)+'</b></div>' : "")
+    + (d.boostBonus ? '<div class="kv"><span>📈 Boost de lucro +10% ('+fmtEventTime(profitBoostLeft())+')</span><b style="color:#a8d92e">+'+money(d.boostBonus)+'</b></div>' : "")
+    + (eventIs("lucromax") ? '<div class="kv"><span>💸 LUCRO MÁXIMO</span><b style="color:#a8d92e">ninguém recusa — nem no +30%!</b></div>' : "")
+    + (eventIs("boost") ? '<div class="kv"><span>🎁 BOOST GRÁTIS</span><b style="color:#5eead4">IPVA e Super sem consumir</b></div>' : "")
+    + (eventIs("combo") ? '<div class="kv"><span>🔥 COMBO BLINDADO</span><b style="color:#fca5a5">recusa não zera o combo</b></div>' : "")
     + (function(){ var band=comboBand(Math.min(25,d.perks.chance+benefits().chance),0,30);
+        if(eventIs("lucromax")||eventIs("combo")) return "";
         return nego.slider>band.hi
           ? '<div class="kv"><span>⚠️ Acima da faixa do combo (+'+band.lo+'% a +'+band.hi+'%)</span><b style="color:#fb7185">recusa zera o combo</b></div>'
           : '<div class="kv"><span>🔥 Na faixa do combo (+'+band.lo+'% a +'+band.hi+'%)</span><b style="color:#a8d92e">combo protegido</b></div>'; })()
@@ -6932,7 +7893,7 @@ function backToClient(){
 }
 function openCarDetail(carId){
   var car = carById(carId), c = state.client, first = c.name.split(" ")[0];
-  var locked = isLocked(car), price = priceFor(car), p = state.prices[car.id];
+  var locked = isLocked(car), bd = priceBreakdown(car), price = bd.eff, p = state.prices[car.id];
   var isFlash = flashActive() && state.flash.carId===car.id;
   var offer = offerEstimate(car);
   var bonus = bonusApplies(c.bonus,car) ? c.bonus.amount : 0;
@@ -6969,7 +7930,8 @@ function openCarDetail(carId){
     + '<button class="sheet-close" data-action="close-sheet" aria-label="Fechar">✕</button></div>'
     + '<div class="detail-photo'+(locked?" locked-photo":"")+'"><span class="rarity r-'+car.rarity+'">'+RARITY[car.rarity]+'</span>'
     + '<img src="'+car.photo+'" alt="'+esc(car.name)+' — foto de showroom" class="'+(car.hueCls||"")+'">'
-    + (isFlash ? '<span class="flash-tag">⚡ −'+state.flash.discount+'% · <span data-countdown>5:00</span></span>' : "")
+    + (bd.bf ? '<span class="bf-tag">🏷️ BLACK FRIDAY −25% · economiza '+money(bd.saved)+'</span>'
+        : isFlash ? '<span class="flash-tag">⚡ −'+state.flash.discount+'% · <span data-countdown>5:00</span></span>' : "")
     + (locked ? '<div class="lock-veil"><span class="lock">'+lockLabel(car)+'</span></div>' : "")
     + '</div>'
     + (marketFocus ? '<div class="alert" style="background:var(--gold-bg);border-color:#fcd34d;color:#92400e">🙋 <span><b>'+esc(c.name)+' está esperando</b> — comprando esse carro, você volta direto pra mesa de negociação, sem trocar de cliente nem perder o bônus.</span></div>' : "")
@@ -6979,7 +7941,7 @@ function openCarDetail(carId){
     + '<div class="math-box">'
     +   (car.coinCost
         ? '<div class="kv"><span>Você compra com Moedas Turbo</span><b>−'+car.coinCost+' moedas 🪙</b></div>'
-        : '<div class="kv"><span>Você compra no Mercado'+(isFlash?" (promoção ⚡)":"")+'</span><b>−'+money(price)+'</b></div>')
+        : '<div class="kv"><span>Você compra no Mercado'+(bd.bf?" (Black Friday −25% 🏷️)":isFlash?" (promoção ⚡)":"")+'</span><b>−'+money(price)+(bd.bf?' <s style="color:#a9cbb4">'+money(bd.before)+'</s>':"")+'</b></div>')
     +   '<div class="kv"><span>Cotação de hoje</span><b>'+money(p.price)+' '+changeHTML(p.change)+'</b></div>'
     +   '<div class="kv"><span>Oferta de '+esc(first)+(car.id===c.desiredCarId?" (com +"+c.desiredPct+"% do carro dos sonhos)":"")+'</span><b>+'+money(offer)+'</b></div>'
     +   (bonus ? '<div class="kv"><span>Bônus do cliente</span><b style="color:#ffd94d">+'+money(bonus)+'</b></div>' : "")
@@ -7072,7 +8034,9 @@ function queueRankModal(idx){
 }
 function gainXP(amount, silent){
   if(!amount || amount<=0) return;
-  var total = Math.round(amount * benefits().xpMult);
+  var baseTotal = Math.round(amount * benefits().xpMult);
+  var total = eventIs("xpturbo") ? baseTotal*2 : baseTotal;
+  if(total>baseTotal) ensureEventState().run.xpExtra+=total-baseTotal;
   var before = myRankIdx();
   state.xp = (state.xp||0) + total;
   var after = myRankIdx();
@@ -7141,7 +8105,9 @@ function claimAllRewards(){
     }
   });
   if(state.stats.sold>=50 && !state.challengeClaimed){
-    state.challengeClaimed=true; state.pistons+=6000; n++; xp+=150;
+    state.challengeClaimed=true; state.pistons+=eventIs("pistao")?12000:6000;
+    if(eventIs("pistao")) ensureEventState().run.pistonsExtra+=6000;
+    n++; xp+=150;
   }
   var achN=achClaimable().length;
   if(achN){ claimAllAchievements(); n+=achN; }
@@ -7304,6 +8270,7 @@ function tapBox(){
       + (bundle?bundle.html:"")
       + (remaining>0 && !b.after && !b.fromTutorial
           ? '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px;margin-bottom:11px;width:100%" data-action="open-chest-inv" data-tier="'+b.tier+'">Abrir outro '+c.name+' ('+remaining+' guardado(s)) 🧰</button>' : "")
+      + (b.after||b.fromTutorial?"":'<button class="btn btn-gold" style="width:100%;margin-bottom:11px;padding:14px" data-action="chest-reroll" data-tier="'+b.tier+'">🎲 Não curtiu? Girar outro '+c.name+' por 2 🪙</button>')
       + '<button class="btn btn-lime" style="padding:15px 32px;font-size:16.5px" data-action="'+(b.after?"invite-box-done":b.fromTutorial?"tutorial-box-done":"queue-next")+'" data-next="'+esc(b.after||"")+'">Continuar vendendo →</button>'
       + (b.after||b.fromTutorial?"":'<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="nav" data-view="convite">📲 Compartilhar e ganhar +100 🔩 +15 XP</button>')
       + '</div>');
@@ -7456,16 +8423,20 @@ function propose(){
   if(!item){ closeSheet(); render(); return; }
   var c = state.client;
   var d = dealCalc(item);
-  var usedIpva = nego.useIpva && state.ipva>0;
-  var usedSuper = nego.useSuper && state.superLucro>0;
-  if(usedIpva) state.ipva--;
+  if(nego.protectCombo && !spendCoinSink(2,"Proteger o combo")) return;
+  var boostFree = eventIs("boost");
+  var usedIpva = nego.useIpva && (state.ipva>0 || boostFree);
+  var usedSuper = nego.useSuper && (state.superLucro>0 || boostFree);
+  if(usedIpva && !boostFree) state.ipva--;
+  if(usedIpva && boostFree) ensureEventState().run.boostsSaved++;
   state.stats.served++;
   var guaranteed = c.tutorial && state.stats.sold===0;
   var closed = guaranteed || Math.random()*100 < d.chance;
   var rankBefore = myRankPos();
   closeSheet();
   if(closed){
-    if(usedSuper) state.superLucro--;
+    if(usedSuper && !boostFree) state.superLucro--;
+    if(usedSuper && boostFree) ensureEventState().run.boostsSaved++;
     state.inventory = state.inventory.filter(function(i){return i.uid!==item.uid;});
     var received = d.received;
     var calote = !guaranteed && Math.random()*100 < caloteChance(c);
@@ -7479,6 +8450,7 @@ function propose(){
     state.stats.soldValue += d.price;
     state.stats.profit += profit;
     if(c.type==="golden") state.stats.goldenSold=(state.stats.goldenSold||0)+1;
+    eventTrackSale(profit,c.type==="golden");
     state.dismissChain=0;
     gainXP(saleXP(profit,d.car,c.type==="golden",false));
     if(profit > state.stats.bestProfit) state.stats.bestProfit = profit;
@@ -7529,7 +8501,9 @@ function propose(){
     queueReturnCodeModal();
     setTimeout(processQueue,650);
   }else{
-    state.combo = 0;
+    if(eventIs("combo")){ ensureEventState().run.comboSaved++; }
+    else if(nego.protectCombo){ /* combo protegido com moedas */ }
+    else state.combo = 0;
     var card = document.getElementById("clientCard");
     sfx("error"); vibrate(70);
     var convRefused = addToChat(c,"refused");
@@ -7543,7 +8517,7 @@ function propose(){
       sfx("msg");
     }else{
       toast("Cliente recusou 😞",
-        c.name+" achou "+money(d.price)+" caro demais."+(usedIpva?" O boost IPVA foi consumido.":"")
+        c.name+" achou "+money(d.price)+" caro demais."+(usedIpva&&!boostFree?" O boost IPVA foi consumido.":"")+(eventIs("combo")?" 🔥 Combo Blindado: seu combo x"+state.combo+" continua vivo!":"")
         +(chatUnlocked()?" Mas foi pro Chat — recupera lá! 💬":" Ficou na fila do Chat (nível 4/25 vendas libera, interesse congelado)."),
         "bad","nav","chat");
     }
@@ -7714,9 +8688,27 @@ function openSettings(){
         + '<button class="btn btn-danger" style="width:100%" data-action="test-stop">Encerrar teste agora</button>'
       : '<button class="btn btn-gold" style="width:100%;padding:15px" data-action="test-full">⏱️ Testar Acesso Completo (temporário · 15 min)</button>';
   var themeBtns=Object.keys(THEMES).map(function(id){
-    var unlocked=themeUnlocked(id), active=(state.theme||"padrao")===id;
-    return '<button class="btn '+(active?"btn-lime":unlocked?"btn-ghost":"btn-ghost")+'" data-action="set-theme" data-theme="'+id+'" '+(unlocked?"":"disabled")+'>'
-      +(active?"✓ ":"")+THEMES[id].name+(unlocked?"":" 🔒")+'</button>';
+    var th=THEMES[id], really=themeReallyUnlocked(id);
+    var active=activeTheme()===id, saved=(state.theme||"padrao")===id;
+    var stateLine=active
+      ? '<span class="t-state" style="color:#15803d">✓ Ativo agora</span>'
+      : saved && !themeUnlocked(id)
+        ? '<span class="t-state" style="color:var(--red)">🔒 Guardado, mas trancado — usando o Tema Turbo</span>'
+        : really
+          ? '<span class="t-state" style="color:#15803d">✓ Liberado — toca pra usar</span>'
+          : THEMES_TEST_UNLOCKED
+            ? '<span class="t-state" style="color:#b45309">🧪 Liberado pra teste — toca pra usar</span>'
+            : '<span class="t-state">🔒 Trancado</span>';
+    return '<button class="theme-card'+(active?" active":"")+'" data-action="set-theme" data-theme="'+id+'">'
+      + '<span class="swatch" style="background:'+th.swatch+'">'+th.icon+'</span>'
+      + '<b>'+th.name+'</b>'+stateLine
+      + '<small>'+(really&&id!=="padrao"?"Já é seu ✓ · ":"De verdade libera: ")+th.unlockLabel+'</small></button>';
+  }).join("");
+  /* BOTOES DE TESTE DE EVENTO DO PEDRO (temporarios: remover antes do
+     lancamento publico, junto com o botao Testar Acesso Completo e
+     religando o cadeado dos temas). */
+  var testEventBtns=EVENTS.map(function(e){
+    return '<button class="btn btn-ghost" data-action="test-event" data-id="'+e.id+'">'+e.icon+' '+esc(e.short)+' · '+e.dur+'s</button>';
   }).join("");
   openSheet('<div class="sheet-head"><div><h2>⚙️ Configurações</h2><p>Do seu jeito, sem perder o ritmo</p></div>'
     + '<button class="sheet-close" data-action="close-sheet" aria-label="Fechar">✕</button></div>'
@@ -7733,9 +8725,12 @@ function openSettings(){
     +   '<div class="kv"><span>Baús guardados</span><b>'+chestTotal()+' 🧰</b></div>'
     +   '<div class="kv"><span>Bônus por compartilhar hoje</span><b>'+(shareBonusReady()?"disponível 📲":"resgatado ✓ volte amanhã")+'</b></div>'
     +   '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="nav" data-view="premium">Abrir a Loja Turbo →</button></section>'
-    + '<section class="card mini-card" style="margin-bottom:14px"><h3>🎨 Tema da HUB</h3>'
-    +   '<div style="display:flex;gap:9px;flex-wrap:wrap">'+themeBtns+'</div>'
-    +   '<p style="color:var(--muted);font-weight:600;font-size:13px;margin:10px 0 0">Temas liberam nos pacotes ou com Moedas Turbo na Loja.</p></section>'
+    + '<section class="card mini-card" style="margin-bottom:14px"><h3>🎨 Tema do jogo inteiro</h3>'
+    +   '<div class="theme-grid">'+themeBtns+'</div>'
+    +   '<p style="color:var(--muted);font-weight:600;font-size:13px;margin:10px 0 0">Cada tema muda paleta, fundo, cards, HUD e barra inferior na hora — e fica salvo. 🧪 Nesta fase de teste todos estão liberados; o cadeado de verdade (pacote/Moedas Turbo) volta antes do lançamento.</p></section>'
+    + '<section class="card mini-card" style="margin-bottom:14px;border:2px dashed #f59e0b"><h3>🧪 Testar eventos relâmpago (temporário)</h3>'
+    +   '<p style="color:var(--muted);font-weight:600;font-size:13px;margin:0 0 11px">Aciona o evento na hora, com animação completa e efeito de verdade, e te leva pra tela certa. Remover antes do lançamento público.</p>'
+    +   '<div class="test-event-grid">'+testEventBtns+'</div></section>'
     + '<div style="display:grid;gap:10px">'
     +   testBtn
     +   '<button class="btn btn-ghost" data-action="replay-tutorial">🎓 Rever tutorial</button>'
@@ -7890,6 +8885,15 @@ function spendCoins(kind){
   else if(kind==="chat"){ state.unlocks.chat=true; msg="Chat liberado agora! Recupere quem recusou no Pix, cartão e financiamento 💬"; }
   else if(kind==="funcionario"){ state.unlocks.extraEmployees=(state.unlocks.extraEmployees||0)+1; msg="Funcionário contratado! Agora são "+benefits().employees+" vendendo enquanto você está fora 👥"; }
   else if(kind==="xp250"||kind==="xp750"){ msg="XP de patente a caminho 🎖️"; }
+  else if(kind==="lucro10"){
+    state.profitBoostUntil=Math.min(Date.now()+30*60000,Math.max(Date.now(),state.profitBoostUntil||0)+10*60000);
+    state.profitBoostWarned=false;
+    msg="Lucro +10% em todas as vendas por "+fmtEventTime(profitBoostLeft())+" 📈";
+  }
+  else if(kind==="cupom25"){
+    state.couponPct=25; state.coupon5=true;
+    msg="Cupom de −25% ativo pra próxima compra no Mercado 🏷️";
+  }
   else if(kind==="contas"){
     var wasLate=billOverdue();
     state.bill.paid=true;
@@ -7983,6 +8987,7 @@ document.addEventListener("click",function(e){
       sfx("error"); return;
     }
     var wasFlash = flashActive() && state.flash.carId===car.id;
+    var bfBd = car.coinCost ? null : priceBreakdown(car);
     var useCoupon = !car.coinCost && (state.couponPct||0)>0;
     var couponPctUsed=useCoupon?state.couponPct:0;
     if(useCoupon) price = round100(price*(1-couponPctUsed/100));
@@ -8000,6 +9005,13 @@ document.addEventListener("click",function(e){
     if(car.rarity==="superluxo") state.stats.everSuperLuxo=true;
     if(car.rarity==="hiper") state.stats.everHiper=true;
     if(wasFlash) state.stats.flashBuys=(state.stats.flashBuys||0)+1;
+    if(bfBd && bfBd.bf){
+      state.stats.blackFridayBuys=(state.stats.blackFridayBuys||0)+1;
+      state.stats.eventBuys=(state.stats.eventBuys||0)+1;
+      state.stats.eventSaved=(state.stats.eventSaved||0)+bfBd.saved;
+      ensureEventState().run.buys++;
+      ensureEventState().run.saved+=bfBd.saved;
+    }
     checkGoal("buy",1);
     gainXP(2);
     if(wasFlash){ state.flash = null; state.flashCooldownUntil=Date.now()+20*60000; }
@@ -8025,7 +9037,7 @@ document.addEventListener("click",function(e){
     if(marketFocus){
       afterChange("Carro comprado! 🚗", car.name+" entrou no estoque, mas não atende o pedido de "+waitingName+", que continua esperando. Escolha um compatível ou volte ao cliente.","gold");
     }else{
-      afterChange("Carro comprado! 🚗", car.name+" entrou no estoque por "+(car.coinCost?(car.coinCost+" Moedas Turbo 🪙 · avaliação "+money(car.base)):money(price))+(wasFlash?" — pegou a promoção! ⚡":"")+". Agora é negociar com um cliente!");
+      afterChange("Carro comprado! 🚗", car.name+" entrou no estoque por "+(car.coinCost?(car.coinCost+" Moedas Turbo 🪙 · avaliação "+money(car.base)):money(price))+((bfBd&&bfBd.bf)?" — BLACK FRIDAY −25%, economizou "+money(bfBd.saved)+"! 🏷️":wasFlash?" — pegou a promoção! ⚡":"")+". Agora é negociar com um cliente!");
     }
     if(tutorial.active && tutorial.step===4){
       marketFilter = {q:"",body:"Todos",rarity:"todas",sort:"relevancia"};
@@ -8077,7 +9089,8 @@ document.addEventListener("click",function(e){
   else if(action==="claim-challenge"){
     if(state.stats.sold<50 || state.challengeClaimed) return;
     state.challengeClaimed = true;
-    state.pistons += 6000;
+    state.pistons += eventIs("pistao")?12000:6000;
+    if(eventIs("pistao")) ensureEventState().run.pistonsExtra+=6000;
     gainXP(150);
     sfx("level"); confetti(80);
     afterChange("Desafio completo! 🏁","+6.000 🔩 Pistões na sua conta.","gold");
@@ -8219,7 +9232,7 @@ document.addEventListener("click",function(e){
       if(pp.ipva) reward.ipva=pp.ipva;
       if(pp.super) reward.super=pp.super;
       if(pp.chest){ reward.chest=pp.chest; reward.chestCount=1; }
-      applyReward(reward);
+      applyReward(reward,{noEventDouble:true});
       state.stats.pistonsBought=(state.stats.pistonsBought||0)+pistonPackTotal(pp);
       save(); render(); animateHUD();
       sfx("rankup"); confetti(110); vibrate([60,40,100]);
@@ -8282,10 +9295,159 @@ document.addEventListener("click",function(e){
   }
   else if(action==="set-theme"){
     var themeId=btn.getAttribute("data-theme");
-    if(!themeUnlocked(themeId)){ toast("🎨 Tema bloqueado","Libere nos pacotes ou com Moedas Turbo na Loja.","bad","nav","premium"); return; }
-    state.theme=themeId; save(); applyTheme(); renderChrome();
-    sfx("pop"); toast("🎨 "+THEMES[themeId].name+" aplicado!","","gold");
+    if(!themeUnlocked(themeId)){ toast("🎨 Tema bloqueado","Libera assim: "+THEMES[themeId].unlockLabel+".","bad","nav","premium"); return; }
+    state.theme=themeId; save(); applyTheme(); renderChrome(); render();
+    sfx("pop"); toast("🎨 "+THEMES[themeId].name+" aplicado!","O jogo inteiro mudou de cara — e fica salvo.","gold");
     openSettings();
+  }
+  else if(action==="chat-extra-pistons" || action==="chat-extra-coins"){
+    ensureChatDay();
+    var withCoins=action==="chat-extra-coins";
+    if(withCoins ? state.chatDay.extraCoins : state.chatDay.extraPistons) return;
+    if(withCoins && (state.coins||0)<4){
+      toast("Moedas insuficientes 🪙","São 4 Moedas Turbo pra +15 conversas hoje e você tem "+num(state.coins||0)+". Toque pra pegar moedas na Loja Turbo.","bad","nav","premium");
+      sfx("error"); return;
+    }
+    if(!withCoins && state.pistons<10000){
+      toast("Pistões insuficientes 🔩","São 10.000 Pistões pra +5 conversas hoje e você tem "+num(state.pistons)+". Toque pra comprar Pistões a partir de R$ 2,90.","bad","nav-pistons");
+      sfx("error"); return;
+    }
+    if(withCoins){ state.coins-=4; state.chatDay.extraCoins=true; }
+    else { state.pistons-=10000; state.chatDay.extraPistons=true; }
+    ensureChatDay(); /* libera as proximas da fila na hora */
+    save(); render(); animateHUD();
+    sfx("coin"); confetti(50); vibrate([40,30,70]);
+    toast("💬 +"+(withCoins?15:5)+" conversas liberadas pra hoje!",
+      "A fila andou: agora são "+chatLimitToday()+" conversas hoje. Amanhã volta ao limite do seu plano.","gold");
+  }
+  else if(action==="offer-reveal-coin" || action==="offer-reveal-pistons"){
+    var offerR=offerById(Number(btn.getAttribute("data-id")));
+    if(!offerR || offerR.revealed) return;
+    var rv2=offerRevealState(), withPistons=action==="offer-reveal-pistons";
+    if(withPistons){
+      if(rv2.pistonCredits<=0){ toast("🔩 Ainda não liberou","A cada 4 ofertas reveladas com moeda, 1 sai por 4.000 Pistões. Faltam "+offerPistonMissing()+".","bad"); sfx("error"); return; }
+      if(state.pistons<4000){
+        toast("Pistões insuficientes 🔩","São 4.000 Pistões pra revelar e você tem "+num(state.pistons)+". Toque pra comprar Pistões a partir de R$ 2,90.","bad","nav-pistons");
+        sfx("error"); return;
+      }
+      state.pistons-=4000; rv2.pistonCredits--;
+    }else{
+      if((state.coins||0)<2){
+        toast("Moedas insuficientes 🪙","São 2 Moedas Turbo pra revelar esta oferta e você tem "+num(state.coins||0)+". Toque pra pegar moedas na Loja Turbo.","bad","nav","premium");
+        sfx("error"); return;
+      }
+      state.coins-=2; rv2.coinCount=(rv2.coinCount||0)+1;
+      if(rv2.coinCount%4===0) rv2.pistonCredits=(rv2.pistonCredits||0)+1;
+    }
+    offerR.revealed=true;
+    save(); render(); animateHUD();
+    sfx("coin"); confetti(40); vibrate([40,30,70]);
+    toast("👀 Oferta revelada: "+money(offerR.offer),
+      offerR.buyerName+" quer seu "+carById(offerR.carId).name+". Aceita, negocia no slider ou recusa — vale até expirar."
+      +(!withPistons&&rv2.coinCount%4===0?" 🔩 Você liberou 1 revelação por 4.000 Pistões!":""),"gold");
+  }
+  else if(action==="pay-extra"){
+    var payKind=btn.getAttribute("data-kind"), payCur=btn.getAttribute("data-currency");
+    var pd=payDayState(payKind), noun2=payKind==="fin"?"financiamentos":"vendas no cartão";
+    if(payCur==="coins" ? pd.extraCoins : pd.extraPistons) return;
+    if(payCur==="coins" && (state.coins||0)<4){
+      toast("Moedas insuficientes 🪙","São 4 Moedas Turbo pra +15 "+noun2+" hoje e você tem "+num(state.coins||0)+". Toque pra pegar moedas na Loja Turbo.","bad","nav","premium");
+      sfx("error"); return;
+    }
+    if(payCur!=="coins" && state.pistons<10000){
+      toast("Pistões insuficientes 🔩","São 10.000 Pistões pra +5 "+noun2+" hoje e você tem "+num(state.pistons)+". Toque pra comprar Pistões a partir de R$ 2,90.","bad","nav-pistons");
+      sfx("error"); return;
+    }
+    if(payCur==="coins"){ state.coins-=4; pd.extraCoins=true; }
+    else { state.pistons-=10000; pd.extraPistons=true; }
+    save(); render(); animateHUD();
+    if(offerNego && document.getElementById("overlay").classList.contains("open") && document.getElementById("offerSlider")) renderOfferNego();
+    sfx("coin"); confetti(50); vibrate([40,30,70]);
+    toast("🔓 +"+(payCur==="coins"?15:5)+" "+noun2+" liberados pra hoje!",
+      "Agora são "+payLimit(payKind)+" hoje. Amanhã volta ao limite do seu plano.","gold");
+  }
+  else if(action==="buy-profit-boost"){
+    if(profitBoostLeft()>=30*60000){ toast("📈 Boost no teto","Você já tem 30 min de boost guardados. Usa um pouco e renova depois.","gold"); return; }
+    if(!spendCoinSink(3,"Boost de lucro +10%")) return;
+    state.profitBoostUntil=Math.min(Date.now()+30*60000,Math.max(Date.now(),state.profitBoostUntil||0)+10*60000);
+    state.profitBoostWarned=false;
+    save(); render(); animateHUD();
+    sfx("rankup"); confetti(46); vibrate([40,30,70]);
+    toast("📈 Lucro +10% ativo! (−3 🪙)","Todas as vendas rendem +10% de lucro por "+fmtEventTime(profitBoostLeft())+". Combina com Super Lucro e eventos!","gold");
+  }
+  else if(action==="buy-event"){
+    var buyDef=eventDef(btn.getAttribute("data-id"));
+    if(!buyDef) return;
+    if(eventActiveId()){ toast("⚡ Já tem evento rolando","Espera ele acabar — ou estende com o botão +15s.","gold"); return; }
+    var cdLeft=eventBuyCooldownLeft(buyDef.id);
+    if(cdLeft>0){ toast("⏳ Cooldown do "+buyDef.name,"Esse evento comprado libera de novo em "+fmtEventTime(cdLeft)+". Outro evento pode rodar agora.","gold"); sfx("error"); return; }
+    var buySt=eventBuyState(), freeEv=eventPremium() && !buySt.freeUsed;
+    if(freeEv) buySt.freeUsed=true;
+    else if(!spendCoinSink(5,"Acionar o evento")) return;
+    buySt.lastById[buyDef.id]=Date.now();
+    save(); animateHUD();
+    go(buyDef.view);
+    startEventNow(buyDef.id);
+    if(freeEv) toast("👑 Evento grátis do Premium usado!","Amanhã tem outro. Quer mais hoje? 5 Moedas Turbo cada.","gold");
+  }
+  else if(action==="event-extend"){
+    var evX=ensureEventState();
+    if(!evX.activeId) return;
+    var extPrice=eventExtendPrice();
+    if(!spendCoinSink(extPrice,"Estender o evento")) return;
+    evX.run.extends=(evX.run.extends||0)+1;
+    evX.endsAt+=15000; evX.totalMs+=15000;
+    save(); renderChrome(); animateHUD();
+    sfx("coin"); vibrate(40);
+    toast("⏱️ +15s de evento! (−"+extPrice+" 🪙)","Tempo extra comprado — a próxima extensão custa "+eventExtendPrice()+" 🪙.","gold");
+  }
+  else if(action==="call-golden"){
+    if(!spendCoinSink(3,"Chamar cliente dourado")) return;
+    state.client=newClient(true);
+    save(); render(); animateHUD();
+    sfx("rankup"); confetti(50); vibrate([40,30,70]);
+    toast("⭐ Cliente dourado na loja! (−3 🪙)",state.client.name+" chegou pagando mais e valendo +3 🏆. Negocia!","gold");
+  }
+  else if(action==="toggle-protect-combo"){
+    nego.protectCombo=!nego.protectCombo; sfx("pop"); renderNego();
+  }
+  else if(action==="chat-boost-max"){
+    var convM=convById(openChatId);
+    if(!convM) return;
+    if(!spendCoinSink(2,"Interesse no máximo")) return;
+    convM.interestBase=100; convM.interestAt=Date.now(); convM.interestFrozen=false;
+    chatMsg(convM,"me","Separei uma condição especial pra você fechar hoje 🔥 Olha a proposta:");
+    save(); render(); animateHUD(); sfx("coin"); confetti(30);
+    toast("🔥 Interesse em 100%! (−2 🪙)","Manda a proposta agora que ele fecha!","gold");
+  }
+  else if(action==="lance-forte"){
+    var cartaF=state.consorcios.filter(function(c){return c.id===Number(btn.getAttribute("data-id"));})[0];
+    if(!cartaF || cartaF.lanceStrong) return;
+    if(!spendCoinSink(3,"Lance forte")) return;
+    cartaF.lanceStrong=true; cartaF.lance=true;
+    sfx("coin"); confetti(40); save(); render(); animateHUD();
+    toast("🎯 Lance forte dado! (−3 🪙)","Chance de contemplação da carta de "+cartaF.clientName+" disparou no próximo sorteio.","gold");
+  }
+  else if(action==="chest-reroll"){
+    var tierR=btn.getAttribute("data-tier");
+    if(!spendCoinSink(2,"Girar o baú de novo")) return;
+    save(); animateHUD();
+    openChestFlow(tierR,{free:true});
+  }
+  else if(action==="event-go"){
+    var evDef=eventDef(eventActiveId()||ensureEventState().nextId);
+    if(evDef) go(evDef.view);
+  }
+  else if(action==="event-summary-close"){
+    document.getElementById("eventSummary").classList.remove("show");
+  }
+  else if(action==="test-event"){
+    /* BOTAO DE TESTE DO PEDRO (remover da versao publica) */
+    var testDef=eventDef(btn.getAttribute("data-id"));
+    if(!testDef) return;
+    closeSheet();
+    go(testDef.view);
+    startEventNow(testDef.id);
   }
   else if(action==="offer-snooze"){
     state.offerSnoozeUntilSold=state.stats.sold+30;
@@ -8404,7 +9566,7 @@ document.addEventListener("click",function(e){
   }
   else if(action==="chat-back"){ openChatId=null; chatProposal=null; chatShowList=true; render(); }
   else if(action==="chat-locked-item"){
-    toast("🔒 Conversa na fila","Grátis: "+chatLimit()+" conversas ativas. Acesso Completo libera todas, ilimitado 👑","gold","nav","premium");
+    toast("🔒 Conversa na fila","Seu plano abre "+chatLimit()+" conversas por dia — essa libera amanhã. Completo/Magnata: ilimitadas, sem esperar o dia seguinte 👑","gold","nav","premium");
     sfx("pop");
   }
   else if(action==="chat-pick-car"){
@@ -8488,6 +9650,10 @@ document.addEventListener("click",function(e){
         }
       },1300);
       return;
+    }
+    if(payLocked(chatProposal.method)){
+      toast("🔒 Limite de hoje batido",payLabel(chatProposal.method)+": "+payUsed(chatProposal.method)+" de "+payLimit(chatProposal.method)+" hoje. Libera +5/+15 aqui na tela, fecha no Pix/à vista, ou Premium ilimitado 👑","bad");
+      sfx("error"); render(); return;
     }
     var itemP=state.inventory.filter(function(i){return i.uid===chatProposal.uid;})[0];
     if(!itemP){ toast("👆 Falta selecionar o carro","Toca num carro compatível em \"Carro da proposta\" — sem carro selecionado não tem proposta pra enviar.","bad"); sfx("error"); return; }
@@ -8769,8 +9935,11 @@ tickOffers(true,awayMs);
 state.lastRankPos = myRankPos();
 checkAchievements(true);
 state.lastSeenAt=Date.now();
+ensureEventState();
+syncEventChrome();
 save();
 render();
+renderEventStrip(true);
 if(!state.tutorialDone){
   showSplash();
 }else{
