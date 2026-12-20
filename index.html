@@ -829,6 +829,11 @@ body.full-access .pass-btn{background:linear-gradient(180deg,#ffd94d,var(--gold)
 .redeem-row input{flex:1;min-width:min(260px,100%);border:2px solid var(--line2);border-radius:14px;padding:13px 16px;font-weight:700;font-size:15px;text-transform:uppercase;min-height:54px;background:#fff;color:var(--ink)}
 .redeem-row input:focus{outline:3px solid rgba(205,234,78,.8);border-color:var(--green)}
 .redeem-row .btn{padding:13px 26px;font-size:16px}
+.pay-banner{background:linear-gradient(135deg,#fff7d6,#ffedb3);border:2.5px solid var(--gold);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 14px 30px rgba(245,179,1,.30)}
+.pay-banner h3{margin:0 0 6px;font-size:18px;color:#713f12}
+.pay-banner p{margin:0 0 12px;color:#7c5a03;font-weight:700;font-size:14px;line-height:1.5}
+.pay-banner .btn{width:100%;padding:16px;font-size:17px}
+.pay-banner .btn+.btn{margin-top:10px}
 @media(max-width:560px){.invite-hero{padding:20px}.share-grid{grid-template-columns:1fr 1fr}.share-grid .btn{font-size:14.5px;padding:14px 8px}}
 
 /* ============ mobile ============ */
@@ -3719,7 +3724,6 @@ function scheduleNextEvent(delaySec,excludeId){
   ev.nextId=pickEventId(excludeId||null,ev.lastId);
   ev.startsAt=Date.now()+delaySec*1000;
   save(); renderEventStrip(true);
-setTimeout(checkPaymentOnBoot,700);
 }
 function eventSummaryLine(def,run){
   var parts=[];
@@ -5489,7 +5493,7 @@ function viewVendas(){
     return '<i class="'+(state.streak>=d?"on":"")+'">'+(state.streak>=d?"🔥":d)+'</i>';
   }).join("");
   var ownedDesired = stockItems().some(function(i){return i.carId===desired.id;});
-  return billAlertHTML() + flashBannerHTML()
+  return payPendingBannerHTML() + billAlertHTML() + flashBannerHTML()
   + '<section class="challenge-bar"><div class="cb-head"><b>🏁 Desafio de 50 vendas</b><span class="cb-count">'+Math.min(state.stats.sold,50)+'/50</span></div>'
   +   '<div class="progress"><i style="width:'+challengePct+'%"></i></div>'
   +   '<div class="cb-sub">Complete e leve 6.000 🔩 Pistões · faltam '+Math.max(0,50-state.stats.sold)+' vendas · baú da sorte a cada '+boxInterval()+' vendas (próxima na venda '+state.nextBoxAt+')</div></section>'
@@ -6742,7 +6746,7 @@ function viewPremium(){
         ? '<button class="btn btn-gold" data-action="nav" data-view="estoque">Ver minhas ofertas 💌</button>'
         : '<button class="btn btn-gold" data-action="buy-ofertas">Desbloquear por R$ 5,00 →</button>')
     + '</section>';
-  return viewHead("premium") + billAlertHTML() + hero + boostSectionHTML() + plans + ofertasCard + redeemSectionHTML()
+  return viewHead("premium") + payPendingBannerHTML() + billAlertHTML() + hero + redeemSectionHTML() + boostSectionHTML() + plans + ofertasCard
   + '<h2 class="section-title">Grátis × Pacotes</h2>'
   + '<p class="section-sub">O grátis desbloqueia jogando e progride num ritmo bom. Quem é Premium tem tudo na hora — e mais forte. <small>*Entrega única cumulativa: no upgrade cai só a diferença.</small></p>'
   + matrixHTML() + coins + '<div id="chestsSection">'+chestSectionHTML()+'</div>';
@@ -6866,7 +6870,7 @@ function openCheckout(kind,id){
             ? '<div class="redeem-row" style="margin:10px 0"><input class="prev-code-input" placeholder="RT-XXXX-XXXX-XXXX" aria-label="Código de resgate da compra anterior" autocomplete="off" autocapitalize="characters"></div>'
             : '')
         : '')
-    + '<p style="font-size:13.5px">Pagamento seguro via <b>InfinitePay</b> (Pix ou cartão). Você vai pra página de pagamento e volta pra cá — os benefícios liberam <b>automaticamente</b> quando o pagamento confirmar. Item virtual do jogo Revenda Turbo, entrega imediata após a confirmação.</p>'
+    + '<p style="font-size:13.5px">Pagamento seguro via <b>InfinitePay</b> (Pix ou cartão). Você vai pra página de pagamento e volta pra cá — os benefícios liberam <b>automaticamente aqui no jogo</b> quando o pagamento confirmar — <b>o código de resgate aparece nesta tela, não vai por e-mail</b>. Item virtual do jogo Revenda Turbo, entrega imediata após a confirmação.</p>'
     + '<button class="btn btn-gold" style="padding:16px 32px;font-size:16.5px" data-action="checkout-pay" data-mode="main">Pagar '+esc(price)+' na InfinitePay →</button>'
     + (upgradeNoCode
         ? '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="checkout-pay" data-mode="full">Sem o código? Pagar preço cheio '+brl(info.fullPrice)+'</button>'
@@ -6907,8 +6911,9 @@ function startCheckout(mode){
       label:cs.title,price_cents:r.data.price_cents,checkout_url:r.data.checkout_url,created_at:Date.now()};
     save();
     openSheet('<div class="celebrate"><span class="big-ico">💳</span><h2>Pedido criado!</h2>'
-      + '<p>Te levando pra página de pagamento da InfinitePay… Paga lá e volta pra cá que a gente libera na hora. 🎉</p></div>');
-    setTimeout(function(){ location.assign(r.data.checkout_url); },400);
+      + '<p>Pedido <b>'+esc(r.data.order_id)+'</b> guardado neste aparelho. Paga na InfinitePay e volta pra cá que a gente libera na hora — se fechar a tela, é só abrir o jogo de novo que verificamos sozinhos. <b>O código aparece aqui no jogo, não vai por e-mail.</b></p>'
+      + '<button class="btn btn-gold" style="width:100%;padding:16px;font-size:17px" data-action="pay-goto">Ir pagar na InfinitePay →</button>'
+      + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Pagar depois</button></div>');
   }).catch(function(){
     payBusy=false;
     showPayError(payErrorText(null),true);
@@ -7012,8 +7017,11 @@ function redeemCode(code,meta){
     return false;
   });
 }
-function submitRedeemCode(){
-  var inp=document.querySelector("#sheet .pay-code-input")||document.querySelector(".pay-code-input");
+function submitRedeemCode(btn){
+  var scope=btn&&btn.closest?btn.closest("#sheet,section,.card,.celebrate"):null;
+  var inp=(scope&&scope.querySelector(".pay-code-input"))
+    ||document.querySelector("#overlay.open .pay-code-input")
+    ||document.querySelector(".pay-code-input");
   var code=inp?inp.value.trim().toUpperCase():"";
   if(!code){ toast("🎟️ Digite o código","É o código RT- que você recebeu ao pagar.","bad"); sfx("error"); return; }
   if(payBusy) return;
@@ -7026,16 +7034,34 @@ function redeemSectionHTML(){
   var p=state.pendingOrder;
   var last=state.lastReceipt;
   return '<h2 class="section-title">🎟️ Já pagou? Inserir código</h2>'
-    + '<p class="section-sub">Pagou e fechou a tela, ou trocou de aparelho? Insere o <b>código de resgate (RT-)</b> da sua compra pra liberar o benefício aqui. Cada código vale <b>uma vez</b>.</p>'
+    + '<p class="section-sub">Pagou e fechou a tela, ou trocou de aparelho? Insere o <b>código de resgate (RT-)</b> da sua compra pra liberar o benefício aqui. Cada código vale <b>uma vez</b> e <b>não é enviado por e-mail</b> — ele aparece aqui no jogo quando o pagamento confirma.</p>'
     + '<section class="card premium-card" style="margin-bottom:20px">'
     + (p?'<p style="margin:0 0 12px">⏳ <b>Pedido aguardando pagamento:</b> '+esc(p.label||"Loja Turbo")
         +(p.price_cents?' · '+brl(p.price_cents/100):"")
-        +'<br><button class="btn btn-gold" style="margin-top:10px" data-action="pay-pending">Já paguei, verificar ✓</button></p>':"")
+        +'<br><button class="btn btn-gold" style="width:100%;padding:16px;font-size:17px;margin-top:10px" data-action="pay-pending">✅ Já paguei — verificar e liberar</button></p>':"")
     + '<div class="redeem-row"><input class="pay-code-input" placeholder="RT-XXXX-XXXX-XXXX" aria-label="Código de resgate da compra" autocomplete="off" autocapitalize="characters">'
-    + '<button class="btn btn-gold" data-action="redeem-code">Resgatar código 🎟️</button></div>'
+    + '<button class="btn btn-gold" data-action="redeem-pay-code">Resgatar código 🎟️</button></div>'
     + (last&&last.code?'<p style="color:var(--muted);font-weight:600;font-size:13px;margin:12px 0 0">🧾 Última compra confirmada neste aparelho: <b>'+esc(last.code)+'</b>'
         +(last.product_name?' · '+esc(last.product_name.replace("Revenda Turbo — ","")):"")+'</p>':"")
     + '</section>';
+}
+function payPendingBannerHTML(){
+  var p=state.pendingOrder;
+  if(!p) return "";
+  return '<section class="pay-banner"><h3>⏳ Compra aguardando confirmação</h3>'
+    + '<p>'+esc(p.label||"Loja Turbo")+(p.price_cents?' · '+brl(p.price_cents/100):"")
+    + ' — se você já pagou no Pix ou cartão, toca no botão que a gente confere com a InfinitePay e libera na hora.</p>'
+    + '<button class="btn btn-gold" data-action="pay-pending">✅ Já paguei — verificar e liberar</button>'
+    + '<button class="btn btn-ghost" data-action="open-redeem">🎟️ Inserir código de resgate</button></section>';
+}
+function openRedeemSheet(){
+  openSheet('<div class="celebrate"><span class="big-ico">🎟️</span><h2>Inserir código</h2>'
+    + '<p>Cola o <b>código de resgate (RT-)</b> da sua compra. Ele <b>não vai por e-mail</b>: aparece aqui no jogo quando o pagamento confirma. Se você pagou neste aparelho, o botão <b>“Já paguei — verificar e liberar”</b> resolve sem código.</p>'
+    + '<div class="redeem-row" style="margin:10px 0;text-align:left"><input class="pay-code-input" placeholder="RT-XXXX-XXXX-XXXX" aria-label="Código de resgate da compra" autocomplete="off" autocapitalize="characters">'
+    + '<button class="btn btn-gold" data-action="redeem-pay-code">Resgatar 🎟️</button></div>'
+    + (state.pendingOrder?'<button class="btn btn-gold" style="width:100%;padding:15px;font-size:16px" data-action="pay-pending">✅ Já paguei — verificar e liberar</button>':"")
+    + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Fechar</button></div>');
+  sfx("pop");
 }
 function openPayWaitSheet(msg){
   var p=state.pendingOrder;
@@ -7044,7 +7070,8 @@ function openPayWaitSheet(msg){
     + '<span class="chip gold">Aguardando pagamento</span><h2>'+esc(p.label||"Seu pedido")+'</h2>'
     + (p.price_cents?'<div class="reward-num">'+brl(p.price_cents/100)+'</div>':"")
     + '<p>'+esc(msg||"Seu pedido está criado e guardado neste aparelho. Assim que o pagamento confirmar na InfinitePay, o benefício libera automaticamente aqui.")+'</p>'
-    + '<button class="btn btn-gold" style="padding:15px 30px;font-size:16px" data-action="pay-verify">Já paguei, verificar ✓</button>'
+    + '<button class="btn btn-gold" style="width:100%;padding:16px;font-size:17px" data-action="pay-verify">✅ Já paguei — verificar e liberar</button>'
+    + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="open-redeem">🎟️ Inserir código de resgate</button>'
     + (p.checkout_url?'<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="pay-goto">Voltar pra página de pagamento 💳</button>':"")
     + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Continuar jogando</button></div>');
 }
@@ -7052,19 +7079,21 @@ function stopPayPoll(){
   if(payPollTimer){ clearInterval(payPollTimer); payPollTimer=null; }
   payPollCount=0;
 }
+var payToastShown=false;
 function startPayPoll(){
-  if(payPollTimer) return;
-  payPollCount=0;
+  if(payPollTimer||!state.pendingOrder) return;
   payPollTimer=setInterval(function(){
+    if(!state.pendingOrder){ stopPayPoll(); return; }
+    if(document.visibilityState!=="visible") return;
     payPollCount++;
-    var sheetOpen=document.getElementById("overlay").classList.contains("open")
-      && document.getElementById("payWaitSheet");
-    if(payPollCount>36||!sheetOpen||!state.pendingOrder){ stopPayPoll(); return; }
-    verifyPendingOrder(true);
-  },5000);
+    if(payPollCount>200){ stopPayPoll(); return; } /* ~20 min; botão manual segue valendo */
+    verifyPendingOrder(false);
+  },6000);
 }
 function showPayWait(msg,force){
   if(force){ openPayWaitSheet(msg); return; }
+  if(payToastShown) return;
+  payToastShown=true;
   var p=state.pendingOrder;
   toast("⏳ Pagamento aguardando",
     "Seu pedido "+(p&&p.label?p.label:"")+" ainda não confirmou. Toque pra verificar.",
@@ -7074,12 +7103,15 @@ function verifyPendingOrder(manual){
   var p=state.pendingOrder;
   if(!p||payBusy) return;
   payBusy=true;
+  var ids=(payReturn&&payReturn.transaction_nsu&&payReturn.slug
+      &&(!payReturn.order_id||payReturn.order_id===p.order_id)
+      &&(!payReturn.order_nsu||payReturn.order_nsu===p.order_id))
+    ? payReturn : (p.return_ids||null);
   var req;
-  if(payReturn&&payReturn.transaction_nsu&&payReturn.slug
-      &&(!payReturn.order_id||payReturn.order_id===p.order_id)){
+  if(ids&&ids.transaction_nsu&&ids.slug){
     req=payFetch("/orders/"+encodeURIComponent(p.order_id)+"/confirm",
       {method:"POST",token:p.status_token,
-       body:{transaction_nsu:payReturn.transaction_nsu,slug:payReturn.slug}});
+       body:{transaction_nsu:ids.transaction_nsu,slug:ids.slug}});
   }else{
     req=payFetch("/orders/"+encodeURIComponent(p.order_id)+"/status",{token:p.status_token});
   }
@@ -7098,7 +7130,7 @@ function verifyPendingOrder(manual){
     if(st==="paid"&&r.data.redeem_code){
       stopPayPoll();
       redeemCode(r.data.redeem_code,{price_cents:r.data.price_cents,
-        receipt_url:(payReturn&&payReturn.receipt_url)||""});
+        receipt_url:(payReturn&&payReturn.receipt_url)||(p.return_ids&&p.return_ids.receipt_url)||""});
     }else if(st==="redeemed"){
       stopPayPoll();
       var already=state.lastReceipt&&state.lastReceipt.order_id===p.order_id;
@@ -7130,20 +7162,27 @@ function verifyPendingOrder(manual){
 function checkPaymentOnBoot(){
   var p=state.pendingOrder;
   if(payReturn){
+    if(p&&payReturn.transaction_nsu&&payReturn.slug
+        &&(!payReturn.order_id||payReturn.order_id===p.order_id)
+        &&(!payReturn.order_nsu||payReturn.order_nsu===p.order_id)){
+      p.return_ids={transaction_nsu:payReturn.transaction_nsu,slug:payReturn.slug,
+        receipt_url:payReturn.receipt_url||""};
+      save();
+    }
     cleanPayParams();
     if(p){
       openPayWaitSheet("Você voltou do pagamento! Confirmando com a InfinitePay pra liberar seu benefício…");
       verifyPendingOrder(true);
     }else{
       openSheet('<div class="celebrate"><span class="big-ico">🧾</span><h2>Voltou do pagamento?</h2>'
-        + '<p>Não achamos o pedido guardado neste aparelho. Se você já pagou, insere o <b>código de resgate (RT-)</b> aqui pra liberar:</p>'
+        + '<p>Não achamos o pedido guardado neste aparelho (pode ter sido pago em outro navegador). Se você já pagou, insere o <b>código de resgate (RT-)</b> aqui pra liberar — ele aparece no jogo onde a compra foi feita, <b>não vai por e-mail</b>:</p>'
         + '<div class="redeem-row" style="margin:10px 0"><input class="pay-code-input" placeholder="RT-XXXX-XXXX-XXXX" aria-label="Código de resgate da compra" autocomplete="off" autocapitalize="characters">'
-        + '<button class="btn btn-gold" data-action="redeem-code">Resgatar 🎟️</button></div>'
+        + '<button class="btn btn-gold" data-action="redeem-pay-code">Resgatar 🎟️</button></div>'
         + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="close-sheet">Continuar jogando</button></div>');
     }
     return;
   }
-  if(p) verifyPendingOrder(false);
+  if(p){ verifyPendingOrder(false); startPayPoll(); }
 }
 var PLAN_REWARDS = {
   apoio:{cash:120000,pistons:1000,ipva:10,super:8,coins:5,chest:"raro",chestCount:1},
@@ -9604,7 +9643,8 @@ document.addEventListener("click",function(e){
   else if(action==="pay-verify"){ verifyPendingOrder(true); }
   else if(action==="pay-goto"){ if(state.pendingOrder&&state.pendingOrder.checkout_url) location.assign(state.pendingOrder.checkout_url); }
   else if(action==="pay-pending"){ openPayWaitSheet(""); verifyPendingOrder(true); }
-  else if(action==="redeem-code"){ submitRedeemCode(); }
+  else if(action==="redeem-pay-code"){ submitRedeemCode(btn); }
+  else if(action==="open-redeem"){ openRedeemSheet(); }
   else if(action==="spend-coins"){ spendCoins(btn.getAttribute("data-kind")); }
   else if(action==="buy-chest"){ buyChest(btn.getAttribute("data-tier")); }
   else if(action==="open-chest-inv"){ openChestFlow(btn.getAttribute("data-tier"),{consume:true}); }
@@ -10241,7 +10281,11 @@ setInterval(function(){
 },20000);
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="hidden"){ state.lastSeenAt=Date.now(); save(); }
-  else { lastActivityAt=Date.now(); playTickLast=Date.now(); processReceivables(false); maybeConsorcioDraw(false); }
+  else { lastActivityAt=Date.now(); playTickLast=Date.now(); processReceivables(false); maybeConsorcioDraw(false);
+    if(state.pendingOrder){ verifyPendingOrder(false); startPayPoll(); } }
+});
+window.addEventListener("pageshow",function(){
+  if(state.pendingOrder){ verifyPendingOrder(false); startPayPoll(); }
 });
 window.addEventListener("beforeunload",function(){ state.lastSeenAt=Date.now(); save(); });
 
@@ -10260,6 +10304,7 @@ syncEventChrome();
 save();
 render();
 renderEventStrip(true);
+setTimeout(checkPaymentOnBoot,350);
 if(!state.tutorialDone){
   showSplash();
 }else{
