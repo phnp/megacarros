@@ -2502,12 +2502,12 @@ function achVal(kind){
 var ACHIEVEMENTS = [
  {id:"play5",cat:"⏱️ Tempo de loja",icon:"🌱",name:"Loja aberta!",desc:"Jogue por 5 minutos acumulados",kind:"play",target:300,fmt:"time",reward:{pistons:200},xp:20},
  {id:"play15",cat:"⏱️ Tempo de loja",icon:"☕",name:"Pegou o ritmo",desc:"Jogue por 15 minutos acumulados",kind:"play",target:900,fmt:"time",reward:{ipva:2},xp:30},
- {id:"play30",cat:"⏱️ Tempo de loja",icon:"🕧",name:"Meia hora de pátio",desc:"Jogue por 30 minutos acumulados",kind:"play",target:1800,fmt:"time",reward:{pistons:500},xp:50},
- {id:"play1h",cat:"⏱️ Tempo de loja",icon:"🕐",name:"Uma hora de loja",desc:"Jogue por 1 hora acumulada",kind:"play",target:3600,fmt:"time",reward:{cash:15000},xp:80},
- {id:"play2h",cat:"⏱️ Tempo de loja",icon:"🕑",name:"Turno completo",desc:"Jogue por 2 horas acumuladas",kind:"play",target:7200,fmt:"time",reward:{super:4},xp:120},
- {id:"play5h",cat:"⏱️ Tempo de loja",icon:"🌇",name:"Do café ao pôr do sol",desc:"Jogue por 5 horas acumuladas",kind:"play",target:18000,fmt:"time",reward:{pistons:1950},xp:200},
- {id:"play10h",cat:"⏱️ Tempo de loja",icon:"🏪",name:"Dono do bairro",desc:"Jogue por 10 horas acumuladas",kind:"play",target:36000,fmt:"time",reward:{cash:100000},xp:350,gold:true},
- {id:"play24h",cat:"⏱️ Tempo de loja",icon:"👑",name:"24h de revenda",desc:"Jogue por 24 horas acumuladas. Isso é lenda.",kind:"play",target:86400,fmt:"time",reward:{cash:500000,pistons:6500},xp:800,gold:true},
+ {id:"play30",cat:"⏱️ Tempo de loja",icon:"🕧",name:"Meia hora de pátio",desc:"Jogue por 30 minutos acumulados",kind:"play",target:1800,fmt:"time",reward:{pistons:500},xp:50,capBonus:true},
+ {id:"play1h",cat:"⏱️ Tempo de loja",icon:"🕐",name:"Uma hora de loja",desc:"Jogue por 1 hora acumulada",kind:"play",target:3600,fmt:"time",reward:{cash:15000},xp:80,capBonus:true},
+ {id:"play2h",cat:"⏱️ Tempo de loja",icon:"🕑",name:"Turno completo",desc:"Jogue por 2 horas acumuladas",kind:"play",target:7200,fmt:"time",reward:{super:4},xp:120,capBonus:true},
+ {id:"play5h",cat:"⏱️ Tempo de loja",icon:"🌇",name:"Do café ao pôr do sol",desc:"Jogue por 5 horas acumuladas",kind:"play",target:18000,fmt:"time",reward:{pistons:1950},xp:200,capBonus:true},
+ {id:"play10h",cat:"⏱️ Tempo de loja",icon:"🏪",name:"Dono do bairro",desc:"Jogue por 10 horas acumuladas",kind:"play",target:36000,fmt:"time",reward:{cash:100000},xp:350,gold:true,capBonus:true},
+ {id:"play24h",cat:"⏱️ Tempo de loja",icon:"👑",name:"24h de revenda",desc:"Jogue por 24 horas acumuladas. Isso é lenda.",kind:"play",target:86400,fmt:"time",reward:{cash:500000,pistons:6500},xp:800,gold:true,capBonus:true},
  {id:"sold1",cat:"🚗 Vendas",icon:"🤝",name:"Primeira venda!",desc:"Feche seu primeiro negócio",kind:"sold",target:1,reward:{pistons:150},xp:15},
  {id:"sold10",cat:"🚗 Vendas",icon:"🔟",name:"Dez na conta",desc:"Venda 10 carros",kind:"sold",target:10,reward:{ipva:2},xp:30},
  {id:"sold25",cat:"🚗 Vendas",icon:"📈",name:"Pátio girando",desc:"Venda 25 carros",kind:"sold",target:25,reward:{pistons:650},xp:60},
@@ -2570,9 +2570,9 @@ var ACHIEVEMENTS = [
  {id:"friends10",cat:"👥 Convites",icon:"👑",name:"Lenda dos convites",desc:"Traga 10 amigos. O pátio inteiro veio por você!",kind:"friends",target:10,reward:{cash:300000,pistons:6500},xp:500,gold:true},
  {id:"share1",cat:"👥 Convites",icon:"📲",name:"Compartilhou, ganhou!",desc:"Compartilhe seu convite e ganhe o bônus do dia",kind:"shares",target:1,reward:{pistons:200},xp:25},
  {id:"share10",cat:"👥 Convites",icon:"📣",name:"Voz do pátio",desc:"Compartilhe seu convite em 10 dias diferentes",kind:"shares",target:10,reward:{coins:6},xp:150,gold:true},
- {id:"play50h",cat:"⏱️ Tempo de loja",icon:"🏙️",name:"Meio século de pátio",desc:"Jogue por 50 horas acumuladas",kind:"play",target:180000,fmt:"time",reward:{cash:1500000,coins:10},xp:1500,gold:true},
- {id:"play100h",cat:"⏱️ Tempo de loja",icon:"🌆",name:"100 horas de revenda",desc:"Jogue por 100 horas acumuladas",kind:"play",target:360000,fmt:"time",reward:{pistons:32500,chest:"epico"},xp:3000,gold:true},
- {id:"play250h",cat:"⏱️ Tempo de loja",icon:"♾️",name:"Eterno no pátio",desc:"Jogue por 250 horas acumuladas. Isso não é jogo, é profissão.",kind:"play",target:900000,fmt:"time",reward:{cash:8000000,coins:30},xp:8000,gold:true,secret:true},
+ {id:"play50h",cat:"⏱️ Tempo de loja",icon:"🏙️",name:"Meio século de pátio",desc:"Jogue por 50 horas acumuladas",kind:"play",target:180000,fmt:"time",reward:{cash:1500000,coins:10},xp:1500,gold:true,capBonus:true},
+ {id:"play100h",cat:"⏱️ Tempo de loja",icon:"🌆",name:"100 horas de revenda",desc:"Jogue por 100 horas acumuladas",kind:"play",target:360000,fmt:"time",reward:{pistons:32500,chest:"epico"},xp:3000,gold:true,capBonus:true},
+ {id:"play250h",cat:"⏱️ Tempo de loja",icon:"♾️",name:"Eterno no pátio",desc:"Jogue por 250 horas acumuladas. Isso não é jogo, é profissão.",kind:"play",target:900000,fmt:"time",reward:{cash:8000000,coins:30},xp:8000,gold:true,secret:true,capBonus:true},
  {id:"sold1000",cat:"🚗 Vendas",icon:"🚀",name:"Mil carros!",desc:"Venda 1.000 carros",kind:"sold",target:1000,reward:{cash:1000000,coins:10},xp:2000,gold:true},
  {id:"sold2500",cat:"🚗 Vendas",icon:"🏙️",name:"Cidade inteira de carro",desc:"Venda 2.500 carros",kind:"sold",target:2500,reward:{pistons:39000,chest:"epico"},xp:4000,gold:true},
  {id:"sold5000",cat:"🚗 Vendas",icon:"🌍",name:"Império das vendas",desc:"Venda 5.000 carros",kind:"sold",target:5000,reward:{cash:15000000,coins:50},xp:9000,gold:true,secret:true},
@@ -2611,6 +2611,7 @@ var JOURNEY = [
  {icon:"🎖️",title:"Patente Vendedor",sub:"Junte 150 XP vendendo, lucrando e jogando",reward:"+300 🔩",prog:function(){return [state.xp||0,150];},check:function(){return myRankIdx()>=1;}},
  {icon:"🟢",title:"Liberar carros Incomuns",sub:"Patente Vendedor (150 XP) libera a compra de Incomuns no Mercado",reward:"Nova raridade 🟢",prog:function(){return [state.xp||0,150];},check:function(){return myRankIdx()>=1;}},
  {icon:"💬",title:"Liberar o Chat (nível 4 ou 25 vendas)",sub:"Quem recusa fica guardado na fila, com o interesse congelado — no nível 4 ou com 25 vendas você recupera todo mundo no Pix ou parcelado. Essencial/Completo ou 10 moedas liberam na hora",reward:"Chat de recuperação 💬",prog:function(){return [Math.max(state.level/4,state.stats.sold/25)*4,4];},check:function(){return chatUnlocked();}},
+ {icon:"⏱️",title:"Tempo de loja vira limite diário",sub:function(){ var b=capBonusFromAch(), nx=capBonusNext(); return "Você já tem +"+b+" de conquistas de tempo no limite diário (chat, financiamento e cartão). "+(nx?("Próximo marco: "+nx.name+" ("+fmtPlaytime(nx.target)+" de loja) — resgatar dá +1 em cada um, por dia, para sempre, somando com os 3/dia do grátis. Premium continua ilimitado."):"Todos os marcos de tempo resgatados: bônus máximo de conquistas ativo no seu limite."); },reward:"+1 💬 +1 🏦 +1 💳 por dia, para sempre",prog:function(){ var nx=capBonusNext(); if(!nx) return [1,1]; var t=Math.ceil(nx.target/60); return [Math.min(Math.floor((state.playSeconds||0)/60),t),t]; },check:function(){return capBonusFromAch()>=1;}},
  {icon:"🔟",title:"10 vendas",sub:"O pátio começou a girar de verdade",reward:"Conquista + pista de troféus",prog:function(){return [state.stats.sold,10];},check:function(){return state.stats.sold>=10;}},
  {icon:"⚡",title:"Primeiro evento relâmpago",sub:"A faixa no topo avisa o próximo: Black Friday −25%, Lucro Máximo sem recusa, cliente dourado e mais — dura segundos, corre!",reward:"+300 🔩 na conquista",prog:function(){return [state.stats.eventsSeen||0,1];},check:function(){return (state.stats.eventsSeen||0)>=1;}},
  {icon:"👥",title:"Traga 1 amigo pra revenda",sub:"Mande seu link de convite: seu amigo ganha pacote de boas-vindas e você ganha bônus quando ele vender o primeiro carro",reward:"+600 🔩 + meta de convite 🎁",prog:function(){return [(state.invite&&state.invite.friends)||0,1];},check:function(){return !!state.invite&&state.invite.friends>=1;}},
@@ -4082,11 +4083,33 @@ function eventsCardHTML(){
 
 function boxInterval(){ return benefits().boxInterval; }
 function stockCap(){ return benefits().stockCap; }
-function chatLimit(){ return benefits().chatLimit; }
+/* Conquistas de tempo (capBonus, a partir de 30 min de loja): cada uma
+   resgatada soma +1 PERMANENTE no limite diario de chat, financiamento
+   e cartao. Derivado de achClaimed: quem ja resgatou antes desta
+   atualizacao recebe retroativo, sem migracao e sem perder nada.
+   Premium ilimitado continua ilimitado; o bonus vale fora do Premium. */
+function capBonusFromAch(){
+  var n=0;
+  ACHIEVEMENTS.forEach(function(a){ if(a.capBonus && state.achClaimed && state.achClaimed[a.id]) n++; });
+  return n;
+}
+function capBonusNext(){
+  var list=ACHIEVEMENTS.filter(function(a){return a.capBonus;}).sort(function(a,b){return a.target-b.target;});
+  for(var i=0;i<list.length;i++){ if(!(state.achClaimed && state.achClaimed[list[i].id])) return list[i]; }
+  return null;
+}
+function capBreakdown(base,extra){
+  var parts=[String(base)], b=capBonusFromAch();
+  if(b) parts.push(b+" de conquistas de tempo ⏱️");
+  if(extra) parts.push(extra+" liberadas hoje");
+  return parts.length>1?" ("+parts.join(" + ")+")":"";
+}
+function chatLimit(){ var b=benefits().chatLimit; return b>=999?999:b+capBonusFromAch(); }
 function chatDayKey(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-/* Regra do Pedro: gratis abre 3 conversas POR DIA no total. Fechou uma,
-   NAO entra outra da fila no mesmo dia — a fila so libera no dia seguinte.
-   Essencial: 6/dia. Completo/Magnata: ilimitado. */
+/* Regra do Pedro: gratis abre 3 conversas POR DIA no total (+1 pra sempre
+   por conquista de tempo resgatada). Fechou uma, NAO entra outra da fila
+   no mesmo dia — a fila so libera no dia seguinte.
+   Essencial: 6/dia (+ conquistas). Completo/Magnata: ilimitado. */
 function chatDayBonus(){
   var d=state.chatDay||{};
   return (d.extraPistons?5:0)+(d.extraCoins?15:0);
@@ -4107,9 +4130,10 @@ function ensureChatDay(){
   return state.chatDay;
 }
 function chatOpenedToday(){ return ensureChatDay().opened.length; }
-/* Financiamento e cartao: gratis fecha 3 de cada por dia (contadores
-   separados do chat e entre si). Liberacao extra do dia: +5 por 10.000
-   Pistoes ou +15 por 4 Moedas, 1x/dia cada. Essencial+ ilimitado. */
+/* Financiamento e cartao: gratis fecha 3 de cada por dia (+1 pra sempre
+   por conquista de tempo resgatada; contadores separados do chat e
+   entre si). Liberacao extra do dia: +5 por 10.000 Pistoes ou +15 por
+   4 Moedas, 1x/dia cada. Essencial+ ilimitado. */
 function payDayState(kind){
   var today=chatDayKey();
   if(!state.payDay || typeof state.payDay!=="object" || state.payDay.date!==today)
@@ -4119,10 +4143,13 @@ function payDayState(kind){
   return state.payDay[kind];
 }
 function payBaseLimit(){ return effTier()>=2?999:(effTier()===1?6:3); }
+function payExtraToday(kind){
+  var d=payDayState(kind);
+  return (d.extraPistons?5:0)+(d.extraCoins?15:0);
+}
 function payLimit(kind){
   if(payBaseLimit()>=999) return 999;
-  var d=payDayState(kind);
-  return payBaseLimit()+(d.extraPistons?5:0)+(d.extraCoins?15:0);
+  return payBaseLimit()+capBonusFromAch()+payExtraToday(kind);
 }
 function payUsed(kind){ return payDayState(kind).used||0; }
 function payLocked(kind){ return (kind==="fin"||kind==="cartao") && payUsed(kind)>=payLimit(kind); }
@@ -4135,8 +4162,8 @@ function payCounterHTML(selected){
   if(payBaseLimit()>=999)
     return '<p style="margin:8px 0 0;color:var(--muted);font-weight:700;font-size:12.5px">🏦 Financiamento e 💳 cartão <b>ilimitados</b> no seu plano 👑</p>';
   var html='<p style="margin:8px 0 0;color:var(--muted);font-weight:700;font-size:12.5px">'
-    +'🏦 Financiamentos hoje: <b style="color:var(--ink)">'+payUsed("fin")+' de '+payLimit("fin")+'</b>'
-    +' · 💳 Cartão hoje: <b style="color:var(--ink)">'+payUsed("cartao")+' de '+payLimit("cartao")+'</b>'
+    +'🏦 Financiamentos hoje: <b style="color:var(--ink)">'+payUsed("fin")+' de '+payLimit("fin")+'</b>'+capBreakdown(payBaseLimit(),payExtraToday("fin"))
+    +' · 💳 Cartão hoje: <b style="color:var(--ink)">'+payUsed("cartao")+' de '+payLimit("cartao")+'</b>'+capBreakdown(payBaseLimit(),payExtraToday("cartao"))
     +' · Pix e à vista sem limite (no Pix ele pede desconto maior)</p>';
   ["fin","cartao"].forEach(function(kind){
     if(!payLocked(kind)) return;
@@ -5374,7 +5401,7 @@ function nextAchCardHTML(){
   if(ready.length){
     var a=ready[0];
     return '<section class="card mini-card" style="border:2px solid var(--gold);background:linear-gradient(130deg,#fffbeb,#fff)">'
-      + '<h3>🏅 Conquista pronta!</h3><p style="margin:0 0 10px;color:var(--muted);font-weight:700">'+a.icon+' <b style="color:var(--ink)">'+esc(a.name)+'</b> — recompensa esperando: '+esc(rewardLabel(a.reward))+'</p>'
+      + '<h3>🏅 Conquista pronta!</h3><p style="margin:0 0 10px;color:var(--muted);font-weight:700">'+a.icon+' <b style="color:var(--ink)">'+esc(a.name)+'</b> — recompensa esperando: '+esc(rewardLabel(a.reward))+(a.capBonus?' + ⏱️ limite diário +1 chat/financiamento/cartão pra sempre':"")+'</p>'
       + '<button class="btn btn-gold btn-claim-ready" style="width:100%" data-action="claim-all-ach">Resgatar agora'+(ready.length>1?' ('+ready.length+' conquistas)':'')+' 🎉</button></section>';
   }
   var best=null,bestPct=-1;
@@ -5386,7 +5413,7 @@ function nextAchCardHTML(){
   });
   if(!best) return "";
   return '<section class="card mini-card"><h3>🎯 Próxima conquista</h3>'
-    + '<p style="margin:0 0 9px;color:var(--muted);font-weight:700">'+best.icon+' <b style="color:var(--ink)">'+esc(best.name)+'</b> · '+fmtAchVal(best,achVal(best.kind))+'<br>Recompensa: '+esc(rewardLabel(best.reward))+(best.xp?' · +'+best.xp+' XP':"")+'</p>'
+    + '<p style="margin:0 0 9px;color:var(--muted);font-weight:700">'+best.icon+' <b style="color:var(--ink)">'+esc(best.name)+'</b> · '+fmtAchVal(best,achVal(best.kind))+'<br>Recompensa: '+esc(rewardLabel(best.reward))+(best.capBonus?' + ⏱️ limite diário +1 💬🏦💳 pra sempre':"")+(best.xp?' · +'+best.xp+' XP':"")+'</p>' 
     + '<div class="progress next-ach-bar"><i style="width:'+clamp(bestPct*100,0,100)+'%"></i></div>'
     + '<button class="btn btn-ghost" style="width:100%;margin-top:11px" data-action="nav" data-view="conquistas">Ver conquistas e jornada 🗺️</button></section>';
 }
@@ -6434,7 +6461,7 @@ function offerBenefitsHTML(){
     + '<li>👑 <b>Épicos liberados</b> (patente Consultor com o pacote) <b>+ consórcio</b> com comissão de 7%</li>'
     + '<li>🎯 <b>+9 pts de chance</b> em toda negociação e <b>−8% no Mercado</b></li>'
     + '<li>⚡ <b>XP de patente em dobro</b>, diária ×1,75 e baú a cada 5 vendas</li>'
-    + '<li>💬 <b>Chat na hora e ilimitado</b> (grátis: 3 conversas por dia, a fila só libera no dia seguinte)</li>'
+    + '<li>💬 <b>Chat na hora e ilimitado</b> (grátis: 3 conversas por dia + conquistas de tempo, a fila só libera no dia seguinte)</li>'
     + '<li>⚡ <b>Eventos relâmpago +15s</b> e aviso 1 min antes (Black Friday −25%, Lucro Máximo sem recusa…)</li>'
     + '<li>💌 <b>Ofertas no Estoque</b>: cada carro recebe ofertas de compradores pra você negociar em paralelo</li>'
     + '<li>👥 <b>2 funcionários</b> vendendo enquanto você está fora</li>'
@@ -6461,9 +6488,9 @@ function planBenefits(id){
     "🎟️ <b>Consórcio liberado</b>: comissão de <b>7%</b> + contemplado voltando",
     "🎯 <b>+9 pts de chance</b> · 🏷️ <b>−8% no Mercado</b>",
     "⚡ <b>XP em dobro</b>, diária ×1,75, baú a cada <b>5 vendas</b>",
-    "💬 <b>Chat na hora e ilimitado</b> (grátis: só 3 por dia) · cliente esfria devagar",
+    "💬 <b>Chat na hora e ilimitado</b> (grátis: 3 por dia + conquistas de tempo) · cliente esfria devagar",
     "⚡ <b>Eventos relâmpago +15s</b> pra você + aviso 1 min antes de começar",
-    "🏦💳 <b>Financiamento e cartão ilimitados</b> (grátis: 3 de cada por dia) · ⚡ Pix com desconto menor (−4%)",
+    "🏦💳 <b>Financiamento e cartão ilimitados</b> (grátis: 3 de cada por dia + conquistas de tempo) · ⚡ Pix com desconto menor (−4%)",
     "💌 <b>Ofertas no Estoque incluídas</b> (avulso custa R$ 5): compradores ofertando nos seus carros, você negocia no slider",
     "👥 <b>2 funcionários</b> vendendo enquanto você está fora",
     "💰 <b>R$ 1 milhão</b> + 4.500 Pistões + boosts + <b>50 Moedas</b> + 1 Baú Épico",
@@ -6855,7 +6882,7 @@ function achCardHTML(a,idx){
   var btn;
   if(claimed) btn='<button class="btn btn-ghost" disabled>Resgatada ✓</button>';
   else if(consLocked) btn='<button class="btn btn-gold" data-action="nav" data-view="premium">🔒 Libere o consórcio (20 moedas ou Completo)</button>';
-  else if(done) btn='<button class="btn btn-gold btn-claim-ready" data-action="claim-ach" data-id="'+a.id+'">Resgatar '+esc(rewardLabel(a.reward))+' 🎉</button>';
+  else if(done) btn='<button class="btn btn-gold btn-claim-ready" data-action="claim-ach" data-id="'+a.id+'">Resgatar '+esc(rewardLabel(a.reward))+(a.capBonus?' + limite diário +1':"")+' 🎉</button>';
   else btn='<button class="btn btn-ghost" disabled>'+(secretLocked?"Secreta… continue jogando":"Falta pouco — continua!")+'</button>';
   return '<article class="card ach-card '+(claimed?"claimed":done?"ready":"")+(a.gold?" gold-card":"")+'" style="animation-delay:'+Math.min(idx*0.04,0.4)+'s">'
     + '<div class="a-ico">'+(secretLocked?"❓":consLocked?"🔒":a.icon)+'</div>'
@@ -6864,7 +6891,9 @@ function achCardHTML(a,idx){
     + (secretLocked
         ? '<div class="a-prog"><div class="progress gold"><i style="width:12%"></i></div><b>? / ?</b></div>'
         : '<div class="a-prog"><div class="progress'+(a.gold?" gold":"")+'"><i style="width:'+pct+'%"></i></div><b>'+fmtAchVal(a,val)+'</b></div>')
-    + '<div class="a-reward">🎁 '+reward+'</div>'+btn+'</div></article>';
+    + '<div class="a-reward">🎁 '+reward+'</div>'
+    + (a.capBonus?'<div class="a-reward" style="color:#15803d">⏱️ +1 chat, +1 financiamento e +1 cartão por dia, para sempre'+(claimed?' — já ativo no seu limite ✓':"")+'</div>':"")
+    + btn+'</div></article>';
 }
 function viewConquistas(){
   var tabs=[["conquistas","🏅 Conquistas"],["jornada","🗺️ Jornada"],["patentes","🎖️ Patentes"]]
@@ -6882,7 +6911,11 @@ function viewConquistas(){
       + cats.map(function(cat){
       var list=ACHIEVEMENTS.filter(function(a){return a.cat===cat;});
       var doneCount=list.filter(function(a){return state.achClaimed[a.id];}).length;
-      return '<h2 class="section-title">'+cat+'</h2><p class="section-sub">'+doneCount+' de '+list.length+' resgatadas · recompensa sempre a poucos minutos no começo, prestígio no longo prazo</p>'
+      return '<h2 class="section-title">'+cat+'</h2><p class="section-sub">'+doneCount+' de '+list.length+' resgatadas'
+        + (cat.indexOf("Tempo")>=0
+            ? ' · a partir de 30 min, cada conquista resgatada dá <b>+1 chat, +1 financiamento e +1 cartão por dia, para sempre</b> (seu bônus atual: <b>+'+capBonusFromAch()+'</b> em cada limite)'
+            : ' · recompensa sempre a poucos minutos no começo, prestígio no longo prazo')
+        + '</p>'
         + '<div class="ach-grid">'+list.map(achCardHTML).join("")+'</div>';
     }).join("");
   }else if(achTab==="jornada"){
@@ -6901,7 +6934,7 @@ function viewConquistas(){
           return '<div class="j-node '+(i%2?"right":"left")+(done?" done":isNext?" next":"")+'" '+(isNext?'id="journeyNext"':"")+' style="animation-delay:'+Math.min(i*0.05,0.5)+'s">'
             + '<div class="j-dot">'+(done?n.icon:isNext?n.icon:"🔒")+(done?'<span class="j-check">✓</span>':"")+'</div>'
             + '<article class="card j-card">'+(isNext?'<span class="j-tag">▶ Próximo objetivo</span>':done?'<span class="j-tag" style="background:#dcfce7;color:#15803d">✓ Conquistado</span>':"")
-            + '<h3>'+esc(n.title)+'</h3><p>'+esc(n.sub)+'</p>'+prog
+            + '<h3>'+esc(n.title)+'</h3><p>'+esc(typeof n.sub==="function"?n.sub():n.sub)+'</p>'+prog
             + '<div class="j-reward">🎁 '+esc(n.reward)+'</div></article></div>';
         }).join("")+'</div>'
       + (nextIdx<0?'<div class="card empty"><span class="big">👑</span><h3>Jornada completa!</h3><p>Você é a Lenda da Revenda. Agora é só colecionar conquistas douradas.</p></div>':"");
@@ -7302,7 +7335,8 @@ function convListHTML(){
   if(usable.length || queued.length)
     html+='<p class="chat-queue-note">💬 '+(chatLimit()>=999
         ? '<b>Conversas ilimitadas</b> no seu plano 👑 · '+usable.length+' ativa(s) agora.'
-        : '<b>'+chatOpenedToday()+' de '+chatLimitToday()+' conversas de hoje usadas</b>'+(chatDayBonus()?' (inclui +'+chatDayBonus()+' liberadas hoje)':"")+' · '+usable.length+' ativa(s) agora'
+        : '<b>'+chatOpenedToday()+' de '+chatLimitToday()+' conversas de hoje usadas</b>'+capBreakdown(benefits().chatLimit,chatDayBonus())+' · '+usable.length+' ativa(s) agora'
+          + (capBonusNext()?' · ⏱️ Próxima conquista de tempo (<b>'+esc(capBonusNext().name)+'</b>, '+fmtPlaytime(capBonusNext().target)+' de loja) sobe seu limite pra <b>'+(chatLimit()+1)+'/dia pra sempre</b> (chat, financiamento e cartão).':"") 
           + (queued.length?' · <b>'+queued.length+' na fila</b> — fechou uma, <b>não entra outra hoje</b>: a fila libera <b>amanhã</b> com novas '+chatLimit()+' (interesse congelado, ninguém esfria esperando).':' — novas conversas só amanhã, ou libera mais aqui embaixo.')
           + ' <b>Completo/Magnata: conversas ilimitadas, sem esperar o dia seguinte.</b> Quem é Premium, manda no pátio. 👑')
       + '</p>'
@@ -7545,7 +7579,7 @@ function viewChat(){
       + '<button class="btn btn-lime" style="padding:14px 26px" data-action="nav" data-view="vendas">Vender pra subir de nível →</button>'
       + '<button class="btn btn-gold" style="padding:14px 26px" data-action="spend-coins" data-kind="chat">Liberar por 10 moedas 🪙</button>'
       + '<button class="btn btn-gold" style="padding:14px 26px" data-action="nav" data-view="premium">⚡ Essencial R$ 9,90 libera na hora</button></div>'
-      + '<p style="color:var(--faint);font-size:13px;font-weight:700;margin-top:14px">Grátis desbloqueia jogando no nível 4 ou com 25 vendas (3 conversas por dia; fechou, a fila só libera no dia seguinte) · Essencial libera na hora com 6 por dia · Completo/Magnata é ilimitado.</p></section>';
+      + '<p style="color:var(--faint);font-size:13px;font-weight:700;margin-top:14px">Grátis desbloqueia jogando no nível 4 ou com 25 vendas (3 conversas por dia + bônus das conquistas de tempo; fechou, a fila só libera no dia seguinte) · Essencial libera na hora com 6 por dia · Completo/Magnata é ilimitado.</p></section>';
   }else{
     var usable=usableChats();
     if(openChatId && !convById(openChatId)) openChatId=null;
@@ -8064,7 +8098,7 @@ function checkAchievements(silent){
     if(!silent && !tutorial.active){
       fresh.slice(0,2).forEach(function(a){
         toast("🏅 Conquista desbloqueada: "+a.icon+" "+a.name,
-          "Recompensa esperando: "+rewardLabel(a.reward)+(a.xp?" · +"+a.xp+" XP":"")+" — toque para resgatar","gold","nav","conquistas");
+          "Recompensa esperando: "+rewardLabel(a.reward)+(a.capBonus?" + ⏱️ limite diário +1 chat/financiamento/cartão pra sempre":"")+(a.xp?" · +"+a.xp+" XP":"")+" — toque para resgatar","gold","nav","conquistas");
       });
       if(fresh.length>2) toast("🏅 +"+(fresh.length-2)+" conquistas desbloqueadas!","Toque para ver e resgatar tudo","gold","nav","conquistas");
       sfx("box"); vibrate(50);
@@ -8085,7 +8119,7 @@ function claimAllAchievements(){
       if(k==="pistons") rw[k]=Math.round(a.reward[k]*benefits().achPistons);
     });
     applyReward(rw);
-    labels.push(a.icon+" "+a.name+": "+rewardLabel(rw));
+    labels.push(a.icon+" "+a.name+": "+rewardLabel(rw)+(a.capBonus?" + ⏱️ limite diário +1 💬🏦💳 pra sempre":""));
     totalXP+=a.xp||0;
   });
   save(); render(); animateHUD();
@@ -9548,7 +9582,7 @@ document.addEventListener("click",function(e){
     var r=btn.getBoundingClientRect();
     burst(r.left+r.width/2,r.top);
     sfx("box"); confetti(ach.gold?90:50); vibrate(60);
-    toast("🏅 "+ach.icon+" "+ach.name+" resgatada!",rewardLabel(achReward)+(ach.xp?" · +"+Math.round(ach.xp*benefits().xpMult)+" XP":""),"gold");
+    toast("🏅 "+ach.icon+" "+ach.name+" resgatada!",rewardLabel(achReward)+(ach.capBonus?" · ⏱️ limite diário +1 chat, +1 financiamento e +1 cartão pra sempre"+(chatLimit()>=999?" (vale fora do Premium)":" — agora "+chatLimit()+"/dia no chat e "+payLimit("fin")+"/dia em financiamento/cartão"):"")+(ach.xp?" · +"+Math.round(ach.xp*benefits().xpMult)+" XP":""),"gold");
     if(ach.xp) gainXP(ach.xp);
     checkRanking({});
     save(); render(); animateHUD();
